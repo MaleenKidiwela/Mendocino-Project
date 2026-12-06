@@ -20,8 +20,13 @@ ap.add_argument('--maxngh', type=int, default=40)
 ap.add_argument('--maxsep', type=float, default=8.0)
 ap.add_argument('--model', default=f'{BASE}/run/model.txt')
 ap.add_argument('--phase', default=f'{BASE}/run/phase.pha', help='phase file (e.g. perturbed starts)')
+ap.add_argument('--station', default=None, help='station.dat to use (default BASE/run/station.dat)')
+ap.add_argument('--selected', default=None, help='selected-events csv for the summary (default BASE/selected.csv)')
+ap.add_argument('--bin', default=None, help='directory with ph2dt/ and hypoDD/ binaries (e.g. tools/HypoDD_big/src)')
 ap.add_argument('--cc', default=None, help='dt.cc file (scripts/sci_fd_ccdt.py): IDAT 3, 5 iteration sets (3 catalogue-led, 2 cc-led, as recommended in its run.log)')
 a = ap.parse_args()
+if a.bin:
+    BIN = a.bin
 D = f'{BASE}/run_{a.tag}'; os.makedirs(D, exist_ok=True)
 
 # phase + station files (optionally filtered)
@@ -35,7 +40,7 @@ with open(a.phase) as fi, open(f'{D}/phase.pha', 'w') as fo:
         if c in drop or (keep is not None and c not in keep) or (a.pha == 'P' and ph != 'P'):
             continue
         fo.write(ln)
-shutil.copy(f'{BASE}/run/station.dat', f'{D}/station.dat')
+shutil.copy(a.station or f'{BASE}/run/station.dat', f'{D}/station.dat')
 
 open(f'{D}/ph2dt.inp', 'w').write(f"""* ph2dt.inp
 station.dat
@@ -105,7 +110,7 @@ if a.cc:                                                       # code re-review 
 else:
     open(f'{D}/dt.cc', 'w').close()
 for prog, inp in (('ph2dt', 'ph2dt.inp'), ('hypoDD', 'hypoDD.inp')):
-    r = subprocess.run([f'{BIN}/{prog}/{prog}', inp], cwd=D, capture_output=True, text=True)
+    r = subprocess.run([f'{BIN}/{prog}/{prog}', inp], cwd=D, capture_output=True, text=True, errors='replace')
     open(f'{D}/{prog}.stdout', 'w').write(r.stdout + r.stderr)
     ok = ('Done.' in r.stdout) if prog == 'ph2dt' else ('Program hypoDD finished' in r.stdout and os.path.exists(f'{D}/hypoDD.reloc') and os.path.getsize(f'{D}/hypoDD.reloc') > 0)
     if r.returncode != 0 or not ok:
@@ -115,7 +120,7 @@ for prog, inp in (('ph2dt', 'ph2dt.inp'), ('hypoDD', 'hypoDD.inp')):
 cols = ['id', 'lat', 'lon', 'depth', 'x', 'y', 'z', 'ex', 'ey', 'ez', 'yr', 'mo', 'dy', 'hr', 'mi', 'sc', 'mag', 'nccp', 'nccs',
         'nctp', 'ncts', 'rcc', 'rct', 'cid']
 rl = pd.read_csv(f'{D}/hypoDD.reloc', sep=r'\s+', header=None, names=cols)
-S = pd.read_csv(f'{BASE}/selected.csv', dtype={'eid': str})
+S = pd.read_csv(a.selected or f'{BASE}/selected.csv', dtype={'eid': str})
 S['id'] = pd.to_numeric(S.eid, errors='coerce').astype('Int64')
 out = rl.merge(S[['id', 'grp', 'latitude', 'longitude', 'depth', 'time']].rename(columns={'depth': 'depth_cat'}), on='id', how='left')
 log = open(f'{D}/hypoDD.log', errors='replace').read()

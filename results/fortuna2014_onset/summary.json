@@ -1,0 +1,372 @@
+{
+ "Nov_E_resid_all": {
+  "median_mm": 0.02993061002203945,
+  "frac_le_all": 0.5459016393442623,
+  "frac_ge_all": 0.4540983606557377,
+  "k_le_years": 5,
+  "k_ge_years": 7,
+  "n_years": 12,
+  "rain_api_resid": 0.008829205851744192,
+  "rain_api_frac_le_all": 0.5098360655737705,
+  "rain_api_frac_ge_all": 0.4901639344262295,
+  "rain_api_k_le_years": 7.0,
+  "rain_api_k_ge_years": 5.0
+ },
+ "Nov_N_resid_all": {
+  "median_mm": 0.017705965418488456,
+  "frac_le_all": 0.5098360655737705,
+  "frac_ge_all": 0.4901639344262295,
+  "k_le_years": 4,
+  "k_ge_years": 8,
+  "n_years": 12,
+  "rain_api_resid": 0.003448928981942769,
+  "rain_api_frac_le_all": 0.5065573770491804,
+  "rain_api_frac_ge_all": 0.4934426229508197,
+  "rain_api_k_le_years": 4.0,
+  "rain_api_k_ge_years": 8.0
+ },
+ "Nov_U_resid_all": {
+  "median_mm": 0.5383463750866767,
+  "frac_le_all": 0.8114754098360656,
+  "frac_ge_all": 0.1885245901639344,
+  "k_le_years": 10,
+  "k_ge_years": 2,
+  "n_years": 12,
+  "rain_api_resid": 0.5574884242902407,
+  "rain_api_frac_le_all": 0.8163934426229508,
+  "rain_api_frac_ge_all": 0.18360655737704917,
+  "rain_api_k_le_years": 9.0,
+  "rain_api_k_ge_years": 3.0
+ },
+ "DecJan_E_resid_all": {
+  "median_mm": -0.5355687414451226,
+  "frac_le_all": 0.024305555555555556,
+  "frac_ge_all": 0.9756944444444444,
+  "k_le_years": 0,
+  "k_ge_years": 10,
+  "n_years": 10,
+  "rain_api_resid": -0.5458068952973766,
+  "rain_api_frac_le_all": 0.019097222222222224,
+  "rain_api_frac_ge_all": 0.9809027777777778,
+  "rain_api_k_le_years": 0.0,
+  "rain_api_k_ge_years": 10.0
+ },
+ "DecJan_N_resid_all": {
+  "median_mm": 0.08027664148365243,
+  "frac_le_all": 0.65625,
+  "frac_ge_all": 0.34375,
+  "k_le_years": 8,
+  "k_ge_years": 2,
+  "n_years": 10,
+  "rain_api_resid": 0.07373410512755471,
+  "rain_api_frac_le_all": 0.6597222222222222,
+  "rain_api_frac_ge_all": 0.3402777777777778,
+  "rain_api_k_le_years": 8.0,
+  "rain_api_k_ge_years": 2.0
+ },
+ "DecJan_U_resid_all": {
+  "median_mm": 0.5784243331592785,
+  "frac_le_all": 0.8229166666666666,
+  "frac_ge_all": 0.17708333333333334,
+  "k_le_years": 8,
+  "k_ge_years": 2,
+  "n_years": 10,
+  "rain_api_resid": 0.6014547232319123,
+  "rain_api_frac_le_all": 0.8177083333333334,
+  "rain_api_frac_ge_all": 0.18229166666666666,
+  "rain_api_k_le_years": 7.0,
+  "rain_api_k_ge_years": 3.0
+ },
+ "P1_E_resid_all": {
+  "median_mm": -0.6673894954767063,
+  "frac_le_all": 0.044964028776978415,
+  "frac_ge_all": 0.9550359712230215,
+  "k_le_years": 0,
+  "k_ge_years": 10,
+  "n_years": 10,
+  "rain_api_resid": -0.7125426231099451,
+  "rain_api_frac_le_all": 0.02158273381294964,
+  "rain_api_frac_ge_all": 0.9784172661870504,
+  "rain_api_k_le_years": 0.0,
+  "rain_api_k_ge_years": 10.0
+ },
+ "P1_N_resid_all": {
+  "median_mm": 0.04562483321275408,
+  "frac_le_all": 0.5593525179856115,
+  "frac_ge_all": 0.44064748201438847,
+  "k_le_years": 4,
+  "k_ge_years": 6,
+  "n_years": 10,
+  "rain_api_resid": 0.042876278829931495,
+  "rain_api_frac_le_all": 0.5611510791366906,
+  "rain_api_frac_ge_all": 0.43884892086330934,
+  "rain_api_k_le_years": 4.0,
+  "rain_api_k_ge_years": 6.0
+ },
+ "P1_U_resid_all": {
+  "median_mm": 0.7130685967485331,
+  "frac_le_all": 0.8633093525179856,
+  "frac_ge_all": 0.1366906474820144,
+  "k_le_years": 10,
+  "k_ge_years": 0,
+  "n_years": 10,
+  "rain_api_resid": 0.7464866059187384,
+  "rain_api_frac_le_all": 0.8723021582733813,
+  "rain_api_frac_ge_all": 0.12769784172661872,
+  "rain_api_k_le_years": 10.0,
+  "rain_api_k_ge_years": 0.0
+ },
+ "P2_E_resid_all": {
+  "median_mm": -0.40157942916791445,
+  "frac_le_all": 0.13949275362318841,
+  "frac_ge_all": 0.8605072463768116,
+  "k_le_years": 3,
+  "k_ge_years": 7,
+  "n_years": 10,
+  "rain_api_resid": -0.5020675158630405,
+  "rain_api_frac_le_all": 0.09057971014492754,
+  "rain_api_frac_ge_all": 0.9094202898550725,
+  "rain_api_k_le_years": 3.0,
+  "rain_api_k_ge_years": 7.0
+ },
+ "P2_N_resid_all": {
+  "median_mm": 0.07257978056297928,
+  "frac_le_all": 0.6268115942028986,
+  "frac_ge_all": 0.37318840579710144,
+  "k_le_years": 5,
+  "k_ge_years": 5,
+  "n_years": 10,
+  "rain_api_resid": 0.07981690431016043,
+  "rain_api_frac_le_all": 0.6268115942028986,
+  "rain_api_frac_ge_all": 0.37318840579710144,
+  "rain_api_k_le_years": 5.0,
+  "rain_api_k_ge_years": 5.0
+ },
+ "P2_U_resid_all": {
+  "median_mm": 1.0181755496100255,
+  "frac_le_all": 0.8858695652173914,
+  "frac_ge_all": 0.11413043478260869,
+  "k_le_years": 10,
+  "k_ge_years": 0,
+  "n_years": 10,
+  "rain_api_resid": 1.101974508719473,
+  "rain_api_frac_le_all": 0.9003623188405797,
+  "rain_api_frac_ge_all": 0.09963768115942029,
+  "rain_api_k_le_years": 10.0,
+  "rain_api_k_ge_years": 0.0
+ },
+ "P1_vs_60d_E_resid_all": {
+  "median_mm": -0.03978407093393388,
+  "frac_le_all": 0.4273927392739274,
+  "frac_ge_all": 0.5726072607260726,
+  "k_le_years": 5,
+  "k_ge_years": 5,
+  "n_years": 10,
+  "rain_api_resid": -0.1035721970735855,
+  "rain_api_frac_le_all": 0.3085808580858086,
+  "rain_api_frac_ge_all": 0.6914191419141914,
+  "rain_api_k_le_years": 5.0,
+  "rain_api_k_ge_years": 5.0
+ },
+ "P1_vs_60d_N_resid_all": {
+  "median_mm": -0.12335339994991523,
+  "frac_le_all": 0.1782178217821782,
+  "frac_ge_all": 0.8217821782178217,
+  "k_le_years": 1,
+  "k_ge_years": 9,
+  "n_years": 10,
+  "rain_api_resid": -0.1390554582147139,
+  "rain_api_frac_le_all": 0.17326732673267325,
+  "rain_api_frac_ge_all": 0.8267326732673267,
+  "rain_api_k_le_years": 1.0,
+  "rain_api_k_ge_years": 9.0
+ },
+ "P1_vs_60d_U_resid_all": {
+  "median_mm": -0.1482888496230076,
+  "frac_le_all": 0.41089108910891087,
+  "frac_ge_all": 0.5891089108910891,
+  "k_le_years": 5,
+  "k_ge_years": 5,
+  "n_years": 10,
+  "rain_api_resid": -0.06787364202504163,
+  "rain_api_frac_le_all": 0.4471947194719472,
+  "rain_api_frac_ge_all": 0.5528052805280528,
+  "rain_api_k_le_years": 5.0,
+  "rain_api_k_ge_years": 5.0
+ },
+ "WA_vs_60d_E_resid_all": {
+  "median_mm": -0.550738432300083,
+  "frac_le_all": 0.010135135135135136,
+  "frac_ge_all": 0.9898648648648649,
+  "k_le_years": 0,
+  "k_ge_years": 10,
+  "n_years": 10,
+  "rain_api_resid": -0.5501152961342923,
+  "rain_api_frac_le_all": 0.006756756756756757,
+  "rain_api_frac_ge_all": 0.9932432432432432,
+  "rain_api_k_le_years": 0.0,
+  "rain_api_k_ge_years": 10.0
+ },
+ "WA_vs_60d_N_resid_all": {
+  "median_mm": 0.09961475652489958,
+  "frac_le_all": 0.7010135135135135,
+  "frac_ge_all": 0.2989864864864865,
+  "k_le_years": 8,
+  "k_ge_years": 2,
+  "n_years": 10,
+  "rain_api_resid": 0.09088497817613769,
+  "rain_api_frac_le_all": 0.6976351351351351,
+  "rain_api_frac_ge_all": 0.30236486486486486,
+  "rain_api_k_le_years": 8.0,
+  "rain_api_k_ge_years": 2.0
+ },
+ "WA_vs_60d_U_resid_all": {
+  "median_mm": 0.5391878933645785,
+  "frac_le_all": 0.8412162162162162,
+  "frac_ge_all": 0.15878378378378377,
+  "k_le_years": 9,
+  "k_ge_years": 1,
+  "n_years": 10,
+  "rain_api_resid": 0.5472696614210036,
+  "rain_api_frac_le_all": 0.831081081081081,
+  "rain_api_frac_ge_all": 0.16891891891891891,
+  "rain_api_k_le_years": 8.0,
+  "rain_api_k_ge_years": 2.0
+ },
+ "T_old_E_resid_all": {
+  "median_mm": -0.6041134079873917,
+  "frac_le_all": 0.0,
+  "frac_ge_all": 1.0,
+  "k_le_years": 0,
+  "k_ge_years": 10,
+  "n_years": 10,
+  "rain_api_resid": -0.6139787964745924,
+  "rain_api_frac_le_all": 0.0,
+  "rain_api_frac_ge_all": 1.0,
+  "rain_api_k_le_years": 0.0,
+  "rain_api_k_ge_years": 10.0
+ },
+ "T_old_N_resid_all": {
+  "median_mm": 0.14332076192768062,
+  "frac_le_all": 0.8,
+  "frac_ge_all": 0.2,
+  "k_le_years": 8,
+  "k_ge_years": 2,
+  "n_years": 10,
+  "rain_api_resid": 0.1307754010861235,
+  "rain_api_frac_le_all": 0.8016393442622951,
+  "rain_api_frac_ge_all": 0.19836065573770492,
+  "rain_api_k_le_years": 8.0,
+  "rain_api_k_ge_years": 2.0
+ },
+ "T_old_U_resid_all": {
+  "median_mm": 0.7976901988598653,
+  "frac_le_all": 0.9295081967213115,
+  "frac_ge_all": 0.07049180327868852,
+  "k_le_years": 9,
+  "k_ge_years": 1,
+  "n_years": 10,
+  "rain_api_resid": 0.8004730217636747,
+  "rain_api_frac_le_all": 0.9245901639344263,
+  "rain_api_frac_ge_all": 0.07540983606557378,
+  "rain_api_k_le_years": 9.0,
+  "rain_api_k_ge_years": 1.0
+ },
+ "timing_resid_E": {
+  "ts": "2013-11-23",
+  "te": "2014-01-21",
+  "amp": -0.8271348006352816,
+  "te_95_block30": [
+   "2013-12-23",
+   "2014-01-29"
+  ],
+  "ts_95_block30": [
+   "2013-11-12",
+   "2013-12-18"
+  ],
+  "P_te_before_onset_block30": 0.888,
+  "P_te_before_onset_station": 0.996,
+  "k_years_as_large": 0,
+  "n_years": 10
+ },
+ "timing_resid_U": {
+  "ts": "2013-12-19",
+  "te": "2014-01-17",
+  "amp": 1.5910990771595956,
+  "te_95_block30": [
+   "2013-12-26",
+   "2014-02-19"
+  ],
+  "ts_95_block30": [
+   "2013-10-11",
+   "2014-01-13"
+  ],
+  "P_te_before_onset_block30": 0.856,
+  "P_te_before_onset_station": 0.996,
+  "k_years_as_large": 1,
+  "n_years": 10
+ },
+ "timing_resid+cme_E": {
+  "ts": "2013-10-18",
+  "te": "2013-11-04",
+  "amp": 2.3852339024457576,
+  "te_95_block30": [
+   "2013-10-23",
+   "2013-12-17"
+  ],
+  "ts_95_block30": [
+   "2013-09-06",
+   "2013-11-08"
+  ],
+  "P_te_before_onset_block30": 0.992,
+  "P_te_before_onset_station": 1.0,
+  "k_years_as_large": 10,
+  "n_years": 10
+ },
+ "timing_resid+cme_U": {
+  "ts": "2014-01-18",
+  "te": "2014-03-01",
+  "amp": 7.106607449847912,
+  "te_95_block30": [
+   "2013-10-14",
+   "2014-03-05"
+  ],
+  "ts_95_block30": [
+   "2013-09-06",
+   "2014-02-10"
+  ],
+  "P_te_before_onset_block30": 0.39,
+  "P_te_before_onset_station": 0.0,
+  "k_years_as_large": 0,
+  "n_years": 10
+ },
+ "detect90_P1_T+fault_resid": 5.6,
+ "detect90_P1_fault_resid": 5.6,
+ "detect90_P1_T+deep_resid": 6.4,
+ "detect90_DecJan_T+fault_resid": 5.6,
+ "detect90_DecJan_fault_resid": 5.6,
+ "detect90_DecJan_T+deep_resid": 6.4,
+ "detect90_T_old_T+fault_resid": 5.6,
+ "detect90_T_old_fault_resid": 5.6,
+ "detect90_T_old_T+deep_resid": 6.4,
+ "reportable": [
+  "TIMING: relative to the far-station common mode, the median of 55 GNSS series (53 sites) moved west by 0.83 mm along a ramp from 2013-11-23 (95 % 2013-11-12..2013-12-18) to 2014-01-21 (95 % 2013-12-23..2014-01-29); 0 of 10 other years show a ramp as large on the same calendar span; the ramp ends before the onset week (27 Jan) with probability 0.89 and by 3 Feb with 1.00 -> ends before or within the onset week: the motion preceded the precursory swarm phase. A ramp with no free slope after it gives the same answer (end 2014-01-08). The ramp start coincides with the late-Nov MF burst / M1.88 of 27 Nov (description only).",
+  "P1 OFFSET: during P1 the network stays west of its Sep-Oct position by 0.67 mm (4.5 % of random windows, 0 of 10 other years, p <~ 0.09; rain-adjusted -0.71 mm, 2.2 %): the Dec-Jan excursion persisting at a marginal ~2 sigma level (resid+cme: 20 %, 2/10 years), not a new P1 signal. P1 mean = mean of the preceding 60 d within -0.04 mm E / -0.15 mm U (no new network-median E/U motion). U +0.71 mm is regional (> 45 km). The partial recovery from the late-January peak coincides with the return of rain (first rain 29 Jan); a load model does not reproduce it as reloading (P1 vs 60 d: load alone p 0.91, T+load has the unloading sign).",
+  "FAULT SLIP: no fault- or interface-slip model improves the P1 fit beyond the null (T+fault p 0.37, T+deep p 0.46); fault slip of Mw 5.6 completed by 27 Jan (~Mw 5.8 if spread over P1) would be detected 90 % of the time; the swarm's summed ~Mw 3.5 is far below -> the GNSS null is expected and is a bound.",
+  "LOAD PATTERN: through Dec-Mar the offset field (after a uniform translation) is fitted better by a regional surface-load pattern than by chance (0/10 other years in every window Dec..P1), consistent with the 2013-14 drought; not P1-specific; its amplitude cannot be separated from the translation (water amplitudes not quotable); it vanishes for noseas / same-season.",
+  "LFE CODA: at the receivers nearest the swarm (B045, KMPB; sources 64-77 km S) no change from Dec-Jan to Feb 2014: monthly bins -0.02 % and +0.04 % (noise 0.06-0.07 %); bounds regional / near-receiver change to <~ 0.1 %; the expected swarm-volume signal (<= 0.06 %) is at or below this noise. 60-d raw bins: noise 0.12-0.8 %.",
+  "ONSET: week of 27 Jan = first of >= 5 consecutive weeks with >= 30 swarm-location detections (mf_all 31, 51, 164, ...); threshold barely passed (>= 32 moves it to 3 Feb: {'20': '2014-01-27', '22': '2014-01-27', '24': '2014-01-27', '26': '2014-01-27', '28': '2014-01-27', '30': '2014-01-27', '32': '2014-02-03', '34': '2014-02-03', '36': '2014-02-03', '38': '2014-02-03', '40': '2014-02-03'}); onset definition set after the data were seen; the late-Nov single-week burst (22; M1.88 5 km from the centroid) does not meet it. The onset falls 2 d before the first rain after a dry spell (none 12-27 Jan) and the MF peak week (164) coincides with the 95-mm rain week (not tested as a trigger)."
+ ],
+ "not_reportable": [
+  "north offset at <= 45 km (~36 unplanned looks)",
+  "4/14 areal triangles in P1",
+  "KMPB's 60-d step (4 families)",
+  "water amplitudes",
+  "any noseas all-season fraction (set to NaN in the CSVs)"
+ ],
+ "notes": [
+  "network medians: 55 series = 53 sites (CME5/CME6 and P327/P793 co-located, kept for consistency with the reviewed test)",
+  "gnss_network_medians.years_values labels = TARGET year; timing_changepoint.years_amp labels = START year of the Sep..Mar span",
+  "0/10 years means p <~ 1/11 ~ 0.09; all-season fractions use overlapping configurations (~13 independent years)"
+ ]
+}

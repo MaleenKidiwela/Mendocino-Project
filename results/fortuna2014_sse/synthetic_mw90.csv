@@ -1,0 +1,9 @@
+variant,region,Mw90,slip90_mm
+resid,downdip,6.4,36.322663640128475
+resid,nearN,6.0,5.2085410578395415
+resid,nearS,6.0,7.1634822484681235
+resid,tremor,6.4,39.28514873414934
+resid+cme,downdip,6.4,36.322663640128475
+resid+cme,nearN,6.0,5.2085410578395415
+resid+cme,nearS,6.0,7.1634822484681235
+resid+cme,tremor,6.4,39.28514873414934

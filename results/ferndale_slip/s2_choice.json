@@ -1,0 +1,163 @@
+{
+ "lam": 0.1,
+ "damping_x_lam": 0.3,
+ "lam_status": "PROVISIONAL (min field error); the user chooses the criterion (amplitude bias / leakage) or coarser surfaces from s2_regularisation.csv / ffslip_s2_regularisation.png",
+ "lam_criterion": "min mean near-fault field error, tests 1a,1b,2,3_d0.5_sharp, 2-yr windows, noise x1",
+ "lam_damp_grid": [
+  [
+   0.01,
+   0.0
+  ],
+  [
+   0.01,
+   0.3
+  ],
+  [
+   0.01,
+   1.0
+  ],
+  [
+   0.02,
+   0.0
+  ],
+  [
+   0.02,
+   0.3
+  ],
+  [
+   0.02,
+   1.0
+  ],
+  [
+   0.05,
+   0.0
+  ],
+  [
+   0.05,
+   0.3
+  ],
+  [
+   0.05,
+   1.0
+  ],
+  [
+   0.1,
+   0.0
+  ],
+  [
+   0.1,
+   0.3
+  ],
+  [
+   0.1,
+   1.0
+  ],
+  [
+   0.2,
+   0.0
+  ],
+  [
+   0.2,
+   0.3
+  ],
+  [
+   0.2,
+   1.0
+  ],
+  [
+   0.5,
+   0.0
+  ],
+  [
+   0.5,
+   0.3
+  ],
+  [
+   0.5,
+   1.0
+  ],
+  [
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.3
+  ],
+  [
+   1.0,
+   1.0
+  ]
+ ],
+ "damping": "area-weighted, interface + a/u, s1/s2 exempt",
+ "fault_mult": 1.0,
+ "off_mult": 3.0,
+ "eps_floor": 0.0001,
+ "lam_t": 0.0,
+ "u_factor": 3.0,
+ "rake_half_deg": 30.0,
+ "data_path": "full+linear",
+ "cov": "param",
+ "cov_params": {
+  "1yr": {
+   "E": [
+    0.25,
+    10.0
+   ],
+   "N": [
+    0.15,
+    10.0
+   ],
+   "U": [
+    0.35,
+    10.0
+   ]
+  },
+  "half": {
+   "E": [
+    0.1,
+    5.0
+   ],
+   "N": [
+    0.15,
+    15.0
+   ],
+   "U": [
+    0.15,
+    10.0
+   ]
+  },
+  "two": {
+   "E": [
+    0.1,
+    10.0
+   ],
+   "N": [
+    0.05,
+    10.0
+   ],
+   "U": [
+    0.05,
+    7.0
+   ]
+  }
+ },
+ "noise_scale_a": {
+  "1yr_E": 0.91562680048492,
+  "half_E": 1.0452057227319604,
+  "two_E": 1.0819249326368836,
+  "1yr_N": 0.9080013090468295,
+  "half_N": 1.1825282167237712,
+  "two_N": 1.0077166872213297,
+  "1yr_U": 0.8924829167508729,
+  "half_U": 1.212729442490039,
+  "two_U": 1.1350242407484246
+ },
+ "nreal": 200,
+ "tau_afterslip_d": 10.0,
+ "far_rad_km": 30.0,
+ "smoke": false,
+ "runtime_s": 1686,
+ "offshore_inflation": 1.3830950559681439,
+ "offshore_status": "not interpreted"
+}

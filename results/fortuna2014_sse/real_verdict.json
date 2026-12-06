@@ -1,0 +1,12 @@
+{
+ "rule": "PRE-REGISTERED (code review 2026-12-03, written before the real run): an SSE is OBSERVED only if (1) resid region-max p < 0.05, (2) resid+cme region-max p < 0.10 with the same (primary) model, and (3) the network-median U predicted by the best SSE model is within 2 sigma (null sd of the network-median U) of the observed U. resid is the primary result. Otherwise: Mw90 bounds per region.",
+ "resid_best": "nearN conv",
+ "resid_region_max": 2.6709320067081705,
+ "resid_p": 0.6169844020797227,
+ "residcme_region_max": 0.5766876038233306,
+ "residcme_p": 0.7365684575389948,
+ "residcme_same_region_dchi2": 0.04634985135405145,
+ "U_check": true,
+ "observed": false,
+ "statement": "no SSE observed: bounds Mw90 downdip 6.4, nearN 6.0, nearS 6.0, tremor 6.4"
+}

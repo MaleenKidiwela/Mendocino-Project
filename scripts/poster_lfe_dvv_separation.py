@@ -7,7 +7,14 @@ source/receiver separation of coda dv/v (S+3..S+7 s, aligned on S, 60-day bins, 
   s_j deep (source-side) term per family, r_k shallow (receiver-side) term per station
 Data (no recomputation): data/sci/ducellier/srcrcv_shelly_G10_bins60_tau3-7_align_nobreaks_mc200/{common,source_series,
 receiver_series,source_terms,receiver_terms}.csv. Trend colours = trend / trend_err (red = slowing, as the other poster maps).
-Output poster/lfe_dvv_separation.{pdf,png}.  Usage: python -I scripts/poster_lfe_dvv_separation.py"""
+Output poster/lfe_dvv_separation.{pdf,png}.  Usage: python -I scripts/poster_lfe_dvv_separation.py
+--demean-sta (user 2026-12-02): each shallow (station) term minus its own mean over the bins where that station has data
+    (display only; trends in (d) unchanged) -> poster/lfe_dvv_separation_demeaned.{pdf,png}
+--fam-split (user 2026-12-02): in (b), mean of the families with positive trend and of those with negative trend (trend from
+    source_terms.csv); output name + '_famsplit'. Grouping by trend sign builds in opposite trends (selection), see NOTES.
+--fam-mean (user 2026-12-02): the same for the deep (family) terms in (b), output name + '_fammean'.
+--sta-mean (user 2026-12-02): thick line = mean over stations of the (demeaned) station terms in (c), output name + '_stamean'.
+--demean-fam (user 2026-12-02): the same for each deep (family) term; both flags -> poster/lfe_dvv_separation_demeaned_both.{pdf,png}"""
 import sys
 
 import numpy as np
@@ -48,6 +55,15 @@ MS = pd.DataFrame({c: S.index.isin(sorted(cnt_f.get(c, ()))) for c in S.columns}
 MR = pd.DataFrame({c: Rr.index.isin(sorted(cnt_s.get(c, ()))) for c in Rr.columns}, index=Rr.index)
 chk_f = (MS.sum() - ST.set_index('fam').nbins.reindex(MS.columns)).abs().max(); chk_s = (MR.sum() - RT.set_index('sta').nbins.reindex(MR.columns)).abs().max()
 print(f'mask check (bins with data vs the run tables): families max diff {chk_f}, stations max diff {chk_s}')
+DEMEAN = '--demean-sta' in sys.argv
+if DEMEAN:                                                     # user 2026-12-02: demean each station term over its data bins
+    Rr = Rr - Rr.where(MR).mean()
+    print('station-term means removed (%):', (Rr.where(MR).mean().abs().max()), 'max residual mean')
+DEMF = '--demean-fam' in sys.argv
+if DEMF:                                                       # user 2026-12-02: demean each family term over its data bins
+    print('family-term means before demeaning (%): min', round(float(S.where(MS).mean().min()), 4), 'max', round(float(S.where(MS).mean().max()), 4),
+          'median abs', round(float(S.where(MS).mean().abs().median()), 4))
+    S = S - S.where(MS).mean()
 QK = [('2021 M6.2', '2021-12-20'), ('2022 M6.4', '2022-12-20'), ('2024 M7.0', '2024-12-05')]
 DEEP, SHAL, INK = '#5e3c99', '#b35806', PF.INK
 
@@ -67,8 +83,8 @@ ax[0].set_ylabel('dv/v (%)')
 ax[0].set_title('Common to all LFE families and stations', loc='left', fontsize=18, fontweight='bold')
 ax[0].legend(loc='lower left', fontsize=13, ncol=2)
 # (b) deep, (c) shallow: same y-axis so the spreads compare directly
-for a, X, M_, col, ttl in ((ax[1], S, MS, DEEP, f'Deep: one term per LFE family ({S.shape[1]} families, 22–29 km)'),
-                       (ax[2], Rr, MR, SHAL, f'Shallow: one term per station ({Rr.shape[1]} stations)')):
+for a, X, M_, col, ttl in ((ax[1], S, MS, DEEP, f'Deep: one term per LFE family ({S.shape[1]} families, 22–29 km)' + (', each demeaned' if DEMF else '')),
+                       (ax[2], Rr, MR, SHAL, f'Shallow: one term per station ({Rr.shape[1]} stations)' + (', each demeaned' if DEMEAN else ''))):
     for c in X.columns:
         a.plot(X.index, X[c].where(M_[c]), '-', color=col, lw=1.1, alpha=0.55, zorder=2)
     a.set_ylabel('dv/v (%)')
@@ -77,6 +93,22 @@ for a, X, M_, col, ttl in ((ax[1], S, MS, DEEP, f'Deep: one term per LFE family 
     a.text(0.995, 0.04, f'median rms {rms:.3f} %', transform=a.transAxes, ha='right', va='bottom', fontsize=14, color=col,
            fontweight='bold', bbox=dict(fc='white', ec='none', alpha=0.85, pad=2))
     a.set_ylim(-0.25, 0.15)
+    if X is S and '--fam-split' in sys.argv:                    # user 2026-12-02: families split by the sign of their trend
+        tr = ST.set_index('fam').trend.reindex(X.columns)
+        for sgn, colr, nm in ((1, '#2166ac', 'positive trend (speeding up)'), (-1, '#b2182b', 'negative trend (slowing)')):
+            cols_ = tr.index[np.sign(tr) == sgn]
+            mg = X[cols_].where(M_[cols_]).mean(axis=1).where(X[cols_].where(M_[cols_]).count(axis=1) >= 3)
+            a.plot(mg.index, mg.values, '-o', color=colr, lw=2.6, ms=3.5, zorder=5, label=f'mean of {len(cols_)} families with {nm}')
+            print(nm, len(cols_), 'families:', list(cols_))
+        a.legend(loc='lower left', fontsize=13)
+    if ((X is Rr and '--sta-mean' in sys.argv) or (X is S and '--fam-mean' in sys.argv)):   # user 2026-12-02: mean of the terms
+        mr = X.where(M_).mean(axis=1); nr_ = X.where(M_).count(axis=1)
+        mr = mr.where(nr_ >= 5)
+        who = 'station' if X is Rr else 'family'
+        a.plot(mr.index, mr.values, '-o', color='#3b1f00' if X is Rr else '#2a124d', lw=2.6, ms=3.5, zorder=5,
+               label=f'mean of the {who} terms (bins with >= 5 {who}s)'.replace('familys', 'families'))
+        a.legend(loc='lower left', fontsize=13)
+        print(f'{who}-term mean: rms %.4f %%, min %.4f, max %.4f' % (np.sqrt(np.nanmean(mr ** 2)), np.nanmin(mr), np.nanmax(mr)))
 ax[0].set_ylim(-0.30, 0.20)
 for i, a in enumerate(ax):
     a.axhline(0, color=INK, lw=0.8, zorder=1)
@@ -124,4 +156,6 @@ fig.suptitle('LFE coda dv/v separated into common, deep and shallow parts', font
 fig.text(0.5, 0.935, '25 LFE families × 26 stations, coda S+3 to S+7 s, 60-day bins, 2008–2026.  '
          'dv/v(family, station, t) = common(t) + deep(family, t) + shallow(station, t).  Dashed = earthquakes.',
          ha='center', va='center', fontsize=14.5, color=PF.MUTED)
-PF.save(fig, 'lfe_dvv_separation')
+PF.save(fig, 'lfe_dvv_separation' + ('_demeaned_both' if (DEMEAN and DEMF) else '_demeaned' if DEMEAN else '_demeaned_fam' if DEMF else '')
+        + ('_stamean' if '--sta-mean' in sys.argv else '') + ('_fammean' if '--fam-mean' in sys.argv else '')
+        + ('_famsplit' if '--fam-split' in sys.argv else ''))

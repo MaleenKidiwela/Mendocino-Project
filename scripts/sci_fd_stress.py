@@ -22,7 +22,7 @@ import numpy as np, pandas as pd
 from multiprocessing import Pool
 from scipy.interpolate import RegularGridInterpolator
 from scipy.ndimage import gaussian_filter
-sys.path.append('/tmp/claude-39217/-home-seismic-LFE/8752e436-595d-48cf-ae65-861bb19eda8d/scratchpad/pylib')
+sys.path.append('/home/seismic/pylib')
 import cutde.halfspace as HS                                     # noqa: E402
 R0 = '/home/seismic/LFE'; F0 = f'{R0}/data/faults/ffm/shelly2024'; OUT = f'{R0}/data/sci/ferndale_stress'
 PROCS = int(sys.argv[1]) if len(sys.argv) > 1 else 8; sys.argv = sys.argv[:1]

@@ -1,0 +1,12 @@
+{
+ "offshore_sigma_inflation": 1.3830950559681439,
+ "from_": "max rms z of the exhaustive null over window sets / noise kinds, x1, cov param",
+ "rms_z_by_wset_kind": {
+  "w1_1yr": 1.2649025741098259,
+  "w1_half": 0.965633169432753,
+  "w1_two": 1.0238095328755765,
+  "w2_1yr": 1.3830950559681439
+ },
+ "n": 274,
+ "status": "offshore interface results NOT interpreted"
+}

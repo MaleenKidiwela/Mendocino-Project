@@ -1,0 +1,9 @@
+{
+ "n_events": 2995,
+ "frac_events_within_0p5": 0.5595993322203673,
+ "frac_events_within_1": 0.7429048414023373,
+ "n_cells": 1076,
+ "frac_cells_within_0p5": 0.23977695167286245,
+ "frac_cells_within_1": 0.47862453531598514,
+ "n_box_templates": 1260
+}

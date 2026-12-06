@@ -1,0 +1,5 @@
+kind,earthquake,noise,unclear
+detection_LOW,15,5,6
+detection_MEDIUM,66,2,10
+injection,15,0,0
+shifted_cc_null,0,14,1

@@ -1,0 +1,8 @@
+,0
+"persistent, reversed at the M6.6",-1.0
+"persistent, not reversed",0.0
+log decay tau 10 d (postseismic or transient locking),-0.83920575345245
+log decay tau 30 d (postseismic or transient locking),-0.7844699491554759
+log decay tau 100 d (postseismic or transient locking),-0.6948414585433149
+log decay tau 300 d (postseismic or transient locking),-0.5643560242284105
+log decay tau 1000 d (postseismic or transient locking),-0.36442448851681697

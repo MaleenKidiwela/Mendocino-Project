@@ -14,7 +14,15 @@ Data cached in the scratchpad after the first run (--reload to rebuild).
     mean over components) and SC 1-3 Hz from the 30-DAY backward stack (near = <= 30 km from the swarm: B045, KMPB, KCT, JCC); fixed sets = entities with >= 70 % of days 2013-09..2015-03 and >= 50 % of the reference
     window; each referenced to its 2013-09-01..2014-02-27 mean; daily median, shown where >= 50 % of the set has a value.
     The map's near-swarm pairs are the same fixed near set. Rain (d) from the Scotia gauge (NOAA GHCN-D USC00048045; file
-    data/sci/decline/raw/ghcn_USC00048045.csv, from NCEI by_station, QFLAG-flagged values dropped) instead of Eureka.  -> figures/paper/fig_fortuna2014_nomodel.{pdf,png}."""
+    data/sci/decline/raw/ghcn_USC00048045.csv, from NCEI by_station, QFLAG-flagged values dropped) instead of Eureka.  -> figures/paper/fig_fortuna2014_nomodel.{pdf,png}.
+--areal (user 2026-12-02): panel (a) shows GNSS areal strain on triangles of all near stations (scripts/sci_areal_panel.py) instead of
+    the GPS arrows: 2014/2016 = 60 d after the swarm start minus 60 d before; 2022 = strain-rate change 2023-24 vs 2009-21.
+    Faded + hatched = |value| < 2 sd of the same measurement on random dates. Output name + '_areal'.
+--onset (2026-12-03, --ep 2014 only; onset re-check, reviewed): swarm-start line at the matched-filter onset 2014-01-27; map (a) -> (a1)
+    GNSS offsets 1 Dec 2013-26 Jan 2014 and (a2) 27 Jan-1 Mar 2014 (re-check configs DecJan / P1, both vs. Sep-Oct 2013, same arrow
+    scale; a1 with areal strain, a2 without: not a reviewed result); new panel (e) daily network-median GNSS east with the 10 other years
+    and near-minus-far; quake panel = template-matching detections + ComCat + weekly counts (see onset_maps/onset_gps/onset_quakes).
+    Output name fig_fortuna2014_onset_*. The noise dv/v panels are unchanged."""
 import glob
 import json
 import sys
@@ -27,6 +35,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.gridspec import GridSpec  # noqa: E402
 import matplotlib.dates as mdates  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 
 R = '/home/seismic/LFE'
 sys.path.insert(0, f'{R}/scripts')
@@ -65,6 +75,32 @@ if EP == '2022':                                              # user 2026-12-01:
     TXT = dict(sw0='M6.4', q='', trem='tremor', maptitle='GPS motion, 21 Nov-19 Dec 2022 (vs. 60 days before)',
                tremmap='deep tremor\n21 Nov-19 Dec 2022', swname='2022 M6.4 epicentre', swxy=(-123.78, 40.90), out='fig_ferndale2022',
                qname='2022 M6.4', swpanel='Fault\nquakes (M)')
+if EP == '2021':                                              # user 2026-12-03: centred on the 2021-12-20 Petrolia M6.2 doublet
+    FOR = EPI64; M68 = None; SWR = None                       # (g) = all quakes in the 5-km fault box
+    T1, T2 = pd.Timestamp('2021-07-01'), pd.Timestamp('2022-09-30')
+    REF = (pd.Timestamp('2021-07-01'), pd.Timestamp('2021-12-15'))
+    SW0, Q68 = pd.Timestamp('2021-12-20 20:10'), None
+    TREM = [(SW0, SW0)]
+    MAPWIN = (SW0, SW0 + pd.Timedelta(days=59))
+    A.SPAN = (A.mj('2008-01-01'), A.mj('2024-06-30'))
+    TXT = dict(sw0='M6.2 Petrolia doublet', q='', trem='tremor', maptitle='GPS motion, 20 Dec 2021-17 Feb 2022 (vs. 60 days before)',
+               tremmap='deep tremor', swname='quakes in the fault box', swxy=(-123.78, 40.90), out='fig_petrolia2021', qname='',
+               swpanel='Quakes in\nfault box (M)', **{'from': 'epicentre'})
+QUIET = {'2017': ('2017-06-15', '2018-09-30', '2017-12-31', '15 Jun 2017-Sep 2018'),   # quiet periods on the fault (user 2026-12-02)
+         '2020': ('2020-04-15', '2021-07-15', '2020-10-31', '15 Apr 2020-15 Jul 2021'),
+         '2022pre': ('2022-03-01', '2022-12-20', '2022-06-30', '1 Mar-19 Dec 2022')}   # up to the M6.4 (user 2026-12-03)
+ONFAULT = ('2017', '2020')                                    # (g) = relocated on-fault quakes; others: every quake in the 5-km fault box
+if EP in QUIET:                                               # same figure, no event line; (g) = relocated on-fault quakes
+    FOR = EPI64; M68 = None; SWR = None
+    T1, T2 = pd.Timestamp(QUIET[EP][0]), pd.Timestamp(QUIET[EP][1])
+    REF = (T1, pd.Timestamp(QUIET[EP][2]))
+    SW0, Q68 = None, None
+    TREM = []
+    MAPWIN = (T1, T2)
+    if T2 > pd.Timestamp('2021-11-30'):
+        A.SPAN = (A.mj('2008-01-01'), A.mj('2024-06-30'))      # GPS series beyond the 2021-11-30 default
+    TXT = dict(sw0='', q='', trem='tremor', maptitle=f'GPS motion, {QUIET[EP][3]}', tremmap='deep tremor',
+               swname=('quakes in the fault box' if EP == '2022pre' else 'quakes on the fault'), swxy=(-123.78, 40.90), out=('fig_ferndale2022_pre' if EP == '2022pre' else f'fig_quiet{EP}'), qname='', swpanel=('Quakes in\nfault box (M)' if EP == '2022pre' else 'Fault\nquakes (M)'), **{'from': 'epicentre'})
 TXT.setdefault('qname', '2014 M6.8'); TXT.setdefault('swpanel', 'Swarm\n(M)'); TXT.setdefault('from', 'swarm')
 if EP == '2022':
     TXT.update({'from': 'epicentre', 'swname': 'quakes on the fault'})
@@ -206,6 +242,68 @@ def back10():
     return out
 
 
+ONSET = '--onset' in sys.argv and EP == '2014'
+SWLINE = pd.Timestamp('2014-01-27') if ONSET else SW0              # --onset: swarm-start line at the matched-filter onset
+RAMP = (pd.Timestamp('2013-11-23'), pd.Timestamp('2014-01-21'))   # re-check GNSS east ramp (timing_changepoint.csv, resid/all/E)
+ONS = f'{R}/data/sci/fortuna2014_onset'
+
+
+def load_onset():
+    """--onset (2026-12-03) data, all from the reviewed onset re-check (scripts/sci_fortuna2014_onset_recheck.py) and the MF scans:
+    gpsE = daily network-median GNSS east, 'resid' series of sci_fortuna2014_gps.series() (CME removed, seasonal removed), each
+           station relative to its 2013-09-01..10-31 mean (= timing_daily_network_median.csv, extended to Mar 2015); all / <= 45 km /
+           > 45 km from the swarm;
+    years = same recipe for the re-check's 10 other years (Sep 1 .. Mar 9, the year's own Sep-Oct reference), on 2013-14 dates;
+    mf    = swarm-location MF detections as sci_fortuna_tremor_onset.py (swarm-scan fault-box templates at x 24-34 km, |y| < 6 km +
+           near-fault low-FI templates, deduplicated +-3 s), cat_match = within +-5 s of a ComCat event (local catalogue, all M)."""
+    import sci_fortuna2014_onset_recheck as RC
+    import sci_fortuna_tremor_common as TC
+    from sci_fortuna_tremor_mf import dedupe
+    Mg = pd.read_csv(f'{G.OUT}/station_meta.csv'); Mg = Mg[Mg.set == 'near'].reset_index(drop=True)
+    days = np.arange(A.SPAN[0], A.SPAN[1] + 1)
+    Rz = pd.read_csv(f'{G.OUT}/near_resid.csv.gz')
+    V = np.full((len(days), len(Mg), 3), np.nan)                   # = A.series()['resid'] (the noseas variants are not needed)
+    for j, s in enumerate(Mg.sta):
+        d = Rz[(Rz.sta == s) & (Rz.mjd >= A.SPAN[0]) & (Rz.mjd <= A.SPAN[1])]
+        V[(d.mjd.values - A.SPAN[0]).astype(int), j] = d[['e', 'n', 'u']].values
+    dist = RC.dist_fort(Mg.lat.values, Mg.lon.values)
+
+    def netmed(a, b, r0, r1, sel):
+        w = (days >= G.dt2mjd(a)) & (days <= G.dt2mjd(b)); r = (days >= G.dt2mjd(r0)) & (days <= G.dt2mjd(r1))
+        Yd = V[:, sel, 0] - np.nanmean(V[r][:, sel, 0], axis=0)
+        with np.errstate(all='ignore'):
+            return pd.Series(np.nanmedian(Yd[w], axis=1), index=G.mjd2dt(days[w]))
+    gpsE = pd.DataFrame({nm: netmed('2013-07-01', '2015-04-30', *RC.REF, sel) for nm, sel in
+                         (('all', np.ones(len(Mg), bool)), ('near', dist <= 45), ('far', dist > 45))})
+    nE = dict(all=len(Mg), near=int((dist <= 45).sum()), far=int((dist > 45).sum()))
+    yrs = {}
+    for yr in range(2008, 2021):                                    # the re-check's other-year selection (stage_timing)
+        a, b = pd.Timestamp(f'{yr}-09-01'), pd.Timestamp(f'{yr + 1}-03-09')
+        if yr == 2013 or RC.bad_span(G.dt2mjd(a) - 6, G.dt2mjd(b) + 5):
+            continue
+        s = netmed(a, b, a, pd.Timestamp(f'{yr}-10-31'), np.ones(len(Mg), bool))
+        if s.notna().sum() < 150:
+            continue
+        s.index = pd.Timestamp('2013-09-01') + (s.index - a)
+        yrs[yr] = s
+    years = pd.DataFrame(yrs)
+    T = pd.read_csv(f'{TC.OUT}/mf_swarm_templates.csv'); TL = pd.read_csv(f'{TC.OUT}/mf_lfe_templates.csv')
+    sw_ids = set(T[(T.group == 'fault_box') & T.x.between(24, 34) & (T.y.abs() < 6)].id)
+    lf_ids = set(TL[TC.near_fault(TL.x, TL.y, TL.dep)].id)
+    S = pd.read_csv(f'{TC.OUT}/mf_swarm_detections.csv'); L = pd.read_csv(f'{TC.OUT}/mf_lfe_detections.csv')
+    D = pd.concat([S[S.template.isin(sw_ids)].assign(scan='swarm'), L[L.template.isin(lf_ids)].assign(scan='lowFI')], ignore_index=True)
+    D['time'] = pd.to_datetime(D.time)
+    D = dedupe(D, 3.0).reset_index(drop=True)
+    cat = TC.load_catalog()
+    ct = np.sort(cat.t.values.astype('datetime64[ms]').astype(np.int64)); dt_ = D.time.values.astype('datetime64[ms]').astype(np.int64)
+    k = np.clip(np.searchsorted(ct, dt_), 1, len(ct) - 1)
+    D['cat_match'] = np.minimum(np.abs(dt_ - ct[k - 1]), np.abs(dt_ - ct[k])) <= 5000
+    CP = pd.read_csv(f'{ONS}/timing_changepoint.csv')
+    cp = CP[(CP.variant == 'resid') & (CP.stations == 'all') & (CP.comp == 'E') & (CP.model == 'flat-ramp-slope')].iloc[0].to_dict()
+    A13 = pd.read_csv(f'{ONS}/areal13.csv'); A13 = A13[A13.config == 'DecJan']
+    return dict(gpsE=gpsE, nE=nE, years=years, mf=D[['time', 'mag', 'ratio', 'scan', 'cat_match']], cp=cp, A13=A13)
+
+
 CACHE = f'/tmp/claude-39217/-home-seismic-LFE/d78b0ece-5a22-4a69-a8eb-eb2c7e784844/scratchpad/fig_fortuna2014_cache{"" if EP == "2014" else "_" + EP}.pkl'
 VER = '#D55E00'; GREY = '#6e6e6e'; SKY = '#56B4E9'; TREMC = '#009E73'; SWC = '#5e3c99'; RAINC = '#0072B2'; FAULTC = '#E69F00'; S16C = '#0072B2'
 
@@ -221,9 +319,136 @@ def tsfmt(a, label, last=False):
         plt.setp(a.get_xticklabels(), visible=False)
     for t0, t1 in ([] if '--nomodel' in sys.argv else TREM):     # no tremor shading in --nomodel (user 2026-12-01: tremor is far from the swarm)
         a.axvspan(t0, t1 + pd.Timedelta(days=1), color=TREMC, alpha=0.12, lw=0, zorder=0)
-    a.axvline(SW0, color=SWC, ls=(0, (1.5, 1.2)), lw=0.9, zorder=1)
+    if SW0 is not None:
+        a.axvline(SWLINE, color=SWC, ls=(0, (1.5, 1.2)), lw=0.9, zorder=1)
     if Q68 is not None:
         a.axvline(Q68, color=P.RED, ls=(0, (4, 2)), lw=0.8, zorder=1)
+
+
+MINUS = lambda x, f='+.2f': format(x, f).replace('-', '−')   # noqa: E731
+
+
+def onset_maps(fig, am1, am2, co, D, OD, lgx):
+    """--onset maps, same style and arrow scale, true-scale geometry. Arrows = GNSS offsets of the onset re-check
+    (gnss_offsets.csv, variant resid = CME and seasonal removed; black = |offset / random-date sd| > 2.5).
+    (a1) config DecJan: mean 2013-12-01..2014-01-26 minus mean 2013-09-01..10-31; triangles = areal13.csv DecJan (value = raw minus the
+         random-date median, z vs random dates; no triangle |z| >= 2, drawn faded).
+    (a2) config P1: mean 2014-01-27..03-01 minus the same Sep-Oct 2013 mean (the re-check's reviewed early-swarm window, ends 9 days
+         before the M6.8); areal strain and north offsets are not reviewed results -> triangles as outlines only, with a note.
+    CME6 is left out: same site as CME5 but east -3.5 mm (CME5 -0.4 mm) in DecJan, a single-series problem."""
+    from matplotlib.colors import TwoSlopeNorm
+    Og = pd.read_csv(f'{ONS}/gnss_offsets.csv'); Og = Og[(Og.variant == 'resid') & (Og.sta != 'CME6')]
+    NT = pd.read_csv(f'{ONS}/gnss_network_medians.csv')
+    St = pd.read_csv(f'{R}/data/sci/gnss/stations.csv').drop_duplicates('sta').set_index('sta')
+    A13 = OD['A13']; tri = A13[A13.kind == 'triangle']
+    vmA = 150.0; cmA = plt.get_cmap('RdBu_r'); nA = TwoSlopeNorm(0, -vmA, vmA)
+    ASC = 0.07                                                     # degrees of latitude per mm, both maps
+    X0, X1, Y0, Y1 = -124.47, -123.66, 40.07, 40.87
+    SW = D['SW']; nsig = 0
+    for am, cfg, lab, ttl in ((am1, 'DecJan', 'a1', 'Before the swarm: 1 Dec 2013-26 Jan 2014'),
+                              (am2, 'P1', 'a2', 'Early swarm: 27 Jan-1 Mar 2014')):
+        am.plot(co.lon, co.lat, '-', color=P.INK, lw=0.5, zorder=2)
+        for r in tri.itertuples():
+            v = r.item.split('-'); lo, la = St.lon[v].values, St.lat[v].values
+            if cfg == 'DecJan' and np.isfinite(r.val):
+                am.fill(lo, la, facecolor=cmA(nA(np.clip(r.val, -vmA, vmA))), edgecolor='0.55', lw=0.3, alpha=0.45, zorder=1.5)
+                am.text(lo.mean(), la.mean(), f'{MINUS(r.val, "+.0f")}\n(z {MINUS(r.z, "+.1f")})', ha='center', va='center', fontsize=4.0,
+                        color='0.25', zorder=8)
+            else:
+                am.fill(lo, la, facecolor='none', edgecolor='0.7', lw=0.3, zorder=1.5)
+        a74 = np.radians(74); Lf = 44.0
+        am.plot([EPI64[1], EPI64[1] + Lf * np.sin(a74) / (111.195 * np.cos(np.radians(EPI64[0])))], [EPI64[0], EPI64[0] + Lf * np.cos(a74) / 111.195],
+                '-', color=FAULTC, lw=2.0, solid_capstyle='round', zorder=3)
+        am.scatter(SW.longitude, SW.latitude, s=6, c=SWC, edgecolor='white', lw=0.2, zorder=7)
+        o = Og[(Og.config == cfg) & Og.lon.between(X0, X1) & Og.lat.between(Y0, Y1)]
+        for r in o.itertuples():
+            am.plot(r.lon, r.lat, '^', ms=3.0, color=P.INK, zorder=9)
+            e_ = r.lon > -123.75                                   # east-edge stations: label on the left
+            am.text(r.lon + (-0.010 if e_ else 0.012), r.lat + (-0.015 if e_ else 0.010), r.sta, fontsize=4.5, zorder=9, clip_on=True,
+                    ha='right' if e_ else 'left', va='top' if e_ else 'baseline')
+            if np.isfinite(r.dE) and np.isfinite(r.dN):
+                sig = np.hypot(r.dE / r.sdE, r.dN / r.sdN) > 2.5; nsig += int(sig)
+                am.annotate('', (r.lon + ASC * r.dE / np.cos(np.radians(r.lat)), r.lat + ASC * r.dN), (r.lon, r.lat),
+                            arrowprops=dict(arrowstyle='-|>', color=P.INK if sig else '0.45', lw=0.9 if sig else 0.7, mutation_scale=5), zorder=9)
+        nm = NT[(NT.config == cfg) & (NT.variant == 'resid') & (NT.stations == 'all') & (NT.comp == 'E')].iloc[0]
+        am.text(0.03, 0.03, f'median east of {int(nm.n_sta)} series: {MINUS(nm.median_mm)} mm\n'
+                f'{int(nm.k_le_years)} of {int(nm.n_years)} other years as far west'
+                + ('\nareal strain, north offsets: not significant (review)' if cfg == 'P1' else ''), transform=am.transAxes, fontsize=5.5, va='bottom', ha='left',
+                zorder=10, bbox=dict(fc='white', ec='none', pad=0.6, alpha=0.85))
+        am.set_xlim(X0, X1); am.set_ylim(Y0, Y1); am.set_aspect(1 / np.cos(np.radians(40.5)))
+        am.set_xlabel('Longitude (°)'); am.xaxis.set_major_locator(MaxNLocator(3)); am.yaxis.set_major_locator(MaxNLocator(4))
+        am.set_title(f'{ttl}\nGPS vs. Sep-Oct 2013', loc='left', pad=3)
+        P.letter(am, lab, x=-0.01)
+    am1.set_ylabel('Latitude (°)', labelpad=1); plt.setp(am2.get_yticklabels(), visible=False)
+    for am in (am1, am2):
+        am.annotate('', (-124.42 + ASC / np.cos(np.radians(40.82)), 40.82), (-124.42, 40.82), arrowprops=dict(arrowstyle='-|>', color=P.INK, lw=0.9, mutation_scale=5))
+        am.text(-124.42, 40.835, '1 mm', fontsize=5.5)
+    cax = lgx[0].inset_axes([0.12, 0.80, 0.6, 0.14])
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=nA, cmap=cmA), cax=cax, orientation='horizontal', ticks=[-vmA, 0, vmA])
+    cb.set_label('(a1) areal strain (nanostrain, + = expansion);\nno triangle |z| ≥ 2 (z vs. random dates)', fontsize=5.5, labelpad=1)
+    cb.ax.tick_params(labelsize=5, length=1.5, pad=1); cb.outline.set_linewidth(0.4)
+    hl = [*([Line2D([], [], color=P.INK, lw=1, label='GPS offset > 2.5 sd of random dates')] if nsig else []),
+          Line2D([], [], color='0.45', lw=0.8, label='GPS offset ≤ 2.5 sd' if nsig else 'GPS offset (each station ≤ 2.5 sd of random dates)'),
+          Line2D([], [], color=FAULTC, lw=2, label='2022 M6.4 fault (purple dots: 2014 Fortuna swarm)')]
+    lgx[1].legend(handles=hl, loc='upper left', ncol=1, fontsize=5.6, handlelength=1.3, borderpad=0.0, labelspacing=0.3, columnspacing=0.8)
+
+
+def onset_gps(a, OD):
+    """--onset panel: daily network-median GNSS east (resid, each series vs its Sep-Oct 2013 mean), 15-day centred mean; grey band =
+    the same calendar weeks (Sep 1 - Mar 9) in the re-check's 10 other years, each vs its own Sep-Oct (10-90 % of the 15-day means)."""
+    sm = lambda s: s.rolling(15, center=True, min_periods=8).mean()  # noqa: E731
+    E = OD['gpsE']; Y = sm(OD['years']); cp = OD['cp']
+    NT = pd.read_csv(f'{ONS}/gnss_network_medians.csv'); NT = NT[(NT.config == 'P1') & (NT.variant == 'resid') & (NT.comp == 'E')].set_index('stations')
+    nE = dict(all=int(NT.n_sta['all']), near=int(NT.n_sta['le45km']), far=int(NT.n_sta['gt45km']))   # series with data (1 of 56 has none)
+    a.axvspan(*RAMP, color=FAULTC, alpha=0.16, lw=0, zorder=0)
+    a.fill_between(Y.index, Y.quantile(0.1, axis=1), Y.quantile(0.9, axis=1), color='0.80', lw=0, zorder=1)
+    a.plot(E.index, E['all'], '-', color=P.INK, lw=0.3, alpha=0.22, zorder=2)
+    a.plot(E.index, sm(E['all']), '-', color=P.INK, lw=1.4, zorder=4)
+    nf = sm(E['near'] - E['far'])[:Q68.normalize() - pd.Timedelta(days=1)]          # near minus far up to the M6.8
+    a.plot(nf.index, nf.values, '-', color=VER, lw=1.0, zorder=3)
+    a.axhline(0, color=P.INK, lw=0.4, zorder=1)
+    tsfmt(a, 'GPS east (mm)\nvs. Sep-Oct 2013')
+    a.set_ylim(-1.35, 1.35)
+    a.text(RAMP[1] - pd.Timedelta(days=4), 1.30, f'westward {MINUS(cp["amp_mm"], "+.1f")} mm, 23 Nov-21 Jan:\n{int(cp["k_years_amp_as_west"])} of {int(cp["n_years"])} other years as large',
+           fontsize=5.8, ha='right', va='top', color=P.INK)
+    hg = [Line2D([], [], color=P.INK, lw=1.4, label=f'network median, {nE["all"]} series (15-day mean; thin = daily)'),
+          Patch(color='0.80', label='same weeks, 10 other years (10-90 %)'),
+          Line2D([], [], color=VER, lw=1.0, label=f'{nE["near"]} series ≤ 45 km minus {nE["far"]} > 45 km from swarm (to the M6.8)')]
+    a.legend(handles=hg, loc='upper left', bbox_to_anchor=(0.36, 1.0), ncol=1, fontsize=5.8, handlelength=1.4, labelspacing=0.3)
+
+
+def onset_quakes(a, SW, OD):
+    """--onset panel (h): ONLY the swarm-location MF detections behind swarm_onset_weekly.csv (sci_fortuna_tremor_onset.py: swarm-scan
+    fault-box templates at x 24-34 km, |y| < 6 km + near-fault low-FI templates, deduplicated +-3 s), 2013-09-02..2015-03-01 (= the weekly
+    table, N 5,225). Dots = detections not within +-5 s of a ComCat event (amplitude-ratio M): dark = ratio (mean CC / threshold) >= 2,
+    light = 1-2. Purple = catalogued swarm events (ComCat). Bars (right, log) = weekly mf_all and mf_ratio_ge2 from swarm_onset_weekly.csv."""
+    W = pd.read_csv(f'{R}/data/sci/fortuna2014_tremor/swarm_onset_weekly.csv', parse_dates=['week_start']).set_index('week_start')
+    Dm = OD['mf']; Dm = Dm[(Dm.time >= W.index[0]) & (Dm.time < W.index[-1] + pd.Timedelta(days=7))]
+    N = len(Dm); assert N == int(W.mf_all.sum()), (N, int(W.mf_all.sum()))
+    mo = Dm[~Dm.cat_match]; lo, hi = mo[mo.ratio < 2], mo[mo.ratio >= 2]
+    y0 = -1.0
+    a.scatter(hi.time, hi.mag, s=1.4, c='0.22', lw=0, zorder=2.5, rasterized=True)
+    a.vlines(SW.t, y0, SW.mag, color=SWC, lw=0.7, zorder=3); a.plot(SW.t, SW.mag, 'o', ms=1.8, color=SWC, zorder=3)
+    tsfmt(a, 'Swarm\n(M)')
+    a.set_ylim(y0, 5.65); a.set_yticks([0, 2])
+    b = a.twinx()                                                  # weekly counts behind the magnitudes
+    x = W.index
+    b.bar(x, W.mf_ratio_ge2.where(W.mf_ratio_ge2 > 0).values, width=7, align='edge', bottom=0, color='#a58fc8', lw=0, zorder=0.5)
+    a.set_zorder(b.get_zorder() + 1); a.patch.set_visible(False)
+    b.set_yscale('log'); b.set_ylim(0.6, 3e3); b.set_yticks([1, 10, 100]); b.set_yticklabels(['1', '10', '100'])
+    b.spines['right'].set_visible(True); b.spines['top'].set_visible(False); b.tick_params(axis='y', labelsize=5.5, length=2, pad=1)
+    b.set_ylabel('per week', fontsize=6, labelpad=1)
+    a.annotate('27 Nov M1.9, 5 km E of the swarm\n+ aftershocks', xy=(pd.Timestamp('2013-11-27'), 2.05), xytext=(pd.Timestamp('2013-09-06'), 2.25),
+               fontsize=5.6, ha='left', va='bottom', arrowprops=dict(arrowstyle='-', color=P.INK, lw=0.5))
+    on = pd.Timestamp('2014-01-27'); r_on = int(W.mf_ratio_ge2[on]); r_pre = W.mf_ratio_ge2['2013-12-02':'2014-01-20']
+    a.text(on - pd.Timedelta(days=4), 5.5, f'swarm starts: high-quality detections\njump from {int(r_pre.min())}-{int(r_pre.max())}/week '
+           f'(2 Dec-20 Jan) to {r_on}/week', fontsize=5.6, ha='right', va='top', color=SWC, zorder=12)
+    hq = [Line2D([], [], ls='', marker='o', ms=2.0, color='0.22', label=f'not catalogued ({len(hi):,})'),
+          Patch(color='#a58fc8', label=f'per week, right ({int(W.mf_ratio_ge2.sum()):,})'),
+          Line2D([], [], color=SWC, lw=0.8, marker='o', ms=1.8, label=f'catalogued, ComCat ({len(SW)})')]
+    lg = a.legend(handles=hq, loc='upper right', ncol=3, fontsize=5.6, handlelength=1.2, columnspacing=0.9, labelspacing=0.25,
+                  title='template matching at the swarm location, ratio \u2265 2 (meancc \u2265 2 \u00d7 threshold)', title_fontsize=5.6)
+    lg._legend_box.align = 'left'; lg.set_zorder(12)
 
 
 def main():
@@ -233,61 +458,144 @@ def main():
     else:
         D = load(); pickle.dump(D, open(CACHE, 'wb'))
     NOMODEL = '--nomodel' in sys.argv
+    if EP in ONFAULT:                                             # (g) = quakes ON the fault (user 2026-12-02): hypoDD relocations
+        Rl = pd.read_csv(f'{R}/data/sci/ferndale_hypodd/run_main/reloc.csv')   # within 1 km of the plane, 15-21 km deep
+        KX_, U_ = 111.195 * np.cos(np.radians(40.55)), np.array([np.sin(np.radians(74.0)), np.cos(np.radians(74.0))])
+        e_ = (Rl.lon - EPI64[1]) * KX_; n_ = (Rl.lat - EPI64[0]) * 111.195
+        xf, yf = e_ * U_[0] + n_ * U_[1], -e_ * U_[1] + n_ * U_[0]
+        Rl['t'] = pd.to_datetime(Rl.time.str[:19])
+        q_ = Rl[(yf.abs() <= 1.0) & xf.between(-5, 37) & Rl.depth.between(15, 21) & Rl.t.between(T1, T2)]
+        D['SW'] = pd.DataFrame(dict(t=q_.t, mag=q_.mag, latitude=q_.lat, longitude=q_.lon, depth=q_.depth))
+        TXT['swpanel'] = 'On-fault\nquakes (M)'; TXT['swname'] = 'quakes on the fault plane'
+        print('on-fault quakes in the window:', len(q_))
     if NOMODEL:
         B10 = back10()
         ser, meta, near, _ = B10['IS']
         D['pa'], D['pb'], D['nr'] = list(meta.a), list(meta.b), near
         SI_ = pd.read_csv(f'{R}/data/sci/noise_is/sites.csv').set_index('site'); SI_.loc['KCPC'] = SI_.loc['KCPB']
         D['CL'] = SI_                                                     # coordinates for the short-period pairs on map (a)
+    OD = None
+    if ONSET:
+        PK = CACHE.replace('.pkl', '_onset.pkl')
+        if os.path.exists(PK) and '--reload' not in sys.argv:
+            OD = pickle.load(open(PK, 'rb'))
+        else:
+            OD = load_onset(); pickle.dump(OD, open(PK, 'wb'))
     P.style()
-    fig = plt.figure(figsize=(P.COL2, 228 * P.MM))
+    fig = plt.figure(figsize=(P.COL2, (252 if ONSET else 228) * P.MM))
     top = GridSpec(2, 2, width_ratios=[1.0, 1.08], height_ratios=[1.0, 0.62], left=0.065, right=0.99, top=0.985, bottom=0.60, wspace=0.16, hspace=0.30)
     hr = [0.55, 1.35, 0.75, 0.6, 0.6, 1.2, 1.2] if NOMODEL else [0.55, 1.0, 1.0, 0.6, 0.6, 1.25, 1.25]   # --nomodel: GPS east emphasised
-    bot = GridSpec(7, 1, height_ratios=hr, left=0.065, right=0.99, top=0.555, bottom=0.035, hspace=0.14)
-    am = fig.add_subplot(top[:, 0]); az = fig.add_subplot(top[0, 1]); asec = fig.add_subplot(top[1, 1])
-    ax = [fig.add_subplot(bot[i]) for i in range(7)]
+    ATS = '--areal' in sys.argv                                   # user 2026-12-02: GPS east/up panels -> one areal-strain panel
+    if ATS:
+        hr = [0.55, 1.75, 0.6, 0.6, 1.2, 1.2]
+    if ONSET:                                                     # (a1) | (a2) | (b) over (c); new GPS east panel above the areal strain
+        hr = [0.5, 1.4, 1.25, 0.5, 1.05, 1.2, 1.2]
+        topm = GridSpec(1, 2, left=0.055, right=0.655, top=0.985, bottom=0.685, wspace=0.05)
+        topr = GridSpec(2, 1, height_ratios=[1.0, 0.85], left=0.725, right=0.99, top=0.985, bottom=0.685, hspace=0.32)
+        lgx = [fig.add_axes([0.055, 0.600, 0.29, 0.045]), fig.add_axes([0.365, 0.600, 0.29, 0.045]), fig.add_axes([0.70, 0.600, 0.29, 0.045])]
+        for a_ in lgx:
+            a_.axis('off')
+    bot = GridSpec(len(hr), 1, height_ratios=hr, left=0.065, right=0.99, top=0.572 if ONSET else 0.555, bottom=0.035, hspace=0.14)
+    if ONSET:
+        am1 = fig.add_subplot(topm[0]); am2 = fig.add_subplot(topm[1], sharex=am1, sharey=am1)
+        az = fig.add_subplot(topr[0]); asec = fig.add_subplot(topr[1])
+    else:
+        am = fig.add_subplot(top[:, 0]); az = fig.add_subplot(top[0, 1]); asec = fig.add_subplot(top[1, 1])
+    ax = [fig.add_subplot(bot[i]) for i in range(len(hr))]
     for a in ax[1:]:
         a.sharex(ax[0])
+    axE = ax.pop(1) if ONSET else None                            # --onset: GPS east (new panel e)
+    if ATS:
+        ax.insert(2, None)                                        # keep the old indices: ax[1] = areal strain, no ax[2]
     co = pd.read_csv(f'{R}/data/maps/coast_ne10m_mtj.csv')
-    # ---------------- (a) regional map
-    am.plot(co.lon, co.lat, '-', color=P.INK, lw=0.5, zorder=2)
-    CL, pa, pb, nr = D['CL'], D['pa'], D['pb'], D['nr']
-    for i in np.where(nr)[0]:
-        am.plot([CL.lon[pa[i]], CL.lon[pb[i]]], [CL.lat[pa[i]], CL.lat[pb[i]]], '-', color=VER, lw=0.25, alpha=0.30, zorder=1)
-    T = D['T']; tw = T[(T.t >= MAPWIN[0]) & (T.t <= MAPWIN[1] + pd.Timedelta(days=1))]
-    am.scatter(tw.lon, tw.lat, s=0.6, c=TREMC, alpha=0.35, lw=0, zorder=1, rasterized=True)
-    O, pred = D['O'], D['pred']; cl = np.cos(np.radians(O.lat.values)); sc_ = 5.0
-    if not NOMODEL:
-        am.quiver(O.lon, O.lat, pred[:, 0] / cl, pred[:, 1], angles='xy', scale_units='xy', scale=sc_, color=SKY, width=0.0045, headwidth=3.5, zorder=4)
-    am.quiver(O.lon, O.lat, O.dE / cl, O.dN, angles='xy', scale_units='xy', scale=sc_, color=P.INK, width=0.0030, headwidth=3.5, zorder=5)
-    up = am.scatter(O.lon, O.lat, s=9, c=O.dU, cmap='RdBu_r', vmin=-3, vmax=3, edgecolor=P.INK, lw=0.25, zorder=6)
-    a74 = np.radians(74); Lf = 44.0
-    am.plot([EPI64[1], EPI64[1] + Lf * np.sin(a74) / (111.195 * np.cos(np.radians(EPI64[0])))], [EPI64[0], EPI64[0] + Lf * np.cos(a74) / 111.195],
-            '-', color=FAULTC, lw=2.2, solid_capstyle='round', zorder=3)
-    SW = D['SW']; am.scatter(SW.longitude, SW.latitude, s=7, c=SWC, edgecolor='white', lw=0.2, zorder=7)
-    if M68 is not None:
-        am.plot(M68[1], M68[0], '*', ms=9, color=P.RED, mec=P.INK, mew=0.4, zorder=7)
-        am.text(M68[1], M68[0] - 0.09, TXT['qname'], ha='center', va='top', fontsize=6.5, color=P.RED)
-    am.annotate(TXT['swname'], xy=(FOR[1], FOR[0]), xytext=TXT['swxy'], fontsize=6.5, color=SWC, ha='left',
-                arrowprops=dict(arrowstyle='-', color=SWC, lw=0.5))
-    am.text(-122.95, 41.28, TXT['tremmap'], color=TREMC, fontsize=6.5, ha='center')
-    am.quiver([-125.25], [41.30], [1 / np.cos(np.radians(41.3))], [0], angles='xy', scale_units='xy', scale=sc_, color=P.INK, width=0.0030, headwidth=3.5)
-    am.text(-125.25, 41.35, '1 mm', fontsize=6.5)
-    am.set_xlim(-125.35, -122.35); am.set_ylim(39.05, 41.45); am.set_aspect(1 / np.cos(np.radians(40.25)))
-    am.set_xlabel('Longitude (°)'); am.set_ylabel('Latitude (°)', labelpad=1)
-    am.xaxis.set_major_locator(MaxNLocator(4)); am.yaxis.set_major_locator(MaxNLocator(5))
-    from matplotlib.lines import Line2D
-    from matplotlib.patches import Patch
-    hl = [Line2D([], [], color=P.INK, lw=1, label='GPS, observed'),
-          *([] if NOMODEL else [Line2D([], [], color=SKY, lw=1.6, label=f'model: drought ({D["water"]:.0f} mm water)\n+ deep slow slip (Mw {D["mw"]:.1f})')]),
-          Line2D([], [], color=FAULTC, lw=2, label='2022 Ferndale M6.4 fault'),
-          Line2D([], [], color=VER, lw=0.6, label='station pairs near the swarm')]
-    am.legend(handles=hl, loc='lower left', bbox_to_anchor=(0.0, 0.0), fontsize=6, handlelength=1.4, borderpad=0.3)
-    cax = am.inset_axes([0.73, 0.06, 0.22, 0.025])
-    cb = fig.colorbar(up, cax=cax, orientation='horizontal', ticks=[-3, 0, 3]); cb.ax.tick_params(labelsize=5.5, length=1.5, pad=1)
-    cb.set_label('GPS up (mm)', fontsize=6, labelpad=1); cb.outline.set_linewidth(0.4)
-    am.set_title(TXT['maptitle'], loc='left', pad=3)
-    P.letter(am, 'a', x=-0.01)
+    if not ONSET:                                                 # --onset: maps (a1)/(a2) drawn by onset_maps()
+        # ---------------- (a) regional map
+        am.plot(co.lon, co.lat, '-', color=P.INK, lw=0.5, zorder=2)
+        CL, pa, pb, nr = D['CL'], D['pa'], D['pb'], D['nr']
+        for i in np.where(nr)[0]:                                   # station pairs near the swarm (kept in --areal, user 2026-12-02)
+            am.plot([CL.lon[pa[i]], CL.lon[pb[i]]], [CL.lat[pa[i]], CL.lat[pb[i]]], '-', color=VER, lw=0.25 if '--areal' not in sys.argv else 0.3, alpha=0.30 if '--areal' not in sys.argv else 0.6, zorder=1 if '--areal' not in sys.argv else 2)
+        AWIN = {'2014': (SW0, SW0 + pd.Timedelta(days=59)), '2016': (SW0, SW0 + pd.Timedelta(days=59)), '2021': (SW0, SW0 + pd.Timedelta(days=59)), **{k: (T1, T2) for k in QUIET},
+                '2022': (pd.Timestamp('2023-01-19'), pd.Timestamp('2024-12-04'))}[EP] if '--areal' in sys.argv else MAPWIN
+        T = D['T']; tw = T[(T.t >= AWIN[0]) & (T.t <= AWIN[1] + pd.Timedelta(days=1))]
+        if '--areal' not in sys.argv:
+            am.scatter(tw.lon, tw.lat, s=0.6, c=TREMC, alpha=0.35, lw=0, zorder=1, rasterized=True)
+        O, pred = D['O'], D['pred']; cl = np.cos(np.radians(O.lat.values)); sc_ = 5.0
+        AREAL = '--areal' in sys.argv
+        if AREAL:                                                     # user 2026-12-02: as figures/gnss_rate_change_2022.png
+            import sci_areal_panel as AP
+            from matplotlib.colors import TwoSlopeNorm
+            EA, ST13 = AP.panel13(EP)
+            vmA = 300.0 if (EP == '2022' or EP in QUIET) else float(np.ceil(np.nanpercentile(np.abs(EA.val), 95) / 50) * 50)
+            cmA = plt.get_cmap('RdBu_r'); nA = TwoSlopeNorm(0, -vmA, vmA)
+            for r in EA.itertuples():
+                cxy = (np.mean(r.lon), np.mean(r.lat))
+                if not np.isfinite(r.val):
+                    am.fill(r.lon, r.lat, facecolor='white', hatch='////', edgecolor='0.6', lw=0.3, zorder=1.5)
+                    am.text(*cxy, 'no data', ha='center', va='center', fontsize=4.5, color='0.4', zorder=8)
+                    continue
+                am.fill(r.lon, r.lat, facecolor=cmA(nA(np.clip(r.val, -vmA, vmA))), edgecolor='0.4', lw=0.3, alpha=0.9, zorder=1.5)
+                am.text(*cxy, f'{r.val:+.0f}\n(z {r.val / r.sd:+.1f})', ha='center', va='center', fontsize=4.5, zorder=8)
+            ASC = 0.03                                                 # degrees of latitude per mm (or mm/yr)
+            for r in ST13.itertuples():
+                am.plot(r.lon, r.lat, '^', ms=3.2, color=P.INK, zorder=9)
+                am.text(r.lon + 0.012, r.lat + 0.012, r.sta, fontsize=4.8, zorder=9)
+                if np.isfinite(r.dE) and np.isfinite(r.dN):
+                    sig = np.hypot(r.dE / r.sE, r.dN / r.sN) > 2.5
+                    am.annotate('', (r.lon + ASC * r.dE / np.cos(np.radians(r.lat)), r.lat + ASC * r.dN), (r.lon, r.lat),
+                                arrowprops=dict(arrowstyle='-|>', color=P.INK if sig else '0.55', lw=0.9 if sig else 0.6,
+                                                mutation_scale=5), zorder=9)
+            u_ = '2 mm/yr' if (EP == '2022' or EP in QUIET) else '1 mm'; k_ = 2.0 if (EP == '2022' or EP in QUIET) else 1.0
+            am.annotate('', (-124.58 + ASC * k_ / np.cos(np.radians(40.86)), 40.86), (-124.58, 40.86),
+                        arrowprops=dict(arrowstyle='-|>', color=P.INK, lw=0.9, mutation_scale=5))
+            am.text(-124.58, 40.875, u_, fontsize=5.5)
+        if AREAL:
+            pass
+        elif not NOMODEL:
+            am.quiver(O.lon, O.lat, pred[:, 0] / cl, pred[:, 1], angles='xy', scale_units='xy', scale=sc_, color=SKY, width=0.0045, headwidth=3.5, zorder=4)
+        if not AREAL:
+            am.quiver(O.lon, O.lat, O.dE / cl, O.dN, angles='xy', scale_units='xy', scale=sc_, color=P.INK, width=0.0030, headwidth=3.5, zorder=5)
+            up = am.scatter(O.lon, O.lat, s=9, c=O.dU, cmap='RdBu_r', vmin=-3, vmax=3, edgecolor=P.INK, lw=0.25, zorder=6)
+        a74 = np.radians(74); Lf = 44.0
+        am.plot([EPI64[1], EPI64[1] + Lf * np.sin(a74) / (111.195 * np.cos(np.radians(EPI64[0])))], [EPI64[0], EPI64[0] + Lf * np.cos(a74) / 111.195],
+                '-', color=FAULTC, lw=2.2, solid_capstyle='round', zorder=3)
+        SW = D['SW']; am.scatter(SW.longitude, SW.latitude, s=7, c=SWC, edgecolor='white', lw=0.2, zorder=7)
+        if M68 is not None and not ('--areal' in sys.argv and EP == '2014'):     # the 2014 M6.8 is outside the zoomed areal map
+            am.plot(M68[1], M68[0], '*', ms=9, color=P.RED, mec=P.INK, mew=0.4, zorder=7)
+            am.text(M68[1], M68[0] - (0.03 if '--areal' in sys.argv else 0.09), TXT['qname'], ha='center', va='top', fontsize=6.5, color=P.RED)
+        am.annotate(TXT['swname'], xy=(FOR[1], FOR[0]), xytext=({'2014': (-124.05, 40.86), '2016': (-124.6, 40.40), '2022': (-124.6, 40.68), '2021': (-124.6, 40.68), **{k: (-124.6, 40.68) for k in QUIET}}[EP] if '--areal' in sys.argv else TXT['swxy']), fontsize=6.5, color=SWC, ha='left',
+                    arrowprops=dict(arrowstyle='-', color=SWC, lw=0.5))
+        if not AREAL:
+            am.text(-122.95, 41.28, TXT['tremmap'], color=TREMC, fontsize=6.5, ha='center')
+        if not AREAL:
+            am.quiver([-125.25], [41.30], [1 / np.cos(np.radians(41.3))], [0], angles='xy', scale_units='xy', scale=sc_, color=P.INK, width=0.0030, headwidth=3.5)
+            am.text(-125.25, 41.35, '1 mm', fontsize=6.5)
+        if AREAL:                                                     # zoom on the near-Fortuna triangles
+            am.set_xlim(-124.62, -123.45); am.set_ylim(40.08, 40.92); am.set_aspect(1 / np.cos(np.radians(40.5)))
+        else:
+            am.set_xlim(-125.35, -122.35); am.set_ylim(39.05, 41.45); am.set_aspect(1 / np.cos(np.radians(40.25)))
+        am.set_xlabel('Longitude (°)'); am.set_ylabel('Latitude (°)', labelpad=1)
+        am.xaxis.set_major_locator(MaxNLocator(4)); am.yaxis.set_major_locator(MaxNLocator(5))
+        hl = [Line2D([], [], color=P.INK, lw=1, label=('GPS ' + ('velocity change' if (EP == '2022' or EP in QUIET) else 'offset') + ', black > 2.5 sd') if AREAL else 'GPS, observed'),
+              *([] if NOMODEL else [Line2D([], [], color=SKY, lw=1.6, label=f'model: drought ({D["water"]:.0f} mm water)\n+ deep slow slip (Mw {D["mw"]:.1f})')]),
+              Line2D([], [], color=FAULTC, lw=2, label='2022 Ferndale M6.4 fault'),
+              Line2D([], [], color=VER, lw=0.6, label='station pairs near the swarm')]
+        am.legend(handles=hl, loc='lower left', bbox_to_anchor=(0.0, 0.0), fontsize=6, handlelength=1.4, borderpad=0.3)
+        cax = am.inset_axes([0.66, 0.13, 0.30, 0.025] if '--areal' in sys.argv else [0.66, 0.06, 0.30, 0.025])
+        if AREAL:
+            cb = fig.colorbar(plt.cm.ScalarMappable(norm=nA, cmap=cmA), cax=cax, orientation='horizontal', ticks=[-vmA, 0, vmA])
+            cb.set_label('areal strain (nanostrain' + ('/yr' if (EP == '2022' or EP in QUIET) else '') + '); z vs random dates\nred = expansion, blue = contraction', fontsize=6, labelpad=1)
+        else:
+            cb = fig.colorbar(up, cax=cax, orientation='horizontal', ticks=[-3, 0, 3])
+            cb.set_label('GPS up (mm)', fontsize=6, labelpad=1)
+        cb.ax.tick_params(labelsize=5.5, length=1.5, pad=1); cb.outline.set_linewidth(0.4)
+        ATT = {'2014': 'GPS and areal strain, 2 Mar-30 Apr 2014 (vs. 60 days before)', '2016': 'GPS and areal strain, 19 Dec 2015-16 Feb 2016 (vs. 60 days before)',
+               '2022': 'Change in GPS velocity and areal strain rate, Jan 2023-Dec 2024 (vs. 2009-21)',
+               '2021': 'GPS and areal strain, 20 Dec 2021-17 Feb 2022 (vs. 60 days before)',
+               **{k: f'GPS velocity and strain-rate change, {v[3]} (vs. 2009-21)' for k, v in QUIET.items()}}
+        am.set_title(ATT[EP] if AREAL else TXT['maptitle'], loc='left', pad=3)
+        P.letter(am, 'a', x=-0.01)
+    else:
+        onset_maps(fig, am1, am2, co, D, OD, lgx)
     # ---------------- (b) fault map
     X0, X1, Y0, Y1 = -124.62, -123.82, 40.40, 40.72
     BGf, A22, S16, F14, fxy, fbig = D['BGf'], D['A22'], D['S16'], D['F14'], D['fxy'], D['fbig']
@@ -305,7 +613,10 @@ def main():
           Line2D([], [], ls='', marker='o', ms=2, color=FAULTC, label=f'2022 M6.4 aftershocks, 60 d ({len(A22)})'),
           Line2D([], [], ls='', marker='s', ms=4, color='#fdd49e', label='2022 M6.4 slip ≥ 25 % of peak'),
           Line2D([], [], ls='', marker='*', ms=6, color=P.RED, mec=P.INK, mew=0.4, label='2022 M6.4 epicentre')]
-    az.legend(handles=hb, loc='upper left', fontsize=5.8, handlelength=1.0, borderpad=0.2, labelspacing=0.25)
+    if ONSET:
+        lgx[2].legend(handles=hb, loc='upper left', ncol=1, fontsize=5.6, handlelength=1.0, borderpad=0.0, labelspacing=0.3, columnspacing=0.8)
+    else:
+        az.legend(handles=hb, loc='upper left', fontsize=5.8, handlelength=1.0, borderpad=0.2, labelspacing=0.25)
     az.set_title('The swarm lies on the fault that broke in 2022', loc='left', pad=3)
     P.letter(az, 'b', x=-0.01)
     # ---------------- (c) depth section, true scale
@@ -330,7 +641,7 @@ def main():
     if EP == '2016' and not NOMODEL:
         ax[0].text(TREM[0][1] + pd.Timedelta(days=3), ax[0].get_ylim()[1] * 0.95, TXT['sw0'], color=SWC, fontsize=6, ha='left', va='top')
     else:
-        ax[0].text(SW0 - pd.Timedelta(days=4), ax[0].get_ylim()[1] * 0.95, TXT['sw0'], color=SWC, fontsize=6, ha='right', va='top')
+        if SW0 is not None: ax[0].text(SWLINE - pd.Timedelta(days=4), ax[0].get_ylim()[1] * 0.95, 'swarm starts\n(template matching)' if ONSET else TXT['sw0'], color=SWC, fontsize=6, ha='right', va='top')
     if Q68 is not None:
         ax[0].text(Q68 + pd.Timedelta(days=4), ax[0].get_ylim()[1] * 0.95, TXT['q'], color=P.RED, fontsize=6, ha='left', va='top')
     if NOMODEL:
@@ -340,7 +651,22 @@ def main():
     else:
         ax[0].text(TREM[0][0] + pd.Timedelta(days=13), ax[0].get_ylim()[1] * 0.95, 'tremor', color=TREMC, fontsize=6, ha='center', va='top')
     gps, gpsK = D['gps'], D['gpsK']
-    for k, (col, lab) in enumerate((('e', 'GPS east\n(mm)'), ('u', 'GPS up\n(mm)'))):
+    if ATS:                                                       # areal strain of the 5 triangles on / next to the 2022 fault
+        import sci_areal_panel as AP2
+        XA, sdA = AP2.fault_series(); a = ax[1]
+        hA = []                                                   # no average line, no bands (user 2026-12-02)
+        for k_, lab_, c_ in AP2.FAULT5:
+            y = XA[k_][T1 - pd.Timedelta(days=20):T2 + pd.Timedelta(days=20)]
+            y = y - XA[k_][REF[0]:REF[1]].mean()
+            a.plot(y.index, y.values, '-', color=c_, lw=1.0, zorder=2)
+            hA.append(Line2D([], [], color=c_, lw=1.0, label=f'{k_} {lab_}'))
+            yl_ = (min(yl_[0], np.nanmin(y.values)), max(yl_[1], np.nanmax(y.values))) if 'yl_' in dir() else (np.nanmin(y.values), np.nanmax(y.values))
+        a.axhline(0, color=P.INK, lw=0.4, zorder=1); tsfmt(a, 'GPS areal strain\n(nanostrain, + = exp.)')
+        rg_ = yl_[1] - yl_[0]; a.set_ylim(yl_[0] - 0.42 * rg_, yl_[1] + 0.08 * rg_)
+        a.legend(handles=hA, loc='lower left', ncol=5, fontsize=5.5, handlelength=1.2, columnspacing=0.8)
+        a.legend_.set_title('GPS triangles on the 2022 fault (map' + ('s a1, a2' if ONSET else ' a') + '); 2009-21 trend removed, 30-day mean', prop=dict(size=5.5))
+        a.legend_._legend_box.align = 'left'
+    for k, (col, lab) in enumerate(() if ATS else (('e', 'GPS east\n(mm)'), ('u', 'GPS up\n(mm)'))):
         a = ax[1 + k]
         if not NOMODEL:              # regional common motion kept (blue) removed in the --nomodel version (user 2026-12-01)
             a.plot(gpsK['near'].index, gpsK['near'][col], '-', color=SKY, lw=0.6, zorder=2)
@@ -352,13 +678,19 @@ def main():
     hg = [Line2D([], [], color=VER, lw=1.1, label=f'{gps["near"][1]} stations ≤ 45 km from {TXT["from"]}'),
           Line2D([], [], color=GREY, lw=1.0, label=f'{gps["far"][1]} stations > 45 km'),
           *([] if NOMODEL else [Line2D([], [], color=SKY, lw=0.7, label='same, regional common motion kept (solid ≤ 45 km, dotted > 45 km)')])]
-    ax[1].legend(handles=hg, loc='upper left', ncol=3, fontsize=6, bbox_to_anchor=(0.03, 1.04)); ax[1].set_ylim(*((-1.7, 1.7) if (NOMODEL and EP == '2014') else (-3.0, 3.6) if EP == '2014' else ax[1].get_ylim()))
-    if NOMODEL:
+    if not ATS:
+        ax[1].legend(handles=hg, loc='upper left', ncol=3, fontsize=6, bbox_to_anchor=(0.03, 1.04)); ax[1].set_ylim(*((-1.7, 1.7) if (NOMODEL and EP == '2014') else (-3.0, 3.6) if EP == '2014' else ax[1].get_ylim()))
+    if NOMODEL and not ATS:
         if EP == '2014':
             ax[2].set_ylim(-1.9, 3.0)
     d = D['d']; ax[3].bar(d.index, d.values, width=1.0, color=TREMC, lw=0); tsfmt(ax[3], 'Tremor\n(per day)')
-    ax[4].vlines(SW.t, 1.2, SW.mag, color=SWC, lw=0.7); ax[4].plot(SW.t, SW.mag, 'o', ms=1.6, color=SWC); ax[4].set_ylim(1.2 if EP == '2014' else 1.0, 3.5 if EP != '2022' else 6.6)
-    tsfmt(ax[4], TXT['swpanel'])
+    SW = D['SW']
+    if ONSET:
+        onset_quakes(ax[4], SW, OD)
+        onset_gps(axE, OD)
+    else:
+        ax[4].vlines(SW.t, 1.2, SW.mag, color=SWC, lw=0.7); ax[4].plot(SW.t, SW.mag, 'o', ms=1.6, color=SWC); ax[4].set_ylim(1.2 if EP == '2014' else 1.0, 3.5 if EP not in ('2022', '2021') else max(3.5, float(SW.mag.max()) + 0.3))
+        tsfmt(ax[4], TXT['swpanel'])
     if NOMODEL:                      # 10-day backward stacks, 1-day step
         for k, (meth, lab, unit) in enumerate((('IS', 'dv/v (%)\npairs, 0.3-0.6 Hz', 'pairs'), ('SC', 'dv/v (%)\nsingle station, 1-3 Hz', 'stations'))):
             ser = B10[meth][0]; a = ax[5 + k]
@@ -380,11 +712,14 @@ def main():
         ax[6].plot(scn.index, scn.values, '-o', ms=2.0, lw=1.1, color=VER, label=f'{D["nn_sc"]} stations ≤ 30 km from swarm')
         ax[6].axhline(0, color=P.INK, lw=0.4); tsfmt(ax[6], 'dv/v (%)\nsingle station, 1-3 Hz', last=True)
         ax[6].legend(loc='upper right', ncol=2, fontsize=6)
-    for a, l in zip(ax, 'defghij'):
+    tsax = [a_ for a_ in ax if a_ is not None]
+    if ONSET:
+        tsax.insert(1, axE)                                       # display order: rain, GPS east, areal strain, tremor, quakes, dv/v x 2
+    for a, l in zip(tsax, 'defghij'):
         a.yaxis.set_label_coords(-0.045, 0.5)
         a.text(0.004, 0.97, f'({l})', transform=a.transAxes, fontsize=8, fontweight='bold', va='top', ha='left', color=P.INK,
                bbox=dict(fc='white', ec='none', pad=0.5, alpha=0.8), zorder=10)
-    P.save(fig, TXT['out'] + ('_nomodel' if NOMODEL else ''))
+    P.save(fig, TXT['out'] + ('_onset' if ONSET else '') + ('_nomodel' if NOMODEL else '') + ('_areal' if '--areal' in sys.argv else ''))
 
 
 if __name__ == '__main__':

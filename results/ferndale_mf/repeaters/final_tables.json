@@ -1,0 +1,96 @@
+{
+ "pairs": 22627,
+ "two_of_two_share": 0.18314403146683167,
+ "median_n_eligible": 4.0,
+ "strict_families": 486,
+ "strict_events": 3836,
+ "strict_pairs": 11764,
+ "recurrence": {
+  "burst": 238,
+  "pair": 206,
+  "irregular": 132,
+  "recurring": 52,
+  "quasi-periodic": 29
+ },
+ "recurrence_events": {
+  "burst": 3323,
+  "irregular": 1822,
+  "pair": 412,
+  "quasi-periodic": 346,
+  "recurring": 178
+ },
+ "edge_families": 73,
+ "edge_events": 459,
+ "class_M_3MPa_1x": {
+  "consistent": 506,
+  "separated": 88,
+  "unclassified": 55,
+  "demonstrated": 8
+ },
+ "class_M_3MPa_1x_nonburst": {
+  "consistent": 319,
+  "separated": 56,
+  "unclassified": 40,
+  "demonstrated": 4
+ },
+ "class_M_3MPa_2x": {
+  "consistent": 554,
+  "unclassified": 55,
+  "separated": 45,
+  "demonstrated": 3
+ },
+ "class_M_3MPa_2x_nonburst": {
+  "consistent": 353,
+  "unclassified": 40,
+  "separated": 24,
+  "demonstrated": 2
+ },
+ "class_MM2018_3MPa_1x": {
+  "consistent": 494,
+  "separated": 60,
+  "unclassified": 55,
+  "demonstrated": 48
+ },
+ "class_MM2018_3MPa_1x_nonburst": {
+  "consistent": 316,
+  "unclassified": 40,
+  "separated": 36,
+  "demonstrated": 27
+ },
+ "class_MM2018_3MPa_2x": {
+  "consistent": 557,
+  "unclassified": 55,
+  "separated": 28,
+  "demonstrated": 17
+ },
+ "class_MM2018_3MPa_2x_nonburst": {
+  "consistent": 357,
+  "unclassified": 40,
+  "separated": 14,
+  "demonstrated": 8
+ },
+ "class_R2016_3MPa_1x": {
+  "consistent": 502,
+  "separated": 68,
+  "unclassified": 55,
+  "demonstrated": 32
+ },
+ "class_R2016_3MPa_1x_nonburst": {
+  "consistent": 322,
+  "separated": 41,
+  "unclassified": 40,
+  "demonstrated": 16
+ },
+ "class_R2016_3MPa_2x": {
+  "consistent": 559,
+  "unclassified": 55,
+  "separated": 30,
+  "demonstrated": 13
+ },
+ "class_R2016_3MPa_2x_nonburst": {
+  "consistent": 358,
+  "unclassified": 40,
+  "separated": 14,
+  "demonstrated": 7
+ }
+}

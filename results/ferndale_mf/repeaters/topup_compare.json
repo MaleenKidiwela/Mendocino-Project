@@ -1,0 +1,46 @@
+{
+ "f100_90_primary": {
+  "pairs": 22627,
+  "families": 657,
+  "events": 6081,
+  "families_ge5": 208
+ },
+ "f100_90_with_pm24": {
+  "pairs": 24183,
+  "families": 710,
+  "events": 6564,
+  "families_ge5": 224
+ },
+ "f100_95_primary": {
+  "pairs": 3956,
+  "families": 663,
+  "events": 2989,
+  "families_ge5": 136
+ },
+ "f100_95_with_pm24": {
+  "pairs": 4300,
+  "families": 718,
+  "events": 3218,
+  "families_ge5": 143
+ },
+ "compare_mf_90_A": {
+  "mf_family_pairs": 845877,
+  "f100_family_pairs": 486399,
+  "common": 451627,
+  "mf_pairs_kept": 0.5339156875053939,
+  "f100_new": 34772
+ },
+ "compare_mf_90_B": {
+  "mf_family_pairs": 80100,
+  "f100_family_pairs": 486399,
+  "common": 71997,
+  "mf_pairs_kept": 0.8988389513108614,
+  "f100_new": 414402
+ },
+ "merge_existing": {
+  "families": 657,
+  "extend_existing": 67,
+  "new": 590,
+  "existing_families_touched": 90
+ }
+}

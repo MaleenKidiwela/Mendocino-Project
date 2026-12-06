@@ -108,6 +108,13 @@ Usage
            script behaves exactly as reviewed), --stations NET.STA ... (subset), --out DIR, --max-sep 1.5, --cc-min-p 0.8, --cc-min-s 0.8,
            --ratio-max 0.8, --snr-min 3, --min-sta-cut 4, --min-obs 4, --ne-max-ms 15,
            --resume (keep finished stations in parts/; refused if params.json differs)
+           other event sets (e.g. the combined Ferndale catalogue, plans/ferndale_combined_cc_plan.md):
+           --base DIR (arrays/ + meta.npz, ncedc_events.txt, tt3d.npz, snr.npz in the layout of
+           data/sci/repeaters_2008_2026, e.g. data/sci/ferndale_combined_arrays from scripts/sci_fd_combined_arrays.py;
+           the repeater_delays reproduction test is skipped, its row indices belong to the repeater arrays),
+           --reloc FILE (hypoDD reloc.csv), --hdd-sta FILE (station.dat for the dt.cc station filter), --hdd-ct FILE
+           (dt.ct for the MAXDATA check), --hdd-inc FILE (hypoDD.inc of the binaries used), --rays56 FILE.
+           Defaults = the reviewed run_main set (behaviour unchanged).
 """
 import argparse
 import glob
@@ -484,6 +491,13 @@ def stage_measure(a):
     bad = [s for s in stas if s not in list(M['sta'])]
     assert not bad, f'unknown stations {bad}'
     par, pf = measure_params(a.max_sep, a.extra), f'{a.out}/params.json'
+    if getattr(a, 'other_set', False):                    # other event set: recorded (absent for the default set)
+        par.update(base=os.path.abspath(R.OUT), reloc=os.path.abspath(RELOC))
+    if getattr(a, 'other_set', False):                    # review (combined set) change 4: rows in time order
+        assert (a.base is None or R.OUT == a.base) and np.all(np.diff(c.t.values) >= np.timedelta64(0)), \
+            'event table not in time order'
+        assert np.all(np.diff(rl.k.values) > 0), 'reloc events not in array-row order'
+        print(f'{RELOC}: {len(pd.read_csv(RELOC))} events, {len(rl)} in the arrays of {R.OUT}', flush=True)
     old = glob.glob(f'{a.out}/parts/*')
     if old and (not os.path.exists(pf) or json.load(open(pf)) != par):
         if a.resume:
@@ -620,8 +634,10 @@ def hdd_lines(a, ncc=None):
     nct = sum(1 for l in open(HDD_CT) if not l.startswith('#')) if os.path.exists(HDD_CT) else -1
     mx = re.search(r'^\s+parameter\(MAXEVE=\s*(\d+),\s*\n\s*&\s*MAXDATA=\s*(\d+)', open(HDD_INC).read(), re.M)
     maxdata = int(mx.group(2)) if mx else -1
-    print(f'\n== hypoDD: dt.cc {ncc} observations + run_main/dt.ct {nct} = {ncc + nct}; compiled MAXDATA {maxdata} '
+    print(f'\n== hypoDD: dt.cc {ncc} observations + {HDD_CT} {nct} = {ncc + nct}; compiled MAXDATA {maxdata} '
           f'({HDD_INC}): {"OK" if ncc + nct <= maxdata else "TOO SMALL - recompile"}')
+    if getattr(a, 'other_set', False) and (nct < 0 or maxdata < 0 or ncc + nct > maxdata):
+        sys.exit(f'MAXDATA check failed (dt.ct {nct}, MAXDATA {maxdata}): recompile or check --hdd-ct / --hdd-inc')
     print("""recommended hypoDD.inp lines (for scripts/hdd_run.py; catalogue sets as in run_main, then two cc-weighted sets):
 * IDAT IPHA MAXDIST
     3  3  200
@@ -1083,6 +1099,7 @@ def stage_test(a):
 
 
 def main():
+    global RELOC, HDD_STA, HDD_CT, HDD_INC, DIRECT
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('stage', choices=['measure', 'dtcc', 'sp', 'test', 'all'])
     ap.add_argument('--procs', type=int, default=8)
@@ -1101,7 +1118,20 @@ def main():
                     help='prediction used by the physical cut and the S-P cut (hypodd = dpred_hdd_s, review H3)')
     ap.add_argument('--rays56', default=RAYS56, help='rays_summary.parquet with hypoDD-location times of the base stations')
     ap.add_argument('--extra', help='directory with an extra station set (arrays/, snr.npz, tt.npz; see load_extra)')
+    ap.add_argument('--base', default=None, help='event-set directory in the layout of data/sci/repeaters_2008_2026 '
+                    '(arrays/, ncedc_events.txt, tt3d.npz, snr.npz); default: that directory')
+    ap.add_argument('--reloc', default=RELOC, help='hypoDD reloc.csv of the events')
+    ap.add_argument('--hdd-sta', default=HDD_STA, help='hypoDD station.dat (dt.cc station filter)')
+    ap.add_argument('--hdd-ct', default=HDD_CT, help='dt.ct (MAXDATA check only)')
+    ap.add_argument('--hdd-inc', default=HDD_INC, help='hypoDD.inc of the binaries (MAXDATA check only)')
     a = ap.parse_args()
+    a.other_set = bool(a.base) or a.reloc != RELOC
+    RELOC, HDD_STA, HDD_CT, HDD_INC = a.reloc, a.hdd_sta, a.hdd_ct, a.hdd_inc
+    if a.base:
+        R.OUT, R.ARR = a.base, f'{a.base}/arrays'          # read at call time by R.catalog / check_align / load_inputs
+        RD.IN = a.base
+        DIRECT = ''                                        # direct.parquet rows index the repeater arrays: skip test 3
+        assert R.OUT == a.base and R.ARR == f'{a.base}/arrays'
     if os.environ.get('OMP_NUM_THREADS') != '1':
         print('warning: set OMP_NUM_THREADS=1 (shared machine; one process per station)', flush=True)
     if a.stage in ('measure', 'all'):

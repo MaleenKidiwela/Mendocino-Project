@@ -1,0 +1,177 @@
+file,kind,day,t,A0,dur,x,t0,cls,my_label,final_label
+421547360,injection,2014-10-30,16951.24532543274,64.0,2400.0,42.0,,,tremor-like,tremor-like
+870249203,injection,2013-12-31,10422.421468142786,32.0,2400.0,15.0,,,tremor-like,tremor-like
+961044557,injection,2015-02-27,36779.60769099716,45.0,2400.0,42.0,,,tremor-like,tremor-like
+286817208,injection,2013-09-16,68651.72820297827,45.0,2400.0,0.0,,,ambiguous,ambiguous
+667520223,injection,2014-02-06,60492.75968416837,45.0,2400.0,0.0,,,tremor-like,tremor-like
+777534082,injection,2014-04-28,33777.82299598404,64.0,600.0,30.0,,,tremor-like,tremor-like
+642626435,injection,2013-10-25,48563.46815773289,32.0,120.0,30.0,,,tremor-like,tremor-like
+716074629,injection,2014-06-18,29840.431187293565,32.0,600.0,42.0,,,tremor-like,tremor-like
+915269578,injection,2014-11-03,51021.795288711204,32.0,600.0,15.0,,,tremor-like,tremor-like
+915380120,injection,2014-01-20,4510.384243793128,64.0,120.0,30.0,,,tremor-like,tremor-like
+860393648,injection,2014-09-05,25342.220102979343,64.0,120.0,30.0,,,tremor-like,tremor-like
+721014147,injection,2013-11-01,7960.012498586208,32.0,120.0,30.0,,,tremor-like,tremor-like
+918237628,injection,2014-11-09,58439.74031965064,45.0,600.0,30.0,,,tremor-like,tremor-like
+013062099,injection,2014-09-05,75026.72220630282,32.0,120.0,30.0,,,tremor-like,tremor-like
+026587734,injection,2014-07-26,39155.612266923155,45.0,2400.0,15.0,,,tremor-like,tremor-like
+797643757,real,,,,,,2013-09-02 03:01:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+437247999,real,,,,,,2013-09-02 18:00:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+748183241,real,,,,,,2013-09-04 02:37:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+484944326,real,,,,,,2013-09-12 03:10:20,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+901741322,real,,,,,,2013-09-29 02:42:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+065154197,real,,,,,,2013-10-07 06:04:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+005626050,real,,,,,,2013-10-11 11:08:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+148074150,real,,,,,,2013-10-18 00:15:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+830621436,real,,,,,,2013-10-20 04:16:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+292526732,real,,,,,,2013-10-30 02:51:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+983302244,real,,,,,,2013-10-31 01:41:50,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+348537099,real,,,,,,2013-10-31 16:47:20,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+784609852,real,,,,,,2013-11-01 10:40:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+960146983,real,,,,,,2013-11-13 04:04:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+315603489,real,,,,,,2013-11-20 00:36:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+978229451,real,,,,,,2013-11-26 17:07:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+705333704,real,,,,,,2013-11-27 13:45:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+968651971,real,,,,,,2013-12-02 21:44:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+299181072,real,,,,,,2013-12-03 11:07:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+512956654,real,,,,,,2013-12-13 05:53:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+740748482,real,,,,,,2013-12-30 18:58:40,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+965818260,real,,,,,,2014-01-01 03:09:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+279747219,real,,,,,,2014-01-03 14:10:40,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+481030230,real,,,,,,2014-01-30 01:49:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+782590915,real,,,,,,2014-02-04 17:14:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+838820909,real,,,,,,2014-02-11 16:21:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+987740746,real,,,,,,2014-02-11 16:21:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+213108594,real,,,,,,2014-02-15 08:47:30,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+986238549,real,,,,,,2014-02-27 10:57:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+113331405,real,,,,,,2014-02-27 16:42:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+882862566,real,,,,,,2014-03-02 15:02:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+871994098,real,,,,,,2014-03-07 10:26:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+912810051,real,,,,,,2014-03-08 14:59:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+874207277,real,,,,,,2014-03-13 07:01:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+708206913,real,,,,,,2014-03-16 17:36:30,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+580896243,real,,,,,,2014-03-18 15:58:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+554496877,real,,,,,,2014-03-21 03:15:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+079240485,real,,,,,,2014-03-23 18:22:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+918848249,real,,,,,,2014-03-25 17:44:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+089730779,real,,,,,,2014-04-02 18:23:40,telemetry/EH-only,earthquake/noise/glitch,earthquake/noise/glitch
+594280126,real,,,,,,2014-04-02 23:45:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+745076139,real,,,,,,2014-04-02 23:46:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+605938943,real,,,,,,2014-04-19 05:36:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+587205995,real,,,,,,2014-04-19 13:35:20,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+477729896,real,,,,,,2014-05-13 19:23:20,telemetry/EH-only,earthquake/noise/glitch,earthquake/noise/glitch
+111471987,real,,,,,,2014-05-14 13:30:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+792857880,real,,,,,,2014-05-16 18:52:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+887093062,real,,,,,,2014-05-18 03:41:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+195086393,real,,,,,,2014-05-19 11:22:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+466189995,real,,,,,,2014-05-26 17:40:30,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+062253497,real,,,,,,2014-05-28 00:00:30,telemetry/EH-only,earthquake/noise/glitch,earthquake/noise/glitch
+437458791,real,,,,,,2014-06-11 17:18:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+126518407,real,,,,,,2014-06-12 15:22:50,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+410260801,real,,,,,,2014-06-12 15:30:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+962781584,real,,,,,,2014-06-12 22:26:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+141938356,real,,,,,,2014-06-25 17:30:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+132774537,real,,,,,,2014-06-27 17:43:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+705123247,real,,,,,,2014-06-27 17:46:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+226098327,real,,,,,,2014-07-03 16:44:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+005403673,real,,,,,,2014-07-03 16:47:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+377056370,real,,,,,,2014-07-03 19:14:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+177360071,real,,,,,,2014-07-06 03:43:50,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+623421641,real,,,,,,2014-07-06 03:44:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+552797978,real,,,,,,2014-07-09 13:41:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+782096130,real,,,,,,2014-07-16 13:54:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+605640966,real,,,,,,2014-07-18 04:59:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+078648893,real,,,,,,2014-07-18 08:13:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+059668648,real,,,,,,2014-07-19 17:38:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+931237453,real,,,,,,2014-07-20 18:42:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+737484801,real,,,,,,2014-07-21 05:02:50,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+762791724,real,,,,,,2014-07-22 19:37:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+815390668,real,,,,,,2014-07-23 12:35:50,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+320964117,real,,,,,,2014-07-23 19:15:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+529889046,real,,,,,,2014-07-25 20:41:30,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+189332019,real,,,,,,2014-07-27 04:22:40,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+002065390,real,,,,,,2014-07-28 09:27:10,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+595952887,real,,,,,,2014-07-29 17:01:30,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+224126305,real,,,,,,2014-08-03 09:47:20,telemetry/EH-only,tremor-like,"not tremor on a closer look: small bursts at 3-4 stations only (B935, KCR, KCT, B049), no common moveout (envelope lags -12..+11 s, unlike a fault source), swarm earthquake at +165 s"
+594689226,real,,,,,,2014-08-04 07:24:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+891701567,real,,,,,,2014-08-07 00:33:50,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+267468358,real,,,,,,2014-08-08 05:05:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+254419246,real,,,,,,2014-08-11 03:46:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+169392812,real,,,,,,2014-08-12 03:41:10,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+332090363,real,,,,,,2014-08-13 04:34:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+766467257,real,,,,,,2014-08-18 14:21:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+662735337,real,,,,,,2014-08-24 01:36:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+672675252,real,,,,,,2014-08-26 07:40:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+041669591,real,,,,,,2014-08-30 07:20:10,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+800249350,real,,,,,,2014-09-04 18:20:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+219576691,real,,,,,,2014-09-11 04:30:10,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+597359676,real,,,,,,2014-09-27 08:04:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+723208529,real,,,,,,2014-09-27 08:28:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+074604712,real,,,,,,2014-09-27 08:35:30,impulsive,ambiguous,"local earthquake on a closer look (impulsive P/S with moveout; 2014-09-27 cluster at x 21, y 9 km)"
+221185535,real,,,,,,2014-10-05 02:58:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+007337994,real,,,,,,2014-10-06 23:06:10,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+612224425,real,,,,,,2014-10-07 17:01:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+179434525,real,,,,,,2014-10-08 06:57:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+577178498,real,,,,,,2014-10-14 14:04:20,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+782042671,real,,,,,,2014-10-14 14:06:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+264846940,real,,,,,,2014-10-27 22:52:40,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+540069463,real,,,,,,2014-10-29 14:59:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+641546816,real,,,,,,2014-11-04 06:44:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+616705008,real,,,,,,2014-11-14 16:03:10,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+259876190,real,,,,,,2014-11-15 21:34:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+592526235,real,,,,,,2014-11-16 01:19:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+230677652,real,,,,,,2014-11-16 15:48:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+635883129,real,,,,,,2014-12-07 05:32:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+285414883,real,,,,,,2014-12-27 13:09:30,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+322905794,real,,,,,,2014-12-30 21:39:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+956008391,real,,,,,,2015-01-01 01:17:00,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+720603331,real,,,,,,2015-01-05 05:35:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+139960159,real,,,,,,2015-01-08 10:05:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+014666523,real,,,,,,2015-01-15 04:10:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+094329276,real,,,,,,2015-01-21 10:19:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+377219803,real,,,,,,2015-02-01 08:05:30,telemetry/EH-only,earthquake/noise/glitch,earthquake/noise/glitch
+892409467,real,,,,,,2015-02-08 17:55:40,loc_by_outside_signal,earthquake/noise/glitch,earthquake/noise/glitch
+054663900,real,,,,,,2015-02-10 00:29:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+113690503,real,,,,,,2015-02-18 10:43:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+125822574,real,,,,,,2015-02-22 21:20:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+261876389,real,,,,,,2015-02-27 04:41:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+904587769,real,,,,,,2015-02-28 21:44:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+315824611,real,,,,,,2014-03-09 18:40:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+012853374,real,,,,,,2014-03-11 14:23:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+790930954,real,,,,,,2014-03-14 01:05:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+558354336,real,,,,,,2014-03-17 14:00:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+954993844,real,,,,,,2014-03-18 15:44:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+571890902,real,,,,,,2014-03-18 16:39:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+071678182,real,,,,,,2014-04-02 18:04:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+794965872,real,,,,,,2014-05-01 17:16:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+549361435,real,,,,,,2014-05-18 12:16:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+623149984,real,,,,,,2014-05-19 12:11:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+045082792,real,,,,,,2014-05-19 18:02:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+510314600,real,,,,,,2014-06-04 12:40:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+556542889,real,,,,,,2014-06-10 20:14:10,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+413999472,real,,,,,,2014-06-14 18:32:30,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+568917234,real,,,,,,2014-06-17 17:08:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+039183466,real,,,,,,2014-06-20 14:22:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+342026091,real,,,,,,2014-06-27 17:43:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+667758936,real,,,,,,2014-06-29 06:08:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+278677724,real,,,,,,2014-07-03 19:14:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+406865605,real,,,,,,2014-07-06 14:07:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+067454914,real,,,,,,2014-07-06 15:41:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+654517312,real,,,,,,2014-07-16 20:57:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+789848138,real,,,,,,2014-07-16 20:59:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+484773422,real,,,,,,2014-07-16 21:14:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+748434231,real,,,,,,2014-07-17 22:27:50,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+794447960,real,,,,,,2014-07-18 21:28:20,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+693060708,real,,,,,,2014-07-19 22:53:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+698372986,real,,,,,,2014-07-20 19:48:00,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+039446056,real,,,,,,2014-07-21 18:17:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+327097664,real,,,,,,2014-07-22 12:24:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+782156115,real,,,,,,2014-07-23 12:30:50,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+781182121,real,,,,,,2014-08-02 22:32:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+896687473,real,,,,,,2014-08-30 13:17:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+298356341,real,,,,,,2014-09-21 13:13:10,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+331030731,real,,,,,,2014-09-21 16:54:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+971628223,real,,,,,,2014-10-28 12:39:40,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+732929646,real,,,,,,2014-11-13 15:27:00,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+037475961,real,,,,,,2014-11-16 01:14:30,impulsive,earthquake/noise/glitch,earthquake/noise/glitch
+845295826,real,,,,,,2014-12-06 00:14:40,too_short,earthquake/noise/glitch,earthquake/noise/glitch
+498807604,real,,,,,,2015-01-15 14:36:20,too_short,earthquake/noise/glitch,earthquake/noise/glitch

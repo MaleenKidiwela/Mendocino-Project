@@ -1,0 +1,85 @@
+model,x_km,r_below_interface_km,depth_km,sigma_xy_kPa_yr,sense
+distributed (display),10.0,1.0,15.69691531271431,1.1839125223744693,RL loading
+distributed (display),20.0,1.0,17.03628826250351,0.8190937643412772,RL loading
+distributed (display),30.0,1.0,18.49532795998184,0.4593880949743038,RL loading
+distributed (display),10.0,2.0,16.69691531271431,0.9238868848178698,RL loading
+distributed (display),20.0,2.0,18.03628826250351,0.6943456509110502,RL loading
+distributed (display),30.0,2.0,19.49532795998184,0.40762307100308065,RL loading
+distributed (display),10.0,3.0,17.69691531271431,0.6909783230369773,RL loading
+distributed (display),20.0,3.0,19.03628826250351,0.5824511884059841,RL loading
+distributed (display),30.0,3.0,20.49532795998184,0.3616137712248034,RL loading
+distributed (display),10.0,5.0,19.69691531271431,0.281502466073245,RL loading
+distributed (display),20.0,5.0,21.03628826250351,0.369902881989511,RL loading
+distributed (display),30.0,5.0,22.49532795998184,0.26523577818642763,RL loading
+distributed (display),10.0,7.0,21.69691531271431,-0.051003566757403224,LL loading
+distributed (display),20.0,7.0,23.03628826250351,0.17732642307228694,RL loading
+distributed (display),30.0,7.0,24.49532795998184,0.16818175936262772,RL loading
+distributed (display),10.0,10.0,24.69691531271431,-0.413948512448852,LL loading
+distributed (display),20.0,10.0,26.03628826250351,-0.06576251808544373,LL loading
+distributed (display),30.0,10.0,27.49532795998184,0.030296886288478524,RL loading
+distributed (display),10.0,15.0,29.69691531271431,-0.7165214180949931,LL loading
+distributed (display),20.0,15.0,31.03628826250351,-0.33822717625316684,LL loading
+distributed (display),30.0,15.0,32.495327959981836,-0.15722554798844338,LL loading
+"profile + dphi_N-S, transition 5 km",10.0,1.0,15.69691531271431,8.958393439155136,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,1.0,17.03628826250351,12.468264432342254,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,1.0,18.49532795998184,12.932429528052907,RL loading
+"profile + dphi_N-S, transition 5 km",10.0,2.0,16.69691531271431,7.475738160129011,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,2.0,18.03628826250351,8.725157142275663,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,2.0,19.49532795998184,9.365675075731502,RL loading
+"profile + dphi_N-S, transition 5 km",10.0,3.0,17.69691531271431,7.37763294663728,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,3.0,19.03628826250351,6.349333084989998,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,3.0,20.49532795998184,6.995992299320296,RL loading
+"profile + dphi_N-S, transition 5 km",10.0,5.0,19.69691531271431,5.687199376631152,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,5.0,21.03628826250351,3.7617195449491643,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,5.0,22.49532795998184,4.154472759860843,RL loading
+"profile + dphi_N-S, transition 5 km",10.0,7.0,21.69691531271431,3.978725329871294,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,7.0,23.03628826250351,2.4901483687534665,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,7.0,24.49532795998184,2.6209178306236516,RL loading
+"profile + dphi_N-S, transition 5 km",10.0,10.0,24.69691531271431,2.2044039712083814,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,10.0,26.03628826250351,1.437816100106623,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,10.0,27.49532795998184,1.44255411494587,RL loading
+"profile + dphi_N-S, transition 5 km",10.0,15.0,29.69691531271431,0.6294061880701076,RL loading
+"profile + dphi_N-S, transition 5 km",20.0,15.0,31.03628826250351,0.5080624153584898,RL loading
+"profile + dphi_N-S, transition 5 km",30.0,15.0,32.495327959981836,0.6671724571125418,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,1.0,15.69691531271431,3.5346781344384968,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,1.0,17.03628826250351,7.030574609311226,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,1.0,18.49532795998184,7.484811226860416,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,2.0,16.69691531271431,4.299156762675482,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,2.0,18.03628826250351,5.537383417720173,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,2.0,19.49532795998184,6.168201142737965,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,3.0,17.69691531271431,5.476731990102935,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,3.0,19.03628826250351,4.439458436057497,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,3.0,20.49532795998184,5.077051841627052,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,5.0,19.69691531271431,4.927589088848914,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,5.0,21.03628826250351,2.996628319920932,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,5.0,22.49532795998184,3.383213692256927,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,7.0,21.69691531271431,3.624064328864938,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,7.0,23.03628826250351,2.1320500030366065,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,7.0,24.49532795998184,2.2589058656457843,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,10.0,24.69691531271431,2.062472229013972,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,10.0,26.03628826250351,1.2939711964232539,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,10.0,27.49532795998184,1.2966161560940468,RL loading
+"profile + dphi_N-S, transition 10 km",10.0,15.0,29.69691531271431,0.5839759924081753,RL loading
+"profile + dphi_N-S, transition 10 km",20.0,15.0,31.03628826250351,0.46170566429505466,RL loading
+"profile + dphi_N-S, transition 10 km",30.0,15.0,32.495327959981836,0.6199151153728161,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,1.0,15.69691531271431,0.08496092024502741,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,1.0,17.03628826250351,3.5621956527771954,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,1.0,18.49532795998184,4.002104063092825,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,2.0,16.69691531271431,1.6082569914976481,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,2.0,18.03628826250351,2.830198421088348,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,2.0,19.49532795998184,3.448293333412135,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,3.0,17.69691531271431,3.3884682385713374,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,3.0,19.03628826250351,2.3368183977993526,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,3.0,20.49532795998184,2.9625620920462956,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,5.0,19.69691531271431,3.686827180564768,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,5.0,21.03628826250351,1.7447986406546543,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,5.0,22.49532795998184,2.1215086150501286,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,7.0,21.69691531271431,2.873201397580402,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,7.0,23.03628826250351,1.3726901756002718,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,7.0,24.49532795998184,1.4916977085141492,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,10.0,24.69691531271431,1.6837628909040059,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,10.0,26.03628826250351,0.9094171692355629,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,10.0,27.49532795998184,0.9067095957250042,RL loading
+"profile + dphi_N-S, transition 20 km",10.0,15.0,29.69691531271431,0.43844887590059695,RL loading
+"profile + dphi_N-S, transition 20 km",20.0,15.0,31.03628826250351,0.31276741626040466,RL loading
+"profile + dphi_N-S, transition 20 km",30.0,15.0,32.495327959981836,0.4681469574725339,RL loading

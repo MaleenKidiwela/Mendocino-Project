@@ -1,0 +1,16 @@
+{
+ "kinematic": {
+  "dphi_NS": -0.19737793730067532,
+  "differential_deficit_mm_yr": -5.662603804884289,
+  "years_to_0.3m": NaN,
+  "years_to_0.5m": NaN
+ },
+ "convergence": {
+  "V": 30.0,
+  "V_sig": 3.0,
+  "az": 55.0,
+  "az_sig": 5.0,
+  "source": "plan 1.3 (Gorda-NA ~N55E, ~30 mm/yr) and S0 CONV_AZ; fixed in advance 2026-12-03 before any S3 fit"
+ },
+ "note": "forward model only (plan P3); sigma_xy < 0 = LL-sense loading"
+}

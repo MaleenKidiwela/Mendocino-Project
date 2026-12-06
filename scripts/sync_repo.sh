@@ -234,3 +234,15 @@ mkdir -p "$DST/results/S_shift"
 mkdir -p "$DST/results/S_shift/swave_dvv"
 find "$SRC/data/sci/ducellier/timelapse_Sall" -maxdepth 1 -type f -name '*.csv' ! -name 'swave_dvv_*' -size -5120k -exec cp {} "$DST/results/S_shift/" \;
 find "$SRC/data/sci/ducellier/timelapse_Sall" -maxdepth 1 -type f -name 'swave_dvv_*.csv' -size -5120k -exec cp {} "$DST/results/S_shift/swave_dvv/" \;
+# Ferndale fault-wide matched-filter catalogue 2014-2026 (user 2026-12-06 'push to git'): final reviewed products
+# (earthquake catalogue, HIGH-tier robust catalogue, hypoDD relocations, repeater catalogue + families, README, counts) and
+# small (< 2 MB) result tables. Never: windows/continuous waveforms (/data/wsd03), hypoDD inputs (dt.cc, dt.ct, phase), votes parquet.
+mkdir -p "$DST/results/ferndale_mf/final"
+cp "$SRC"/data/sci/ferndale_mf/final/* "$DST/results/ferndale_mf/final/"
+for n in ferndale_mf ferndale_mf/hypodd ferndale_mf/repeaters; do
+  mkdir -p "$DST/results/$n"
+  find "$SRC/data/sci/$n" -maxdepth 1 -type f \( -name '*.csv' -o -name '*.json' -o -name '*.md' \) -size -2048k \
+       ! -iname '*pick*' ! -iname '*phase*' ! -iname '*comcat*' ! -iname '*ncedc*' ! -iname '*smoke*' ! -iname 'dt.*' -exec cp {} "$DST/results/$n/" \;
+done
+cp "$SRC"/figures/ferndale_mf_*.png "$DST/docs/figures/" 2>/dev/null || true
+echo "added Ferndale MF catalogue"; du -sh "$DST" --exclude=.git

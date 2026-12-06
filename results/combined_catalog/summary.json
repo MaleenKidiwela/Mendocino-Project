@@ -1,0 +1,38 @@
+{
+ "n_events": 22620,
+ "n_input": 25762,
+ "by_loc_source": {
+  "mohanna_unreloc": 9047,
+  "liu": 6432,
+  "mohanna": 5945,
+  "ours": 1162,
+  "guo": 34
+ },
+ "by_sources": {
+  "mohanna_unreloc": 9047,
+  "liu": 5867,
+  "mohanna": 3906,
+  "liu+mohanna": 2039,
+  "ours": 887,
+  "liu+mohanna_unreloc": 565,
+  "guo+mohanna+ours": 221,
+  "guo+ours": 28,
+  "guo+mohanna": 26,
+  "guo+mohanna_unreloc+ours": 11,
+  "mohanna+ours": 8,
+  "guo": 6,
+  "liu+ours": 4,
+  "liu+mohanna+ours": 3,
+  "guo+mohanna_unreloc": 2
+ },
+ "ferndale_box": 6781,
+ "ferndale_box_by_loc_source": {
+  "mohanna_unreloc": 2771,
+  "mohanna": 2530,
+  "ours": 1154,
+  "liu": 320,
+  "guo": 6
+ },
+ "DT_s": 2.0,
+ "DH_km": 10.0
+}

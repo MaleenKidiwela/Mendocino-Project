@@ -1,0 +1,9 @@
+run,period,n_events,n_earthquake,n_teleseism,n_teleseism_surface,n_post_mainshock,n_unlocated,n_impulsive,n_T-phase/offshore,n_telemetry/EH-only,n_too_short,n_loc_by_outside_signal,n_candidate,cand_near,cand_near_onshore,cand_near_offshore,cand_elsewhere,strict_near,strict_elsewhere,cand_near_above_common,cand_else_above_common,cand_near_storm,near_per30d_above_common,else_per30d_above_common
+short,before,13245,986,201,13,0,11755,182,13,1,26,20,48,7,4,1,41,0,0,5,33,0,1.0135135135135136,6.6891891891891895
+short,preswarm,3660,277,20,0,0,3316,30,3,0,7,5,2,0,0,0,2,0,0,0,2,0,0.0,1.7647058823529411
+short,swarm,16412,2240,336,19,52,13451,177,15,4,43,35,40,0,0,0,40,0,0,0,32,0,0.0,6.357615894039735
+short,after,21568,1913,215,26,85,18925,206,16,4,54,41,83,1,1,0,82,0,0,1,69,0,0.14084507042253522,9.71830985915493
+long,before,2863,136,32,7,0,2638,43,0,1,2,0,4,0,0,0,4,0,0,0,4,0,0.0,0.8108108108108109
+long,preswarm,806,31,5,0,0,761,8,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0
+long,swarm,3636,349,93,7,3,3089,77,0,0,15,0,3,0,0,0,3,0,0,0,2,0,0.0,0.3973509933774834
+long,after,4695,330,49,8,13,4219,61,0,1,10,0,4,0,0,0,4,0,0,0,4,0,0.0,0.5633802816901409

@@ -2969,3 +2969,810 @@ Via scripts/sync_repo.sh (extended: docs/dynamics, docs/slip_atlas, docs/paper_f
 - 2026-12-02 hypoDD relocations README pushed (25762ab): results/ferndale_hypodd/ (reloc_run_cc_v2_main = reference, reloc_run_main, checks_metrics*), columns described.
 - 2026-12-02 PUSHED (user): hypoDD reloc files now WITH catalogue location columns (user: don't remove them); results/velocity_models/: furlong2024_ferndale_region.csv.gz (244,728 nodes, lat 39.9-41.4, lon -125.5..-123.0, <=40 km; Vp, Vs, VpVs, coverage, fault x/y, % anomalies vs layer mean; USGS public-domain release, cited) + ferndale_static3d_vpvs_model.csv (our reviewed static inversion) + README. Note: find -size -2M in sync skips files > 1 MiB (rounding) -> model.csv was missed before.
 - 2026-12-02 sync size filter fixed (-size -2048k / -5120k; '-2M' meant <= 1 MiB); pushed the 1-2 MB result tables it had skipped; results/rf_timelapse/usgs_raw.csv (raw ComCat download) added to .gitignore.
+- 2026-12-02 PUSHED README update + results/S_shift (timelapse_Sall tables; swave_dvv/ per-station series) + results/gnss/rate_change_2022.csv (new output of fig_gnss_rate_change_2022.py) (user: LFE separation not visible in README; add GNSS arrows/triangles + coseismic areal strain vs GNSS; S-wave shift and PGV investigations). README lists unreviewed items (PGV, GNSS, coseismic areal) under 'First looks, not yet independently reviewed'.
+- 2026-12-02 Housekeeping (user asked): no subagent running (all reviewers/authors finished). The 12 background shells were stale pgrep -f wait loops that matched their own command line and never exited; their jobs (repeater search/delays/4-D/coda, picks download, where_change, tides_v2, fd4d rays x2, stress, ccdt) had all finished (no lfe python running). All 12 stopped. Memory pkill-self-match updated: wait on PIDs.
+- 2026-12-02 ML CATALOGUES for the forearc column (user: Liu et al. zenodo 18974108 + Mohanna/Meng zenodo 17860174; raw, data/catalogs/, never pushed). Liu, Liu & Tan GPU-M&L 2024 sequence (2024-11-06..2025-01-04): 8,477 events; Ferndale box (x -15..50, y -12..8) 332 vs 7 in our hypoDD set same window; 279 at 15-20 km on the fault; column (x 0-40, |y|<=5, 3-15 km) 0. Mohanna Ferndale GrowClust (2022-12-20..2023-01-20): 11,372 events, box 5,492 (2,725 relocated) vs 266 ours; column 357 but only 29 relocated (unrelocated have mag 0 and unconstrained depths, 1,084 at 0 km). Relocated shallow events above the fault: small clusters at 9-14 km (x 8-17, |y|<3; x 26-29 incl. 3 from the main cluster at 14.6 km) and 1-6 km near x 30-33 (y -2); a few at 0-1 km (unreliable). Mohanna 2024 (M7.0 month): box 53, column 0. Archive includes ML phase picks (hypoDD.pha, phase_allday.txt) for Dec 2022-Jan 2023. Also quick UNREVIEWED look at our static 3-D model: Vp/Vs at 8-16 km above the fault -1.0 % vs south -1.1 % vs north +0.4 % (cell jk ~1.5 %) -> our data show no column (Furlong: +0.5 % above vs south).
+- 2026-12-02 Guo, Atterholt, McGuire & Thurber 2024 hypoTD relocations (zenodo 13978434; data/catalogs/guo2024_zenodo13978434, raw): 294 events (M 1.4+, mostly first weeks of the M6.4 sequence + 4 M4-5), all in our catalogue (260 matched within 3 s); box 266, column (3-15 km above fault) 2 at 12-15 km. Relative to our cc-v2 hypoDD: median shift +0.9 km ENE, -0.9 km (SSE) across, 0.9 km shallower (median depth 17.0 vs 18.4; 5-95 % 15.8-23.8 vs 16.3-23.9); scatter similar (across-fault IQR 1.41 vs 1.53 km). Velocity model itself not in the record.
+- 2026-12-02 Guo velocity model (user: 'I think the model they made is correct; I can clearly see the fault in Vp and Vs'): still NOT public. Zenodo search: only Guo's Ferndale relocations (13978434) and a CRESCENT seed-grant report (20512766, 2026-05; data/catalogs/guo2026_crescent_report) which says the latest MTJ Vp/Vs model = Guo et al. 2021 updated under SCEC support, used fixed for Q tomography; only the future Qp model is promised for Zenodo. CRESCENT CVM repository page is JS-driven; could not confirm whether it hosts the Guo model. Needs a request to the authors (user's call) or a check in the CVM viewer.
+- 2026-12-02 FAULT IN THE FURLONG MODEL (user: 'the velocity model we are using is correct; I can clearly see the fault in Vp and Vs'). Across-fault profiles (well-sampled nodes, anomaly vs layer mean): at 15-25 km a strong material contrast centred on the fault: south (y -18..-9) dVp/dVs ~+1..+3 %, north (y +8..+17) +11..+19 %; steepest change across y -6..+5 at both x 0-16 and 16-32; Vp/Vs flat (+-0.5 %) -> structural (velocity) step, not fluid. At 10-15 km no step (all -2..-5 %); 25-30 km smaller (+0..+6 %). Equivalent: Vp 7.5 km/s level ~19.5 km north vs ~24 km south (4-5 km offset over ~24 km; x 0-30), Vp 7.0 18.1 vs 21.4 km. Reading: north block's fast (slab-mantle-like) layer is 4-5 km shallower -> vertical offset across the Ferndale fault (slab step/tear) or smoothed dip/flexure; model smoothing (3-km nodes) spreads any step over ~10-20 km. Not reviewed.
+- 2026-12-02 User: no smearing test for now (forearc high-Vp/Vs column test shelved). Open offer: slab-step checks (Slab2/Bloch depth each side, seismicity floor each side incl. Mohanna events, across-fault section figure).
+- 2026-12-02 COMBINED CATALOGUE + ABOVE-INTERFACE (user: 'combine these catalogs', 'looking for earthquakes above the interface', 'if not relocated, I would do hypoDD later'). scripts/combine_ml_catalogs.py -> data/sci/combined_catalog/combined.csv (22,620 events from 25,762 inputs; dup = 2 s & 10 km; location priority ours > Guo > Mohanna relocated > Liu > Mohanna unrelocated; per-source positions kept); Ferndale box 6,781 (ours 1,154, Mohanna reloc 2,530, unreloc 2,771, Liu 320, Guo 6). scripts/sci_above_interface.py -> above_interface.csv: interface (Bloch 2023 top of oceanic crust / Slab2) along the fault 9.6/13.2 km (x -10..0), 10.5/13.9 (0-10), 13.2/15.6 (10-20), 15.4/17.0 (20-30), 16.6/17.9 (30-40) -> the aftershocks (15-20 km) and the 25-27 km band are BELOW the interface (in the slab). Well-located events > 2 km above both interfaces: 80 (11 ours, 53 Mohanna relocated, 16 Liu): (i) 8-12 km directly above the rupture, x 8-20, |y|<3 (Mohanna Dec 2022-Jan 2023; ours 2023-01, 2025-11, 2026-08); (ii) 1-6 km at x 30-37, y -2 (Dec 2022, east end); (iii) 5-9 km at x 13-15, y -8..-11, recurring (ours 2017, 2024 x4, 2025 x2; Liu 2024); (iv) 5-8 km north, y +14..+24 (2023-01, 2024-11/12); (v) 13.6 km at x 28-29 (Fortuna; ~2 km above Bloch, marginal); near-surface 0-1 km events likely mislocated. Mohanna unrelocated (2,796 'above') excluded -> user plans hypoDD later. Figure figures/above_interface.png (scripts/fig_above_interface.py). Not reviewed.
+- 2026-12-02 above_interface figure redone (user: grey events above Bloch): criterion now Bloch only; filled = > 2 km above (80), open = 0-2 km above (132, previously grey because of the 2-km margin / Slab2 requirement). Grey dots that still plot above the lines in (b, c) are below their LOCAL interface (lines are profiles) or outside the Bloch grid (offshore west, x < -25). Notable: Fortuna-area events at ~15-16 km (x 27-31) sit 0-2 km above Bloch, i.e. at the interface.
+- 2026-12-02 Liu et al. (zenodo 18974108): S1 GPU-M&L events are NOT relocated individually: 8,477 events at only 1,711 distinct positions (7,855 share an exact position; largest group 387) = template positions; no picks released. S3 = separate repeating-earthquake catalogue along the Mendocino OTF from the USGS catalogue: 224 events / 73 sequences 2008-2024; 192 of 224 (86 %) are also in our fixed_90 families (independent check of our repeater catalogue); only 1 sequence in the Ferndale box (2 events at the M6.4 epicentre, 18.9 km); most along the Mendocino fault zone (y -15..-28).
+- 2026-12-02 COMBINED hypoDD (user: 'if it's quick, do hypoDD on the combined catalog'). scripts/hdd_combined_inputs.py -> data/sci/ferndale_hypodd/combined_inputs (6,459 box events with picks: 1,154 ours with NCEDC picks + 2,533 Mohanna GrowClust-relocated + 2,772 Mohanna unrelocated with their ML picks; Mohanna associator depths < 1 km start at 15 km; 322 Liu/Guo-only events without picks left out; station 1582 added). hypoDD rebuilt with MAXEVE 8000 in tools/HypoDD_big (original untouched); hdd_run.py gained --station/--selected/--bin and errors='replace' on stdout. Catalogue dt only. Damp 200: CND 120-146 (too high); damp 400: CND 60 -> reference run_combined_d400 (4,209 relocated: 1,154 ours, ~2,3xx Mohanna reloc, ~7xx newly relocated; 2,047 too few picks/links; rms ct median 78 ms); damp 700: CND 29. Our events vs our catalogue-only run: median shift 0.35 km, dz +0.35 km. Above Bloch in the box: 73 > 2 km (ours 11, Mohanna reloc 21, newly relocated 41), 82 within 2 km. Figure figures/above_interface_hypodd_combined.png (scripts/fig_above_interface_hdd.py). NOT REVIEWED (quick run; no cc).
+- 2026-12-02 User chose: cc for the combined events, as fast as possible. Plan plans/ferndale_combined_cc_plan.md (new waveforms for ~3,055 Mohanna events at the 56 stations, Furlong predictions, sci_fd_ccdt.py on the combined set -> data/sci/ferndale_ccdt_combined, hypoDD with cc via tools/HypoDD_big). Fable plan review and implementation agent launched in parallel (downloads start immediately).
+- 2026-12-02 Combined-cc PLAN REVIEW (plans/ferndale_combined_cc_review.md): GO with changes. CORRECTION to the ct-only combined run (run_combined_d400): Mohanna pick travel times are relative to their hypoDD.pha origin but the phase headers carried the combined (GrowClust) origin (2,366 of 5,255 Ferndale events differ > 10 ms, up to 0.96 s) -> reported origin times of those events are off by that shift; locations are expected to be little affected (a constant per-event shift is absorbed by the origin-time unknown) but the run will be redone with corrected inputs (tt' = tt + t_pha - t_header). Also: MAXDATA too small for cc (dt.ct alone 1.35 M; recompile ~5 M); 144k pairs within 1.5 km (12k ours-ours, 38k mixed, 94k new-new); NP 1582 Mohanna picks to be remapped to 15820/15821 by date. Changes sent to the implementation agent.
+- 2026-12-02 FORTUNA/2016/2022 FIGURES WITH AREAL STRAIN (user: replace panel (a) GPS arrows with areal strain, 'like' figures/gnss_rate_change_2022.png; user: 'these are good'). scripts/fig_paper_fortuna2014.py --ep 2014|2016|2022 --nomodel --areal (run with /home/seismic/anaconda3/bin/python: the scratchpad pickle cache needs base pandas) -> figures/paper/fig_{fortuna2014,swarm2016,ferndale2022}_nomodel_areal.{pdf,png}. Panel (a) = 13 near-Fortuna stations + their triangles (scripts/sci_areal_panel.py panel13): 2014/2016 = 60 d after swarm start minus 60 d before (offset arrows mm, areal nanostrain), 2022 = change of velocity / areal-strain rate Jan 2023-Dec 2024 vs 2009-21; labels value (z vs random dates), arrows black > 2.5 sd. Results: 2014 contraction around Fortuna -37..-120 (|z| <= 1.6, within noise); 2015-16 contraction NE of the swarm -83..-198 (z -2.3..-2.8 in 3 triangles); 2022 small expansion inland (+62..+89, z 2.6-6.1 on the P166/P326/P165 side). sci_areal_panel.py also has an all-station version (episode(), data/sci/gnss/areal_strain_alltri.csv.gz) - user preferred near-Fortuna only.
+- 2026-12-02 COMBINED cc + hypoDD DONE (UNREVIEWED; author report): v2 inputs (Mohanna picks re-referenced: 2,395 events shifted > 10 ms, max 0.958 s; '1582' remapped by date), ct-only run_combined_v2_d400 (4,225 relocated, CND 53-55); downloads 21 min / 3,081 events; measure 24.6 min (24 procs), 148,996 pairs <= 1.5 km; dt.cc 65,619 pairs / 784,778 obs (3,064 of 4,225 events); hypoDD_big5 (MAXDATA 5M, -mcmodel=large); chosen run_combined_cc_d400_600 (CND ct 66-84, cc 51-58; 4,200 relocated; rms cc 9 ms, ct 65 ms). Acceptance test passes (cc-ct slope vs origin difference ~0 with v2, ~1 with v1). NEW: mixed ours-Mohanna pairs dt.cc - dt.ct = +77 ms P (+47..+133 by station), -11 ms S -> Mohanna ML P picks ~75 ms late vs NCEDC. Our events vs run_cc_v2_main: block shift 0.33 km S, 0.34 km deeper; 0.39 km median per event after shift (plan 0.1-0.3); aftershock plane width (ours) 0.59 (v2) -> 0.79 (combined ct) -> 0.88 (combined cc) km, 0.74 with ours-ours cc only. Above Bloch > 2 km: 63 with cc (66 ct-only; 56 persist, 11 with cc data). Mohanna-unrelocated events: only 77 of 724 get cc links. Code review (Fable) launched; author asked to test a P-bias-corrected v3.
+- 2026-12-02 Combined-cc CODE REVIEW (plans/ferndale_combined_cc_code_review.md): GO after fixes. No pipeline bug; dt.cc correct (our events alone with combined arrays/dt.cc reproduce cc_v2_main, width 0.61 vs 0.59). Widening of our aftershock plane in the joint run = Mohanna data in the joint problem: P bias (fixed in v3: +77.5+-1.7 ms P, -11.5+-2.5 ms S, per-station) helps a little (width 0.88 -> 0.81, per-event 0.39 -> 0.32 km); main remaining cause = Mohanna pick weights (all 1.0 while their dt.ct scatter 69/84 ms vs ours 38/74 ms P/S); review's test weight 0.3 + bias -> width 0.76, dz +0.05 km, 0.25 km/event. Fixes: (1) bias rule per station-phase >= 100 rows, (2) weight ladder 0.3/0.5/0.7, (3) REPORTING: run_cc_v2_main stays the reference for our 1,154 events; combined run used only for added events; added events above the interface are catalogue-located unless cc-supported, (4) checks script. v3 runs (run_combined_v3_d400, run_combined_cc_v3_d400_600) superseded. Fixes sent to the author.
+- 2026-12-02 Combined-cc v4 (fixes 1,2,4; UNREVIEWED, re-check launched): bias per station-phase (>= 100 rows; P +77.5, S -11.5 ms phase medians) -> mixed cc-ct ~0 ms; Mohanna pick weight ladder 1.0/0.7/0.5/0.3. Chosen (pre-declared rule) run_combined_cc_v4_w03_d400_600: ours vs run_cc_v2_main 0.25 km per event (p90 0.62; 17 > 1 km), bulk dy -0.20 / dz +0.05 km; our plane (same 333 events) 0.80 km vs 0.62 (cc_v2_main) / 0.76 (run_main); CND 48-80; RMS ct 48 -> 62 ms over cc sets; 3,038 added relocated, 1,959 with cc data; added events > 2 km above Bloch: 5 cc-supported / 55 catalogue-only (weight-dependent). S bias depends on NCEDC S pick class (w0.5 +15..+21 ms; w0.75 -17..-50 ms); P +60..+89 ms all classes. Reporting rule (fix 3): run_cc_v2_main stays the reference for our 1,154 events.
+- 2026-12-02 Combined-cc RE-CHECK: GO (plans/ferndale_combined_cc_code_review.md 'Re-check'). Reference combined run = run_combined_cc_v4_w03_d400_600; w05 = sensitivity case (0.26 km/event). Reportable: Mohanna ML P picks 60-78 ms late vs NCEDC (two independent tests, every station and pick class; corrected -> 0 ms). Ours agree with run_cc_v2_main to 0.25 km/event after 0.20 km S / 0.05 km deeper block shift; run_cc_v2_main stays the reference and its plane (0.62 km) is the one to report (combined 0.80 km on the same 333 events). Added events > 2 km above Bloch with cc data: 5 (stable 5-6 for all weights); others (45-55; 0-2 km counts 69-117) catalogue-located and weight-dependent. Remaining caveat: RMS ct 48 -> 62 ms across cc sets (cc/ct conflict in the Mohanna data). Added-vs-ours fault-normal offset 0.20-0.22 km NOT reportable (0.08 km with higher ph2dt neighbour limit).
+- 2026-12-02 User approved improvements to the combined relocation: (1) phase-dependent Mohanna weights (~0.55 P, 0.9 S), (2) more cc for above-interface and unrelocated Mohanna events (separations up to 3-5 km, reviewed gates), (3) ph2dt MAXNGH 100. Sent to the author agent; quick review afterwards.
+- 2026-12-02 User: PAUSE the combined-relocation improvements (phase weights / more cc / MAXNGH). Author agent stopped; no processes left running. Reference stays run_combined_cc_v4_w03_d400_600 (re-check GO).
+- 2026-12-02 SLIP FROM AREAL STRAIN — FEASIBILITY (user: 'using each of these areal strain timeseries, model slip on the fault'; first look, not reviewed). BSM areal strain unusable at months-years (2026-12-01), so the data = 14 GNSS triangles. scripts/sci_fd_areal_sensitivity.py -> data/sci/ferndale_areal_sensitivity/, figures/fd_areal_sensitivity.png: cutde Green's functions, 10 cm RL slip on 5x5 km patches of the vertical fault (x -15..45, z 5-30). Triangle noise (trend+seasonal removed, random dates 2009-21): 1-sd change 47-90 (60 d), 49-130 (1 yr), 52-110 nstrain (2 yr). Sensitivity per 10 cm per patch: max 6-21 nstrain at 15-25 km depth (SNR 0.1-0.5 over 1 yr), 16-35 at 10 km, 55-150 at 5 km. Noise-weighted SVD: 4.5, 3.7, 2.5, 2.2, 1.8, 1.1, ... -> only a few slip patterns resolvable. Whole 2022 rupture (x 0-30, z 10-25) uniform slip: 3-sigma in 1 yr needs ~6 cm (~Mw 5.9); Fortuna patch alone ~70 cm; deep west ~24 cm. Physics: strike slip on a vertical fault produces mainly shear, areal strain only in weak quadrant lobes -> invert the E/N displacements (shear + rotation) jointly; areal strain alone can at best give total afterslip moment of the rupture, not its distribution. Proposal sent to user.
+- 2026-12-02 OKADA-TYPE INVERSION, FIRST LOOK (user: 'invert for slip on a strike-slip fault with okada'; NOT reviewed). scripts/sci_fd_okada_inversion.py -> data/sci/ferndale_okada/, figures/fd_okada_slip.png: vertical plane (az 72.3, x -20..50, z 0-30), 5 x 3 km rectangles (cutde, = Okada), RL >= 0 + dip slip, Laplacian smoothing, GCV. (A) coseismic Shelly GNSS offsets (33 sta; error floors 1.5 mm H / 4 mm U): Mw depends strongly on smoothing: 6.65 (GCV choice, weakest) -> 6.4 at lam ~0.1 -> 6.2 (strong); chi2/N 1.7-4.9 -> recoverable in order of magnitude only; needs a proper smoothing choice (and P161 issue). (B) postseismic Jan 2023 -> Dec 2024 (19 sta within 80 km of the epicentre; 2009-21 trend+seasonal removed; null from random windows): GCV picks heavy smoothing, fault slip ~0 (max 0.16 mm), chi2 85 vs 91 for translation-only (38 data) -> no resolvable afterslip on the Ferndale fault beyond a uniform -2.8 mm E translation. Bug fixed on the way: stations.csv 'dist' is from the LFE centroid, not the epicentre. Also: whole-rupture SNR from the 5 triangles nearest the fault 1.31 per 10 cm (3-sigma ~23 cm/yr) vs 4.65 from all 14 (~6 cm/yr): areal-strain lobes lie off the fault, the triangle on the fault sees ~0.
+- 2026-12-02 BALLPARK OKADA SLIP FOR THE THREE PANEL SPANS (user: 'just invert, ballpark, these three time spans, use the stations we already used'; FIRST LOOK, not reviewed). scripts/sci_fd_okada_episodes.py -> data/sci/ferndale_okada/episodes_summary.csv, figures/fd_okada_episodes.png. Data = panel13 (13 stations STA13) E/N: 2014 and 2016 = 60-d step at swarm start (mm), 2022 = velocity change 2023-01-19..2024-12-04 vs 2009-21 (mm/yr); + uniform translation; errors inflated x2.2-2.9 so translation-only chi2/dof = 1 (random-date sd underestimates scatter). RL slip, 1-sigma: 2014: Fortuna patch 98+-76 mm (1.3 sigma; 2-sigma upper ~250 mm, Mw <= ~5.5), whole 2022 rupture 0+-9 mm, shallow above fault 1+-3 mm; 2016: all < 1 sigma; 2022 (mm/yr): rupture -7+-4 (left-lateral sign, 2-sigma upper RL bound ~+2 mm/yr ~ Mw <= ~4.9/yr), Fortuna +47+-35, shallow -3.5+-1.7; deep west -46+-16 mm/yr (LL sign, 2.8 sigma) -> unmodelled non-fault signal (regional gradient), not fault slip. Distributed (discrepancy principle) ~0 in all spans. Reading: no resolvable RL slip on the Ferndale fault in any span; 2023-24 GNSS limits average afterslip rate over the rupture to <~2 mm/yr (2-sigma), much below what a literal NJ repeater scaling (~120 mm/family) would imply over the rupture -> repeater slip local or NJ scale too high.
+- 2026-12-02 NIF (user: 'network inversion filter to remove the common mode in GNSS'): plan plans/ferndale_nif_plan.md (Kalman filter + RTS smoother, 2009-2026, STA13 + far stations, GNSS series without CME, coarse fault patches ~6, common-mode translation per epoch, benchmark random walk, free quake offsets, M7.0 postseismic excluded or nuisance source; hyperparameters by likelihood; synthetic + null tests). Fable plan review and implementation agent launched in parallel.
+- 2026-12-02 NIF PLAN REVIEW (plans/ferndale_nif_review.md): GO with 14 changes (raw tenv3, all near stations ~80-110 km + thinned far set, 3 model variants incl. slab-interface and network-wide regional field, Gauss-Markov wobble, steps inside filter, Mendocino-fault nuisance source, coseismic check, dose sweep, leakage test). Common mode vs Ferndale slip is identifiable (far stations see ~3 % of near-field slip signal); the real risk is near-only regional signals (e.g. 2023-24 drift, interface postseismic). CORRECTION (slip sense label): in scripts/sci_fd_okada_inversion.py and sci_fd_okada_episodes.py the constrained sign ('right-lateral >= 0') moves the north side WSW = LEFT-lateral = the 2022 coseismic sense (USGS FFM strike 254 rake +18; Shelly 50/87/-21 auxiliary). So all slip values reported today as 'right-lateral' are in the COSEISMIC (left-lateral) sense, and the negative values described as 'left-lateral' are actually right-lateral (opposite to coseismic). Physics/numbers unchanged; labels wrong. Same label error in plans/ferndale_nif_plan.md.
+- 2026-12-02 NIF RUN DONE (UNREVIEWED; scripts/sci_fd_nif.py -> data/sci/ferndale_nif/, figures/fd_nif.png; ~10 min, 12 procs). Raw NGL tenv3 E/N; 29 near stations <= 110 km + 35 far (168-479 km, no aquifer sites); 5-day bins with edges at quakes/spans; 397 free offsets (quake steps freed by point-source criterion); patches x -15..0/0..25/25..45 x z 5-15/15-30, + always a Mendocino source from 2021-12-20; variants a (Ferndale+Mendocino), b (+4 slab2 interface regions), c (+network gradient). ML alpha at grid lower bound (flat to alpha 1e16); alpha_LR = 1e16 (loglik within 1.92). Spans (variant a, 1e16 N m, formal 1 sigma; LR / 10x): 2014 60 d +0.24+-0.65 / +0.25+-2.86 (95 % upper Mw 4.7 / 5.1); 2016 +0.26+-0.71 / +1.97+-2.87 (Mw 4.75 / 5.2); 2023-24 -6.1+-11.3 / -0.8+-36.8 (Mw 5.4 / 5.84). No |z| > ~1.1 formal anywhere; variants agree within 0.1 sigma. Coseismic check Mw 6.30 coseismic sense. Dose sweep: recovery 14-23 % at LR, ~100 % at 30x; formal 2.5-sigma threshold ~Mw 6.05-6.1 (vs random-date scatter ~Mw 5.65-5.8). 60-d Mw 5.6 Fortuna slow slip: 1-46 % recovered, not visible. Common mode vs far mean r 0.98/0.99; old CME r 0.68/0.88 (it absorbed a -3 mm E drop in 2023-24). Westward near-only drift leaks into W patches (reproduces the 2022 W negative). Post-M7.0 ~0. Fable code review launched.
+- 2026-12-02 NIF CODE REVIEW (plans/ferndale_nif_code_review.md): filter core correct; CORRECTIONS to the NIF entry above: (1) the 95 % 'upper bounds' Mw 4.7-5.1 / 4.75-5.2 / 5.4-5.84 are PRIOR-driven (bound grows with alpha: 2023-24 Mw 4.53 at ML -> 6.01 at 100x), below the method's own detection level -> NOT reportable; data bound only from near-unbiased runs: 2023-24 total ~Mw <= 6.0 (drift caveat); 60-day spans NOT constrained by the filter (60-d Mw 5.6 recovery 0.9 %); (2) random-date-scatter threshold (Mw 5.65-5.8) and 'stable' flags invalid (prior widening, 3-4 independent windows) -> E/Fortuna 2023-24 not a detection; (3) formal maxima 1.44 sigma (groups), 1.93 (patches), 2.11 (2026 run), variants within ~0.3 sigma (not '~1.1 sigma', '0.1 sigma'); (4) westward-drift leakage grows with alpha; if removed, 2023-24 total ~+9.5e17 N m (Mw ~5.95, ~1.5 sigma), bound ~Mw 6.2 -> drift must be modelled; (5) coseismic check valid for TOTAL only (patch trade-off r -0.84); (6) variant c fits better by ~1000 loglik -> retune and make main. Reportable now: no Ferndale moment change > 1.5 formal sigma anywhere; 2-yr afterslip 50 %-detection ~Mw 6.05-6.1 (2.5 sigma); 2023-24 ~Mw <= 6.0; coseismic total Mw 6.30 coseismic sense; common mode = far-station mean (r 0.98/0.99, rms 0.28/0.15 mm); 2022 W negative = drift leakage. Fixes sent to the author.
+- 2026-12-02 NIF after code-review fixes (UNREVIEWED, re-check launched): main = variant c (planar gradient; +1185 loglik over a), re-tuned (tau 1.12 mm/sqrt yr, GM 0.5 mm/84 d); alpha_LR 1.43e16; variant d = c + near-only westward drift nuisance (+5 loglik). 2023-24 total (30x/100x alpha_LR, 107-113 % recovery): c -0.6+-5.0 / -0.1+-5.7 e17 N m (one-sided 95 % <= Mw 5.85 / 5.91), d +2.3+-5.3 / +3.1+-6.1 (<= Mw 5.96 / 6.01). 60-d spans not constrained (60-d Mw 5.6 recovery 1 / 28 / 56 % at LR / 30x / 100x). 2-yr afterslip 50 %-detection Mw 6.04-6.06. Max formal |z|: c groups 1.57, patches 2.07; to 2026: -1.95 / -2.43; variants agree within dz <= 1.3. FFM injection: total and roughly rupture group recovered only. Common mode like-for-like r 0.99/0.99 (rms 0.23/0.13 mm). Post-M7 totals within ~0.4 sigma.
+- 2026-12-02 NIF RE-CHECK: GO (plans/ferndale_nif_code_review.md 'Re-check'; numbers recomputed by reviewer). FINAL REPORTABLE: no time-variable Ferndale slip resolved; likelihood rejects moment-rate scales > ~1.1-1.4e16 N m/yr/sqrt yr; no patch group > 1.6 formal sigma (single patches ~2.1, 2.4 to 2026, unstable). 2023-24 afterslip on the Ferndale plane <= ~Mw 6.0 (~25-35 % of the M6.4 moment) with or without drift nuisance. 50 % detection: Mw 6.04-6.06 (2-yr afterslip, rupture area); ~Mw 5.75 (60-d slow slip, Fortuna patch); no moment bound for the 60-d spans. Coseismic Mw 6.31 coseismic sense (total only). Common mode = far-station mean (r 0.99). 2022 W negative = near-only westward drift. Sudden slip at quake dates invisible by design. Do not report: random-date-scatter z, bounds from runs <= 10x alpha_LR, patch splits. Follow-ups: regenerate formal_z_maxima.json from code; open point: real coseismic data put +1.5e18 N m on W patches that FFM injection does not reproduce.
+- 2026-12-02 PAPER FIGURES, AREAL VERSION + QUIET WINDOWS (user): scripts/fig_paper_fortuna2014.py --ep 2014|2016|2022|2017|2020 --nomodel --areal (base python: /home/seismic/anaconda3/bin/python). Panel (a) = 13-station GPS arrows + triangle areal strain (sci_areal_panel.panel13); GPS east/up panels replaced by one panel of the 5 fault triangles' areal strain (P161-P159-P160, P168-P161-P160, P167-P168-P160, P159-P158-P160, P158-P167-P160; no average; sci_areal_panel.fault_series). Quiet windows (QUIET dict): 2017 = 15 Jun 2017-30 Sep 2018 (4 on-fault quakes, Aug-Sep 2018 at Fortuna), 2020 = 15 Apr 2020-15 Jul 2021 (0 on-fault quakes, no M>=4.5 within 60 km); there panel (g) = hypoDD-relocated quakes within 1 km of the plane, 15-21 km deep (az-74 frame), no event line. Outputs figures/paper/fig_quiet{2017,2020}_nomodel_areal. Quiet-window ranges: near-station SC 1-3 Hz dv/v -0.04..+0.09 % (2020-21: +0.09 % Dec 2020-Feb 2021, spiky), pairs +-0.05 %, triangles +-100 nstrain (P168 triangles drift up to -200/+200) -> the 2014 and 2015-16 swarm-window dv/v changes (~-0.06/-0.07 %) are within quiet-window variability; 2022 (-0.17 %) is not.
+- 2026-12-03 FANNING-OUT STATISTIC (user: 'turn fanning out into a number and get a timeseries'; FIRST LOOK, not reviewed): scripts/sci_fanout.py -> data/sci/gnss/fanout_daily.csv, figures/fanout_timeseries.png. 14 near-Fortuna triangles; D_k(t) = mean(t..t+59) - mean(t-60..t-1); z_k = (D_k - quiet median)/quiet robust sd; F(t) = robust spread of z_k across triangles; leave-one-station-out. Quiet days (2009-21, no M>=5.5 within 100 km +-90 d): median 0.89, 95th 1.58, 99th 1.99. Max F within -10..+60 d: 2014 swarm 2.21 (22 Mar 2014; P(random 70-d window) 0.03) but drops to 0.82 without P160 (single station); 2015-16 swarm 1.67 (P 0.27); 2022 M6.4 1.99 (P 0.16; coseismic steps removed). Many F peaks above the 99th percentile at other times (2012 largest, 2015 mid, 2019-20, 2022, 2024, 2025). => as defined, F does not single out swarm times; the 2014 peak is one station (P160, the GNSS station closest to the swarm). Physical check pending: a source at ~17 km depth would move neighbours 15-25 km away by roughly half as much as P160, not zero.
+- 2026-12-03 FANNING-OUT, 5 FAULT TRIANGLES (user: 'not 14, use the same 5'; sci_fanout.py now uses the 5 panel-(e) triangles, F = sd across them; replaces the 14-triangle version above). Quiet days: F median 0.76, 95th 1.50, 99th 1.75. Max F within -10..+60 d: 2014 swarm 1.36 (92nd pct, P 0.41), 2015-16 swarm 1.90 (P 0.06; mostly P168), 2022 M6.4 1.78 (P 0.08). F peaks elsewhere are larger (2012 = 4.0, early 2022 = 2.7). The COMMON change (median z of the 5 = all contract together) is the stronger signal: 2014 swarm -2.15 on 21 Mar 2014 (below every quiet day; 0/400 random 70-d windows), 2022 -1.62 on 20 Jan 2023 (0/400), 2015-16 -1.23 (P 0.19) (scripts/checks_2026_12_01_02.py fanout_common). Caveats: 2014 window contains the offshore M6.8 (10 Mar) and 2022 the M6.4 postseismic; whether near_clean removes their steps fully must be checked. P160 is in all 5 triangles (no leave-one-out possible for it).
+- 2026-12-03 FAN-OUT ZOOM 2021-23 (user: 'F > 1.62 reached a few months before the M6.4, plot that window'): figures/fanout_2021_2023.png (zoom block in scripts/sci_fanout.py). The big F peak (2.67, 10 Jan 2022) follows the 20 Dec 2021 Petrolia M6.2 doublet, not the M6.4 (11 months later). It is driven by P161: the two triangles with P161 expand (z +3.9, +3.7) while the others contract; F without P161 = 0.66. P161 moved ~1.5-2 mm further W than its neighbours in the 60-90 d after the doublet (checks_2026_12_01_02.py p161_petrolia; doublet step at mjd 59568 is in the step list). The rise of F before each event is a window effect: F(t) compares the 60 d before and after t, so any change at T shows from T-60 d. P161 is also the station Shelly et al. could not fit for the M6.4 (3 cm offset; edge of the Eel River basin) -> P161 responds unusually to nearby quakes.
+- 2026-12-03 PRE-M6.4 WINDOW (user: paper figure for Mar 2022 until the M6.4, all quakes in the box): --ep 2022pre (QUIET entry, 1 Mar-19 Dec 2022, ref Mar-Jun 2022; (g) = all ComCat quakes in the 5-km fault box, 10-30 km; ONFAULT = 2017, 2020 only) -> figures/paper/fig_ferndale2022_pre_nomodel_areal. 11 box quakes incl. the 22-23 Oct 2022 burst (M1.9-2.6 then M4.1 at 28 km). Map rate changes all < 2 sd (west-end triangle -413, eastern +200..+520 nstrain/yr). Four of five triangles drift to -100..-120 nstrain from late May to Aug-Oct 2022 (quiet-window-sized). Near-station SC dv/v +0.09 % Oct-Nov 2022, as in Dec 2020 (quiet window). => no pre-M6.4 signal beyond quiet-window variability.
+- 2026-12-03 PETROLIA-CENTRED FIGURE (user: 'center this figure and get 2021-07 to 2022-09'): --ep 2021 -> figures/paper/fig_petrolia2021_nomodel_areal (event line 2021-12-20 M6.2 doublet; ref Jul-15 Dec 2021; map = 60 d after minus 60 d before the doublet; (g) = all quakes in the 5-km fault box). Map: P157-P163 triangle +93 (z +2.5), P166-P165-P326 -115 (z -2.8), P163-P165 -111 (z -2.3); middle/Fortuna +58 (z +1.7). (e): W-end and middle triangles expand to +130..+145 from Jan to Apr 2022 (P161-driven, cf. fanout zoom), E end +80 Mar-May, then all drift negative by Jul-Sep 2022. dv/v near SC: step-like drop from ~0 to -0.08 % within ~3 weeks of the doublet (mid-Jan 2022), far stations -0.07 % too (regional, also the wettest weeks of the winter); pairs -0.03 %.
+- 2026-12-03 LFE LULL 2016-2020 (user: 'there was a 2016 lull ... the number of LFE repeats dropped'; scripts/checks_2026_12_01_02.py lfe_rate_2016). Shelly v2 catalogue, thin cut meancc >= 0.13: 7,385-7,762/yr in 2013-15 -> 5,992 (2016), 5,328, 5,034, 5,139, 4,811 (2017-20) -> 7,091 (2021), 9,601 (2022). Per family 2016-20 / 2013-15: median 0.76, 19 of 27 families < 0.8. Not a detection change: median NSta 40 throughout 2010-2018, median meancc 0.129-0.136 every year (NC dataloggers replaced 2015-10-27 but no change in NSta/meancc). Quarterly: drop from Q4 2015/Q1 2016 (1,675/1,271 vs ~1,800-2,150 in 2015), lowest 2019-Q1 2020 (~1,000), recovery from Q4 2020 (1,606) to 2,200-2,600 by 2022. Start coincides with the 2015-16 swarm (Dec 2015); recovery starts ~1 yr before the Dec 2021 Petrolia doublet. Repeaters were also low 2016-18 (Cape offshore, NOTES 2026-11-29). Roy & Jackson 2026 GRL (coupling changes at 2012/2014/2016/2021/2022 quakes, patches at 23-30 km) do not match this timing directly (their decrease is Dec 2016, increase Dec 2021). Seasonal Q1 lows each year.
+- 2026-12-03 LFE LULL FIGURE (first look, not reviewed): scripts/sci_lfe_lull.py -> figures/lfe_lull_2016.png, data/sci/lfe_lull/{family_yearly,network_daily}.csv. 90-day rate drops at the start of 2016 (from ~1,900 to ~1,200-1,500 per 90 d), lowest 2019-2020 (~900-1,000), recovers from late 2020; 2022-2026 higher than before 2016 (2,000-2,800). Most families red 2016-2020 (median ratio 0.76; western 26/19/03, eastern 27/21/23 strongest), family 11 opposite (low-count family). 5-yr / previous-3-yr ratio: minimum of all start dates 0.69 at Dec 2015 (median 0.98) - the lull is the largest 5-yr drop in the record (overlapping windows, descriptive only).
+- 2026-12-03 LFE LULL vs WATER LOADING - Fable plan review GO-with-changes (plans/lfe_hydro_loading_plan.md, review plans/lfe_hydro_loading_review.md): half-space stress at 27 km per 10 cm of water: ~0.8 kPa clamping, ~0.25-0.3 kPa down-dip shear, only ~0.02-0.04 kPa right-lateral shear (broad loads cannot shear along strike); Coulomb ~-0.04 kPa/10 cm with tidal mu' 0.09, a*sigma 0.63 kPa. Annual 6 % cycle needs ~10 cm annual water (plausible); the 30 % lull needs ~50 cm extra water for 4-5 yr (implausible) -> one sensitivity fails by ~5x. Dieterich rate-state at these periods gives 0.3 % annual / 0.1 % multi-year (too small). Out-of-sample wet years go the wrong way: WY2010-11 wet but LFE rate rising; WY2023-25 as wet as 2016-19 but highest LFE rates. => water loading very unlikely to explain the lull (may explain part of the annual cycle). Detection: lull ratio 0.73 dry season / 0.68 wet season, 0.60 at meancc >= 0.20 (deeper for well-correlated events) -> not lost weak detections, but check whether LFEs got smaller (amplitudes). Suggested: step test at the Dec 2015 swarm date (random-date null), GNSS horizontal velocity change near the LFEs, offshore repeaters (also low 2016-18, beyond reach of a land load).
+- 2026-12-03 LFE LULL vs OUR WATER PROXIES (user: 'we have the common dv/v term and S shift that tell u water load'): scripts/sci_lfe_lull_water.py -> figures/lfe_lull_water.png. Water-year values 2010-2025: common C(t) shows no 2016-2020 offset (annual cycle only; post-2021 decline is quake-related); S-shift (borehole - short-period surface, lag_dc) wet-negative in 2016-17 (-3.2/-2.8 ms) but back to dry-like positive in 2018-19 (+0.8/+3.9 ms) while the LFE rate stayed low; rain below mean in WY2018 and WY2020 (776 mm), yet WY2020 has the fewest LFEs (4,534). Correlations: all years LFE vs C r -0.63 (driven by 2022-25 quake decline of C), 2010-2021 only: see script output; vs S +0.13, vs rain -0.13. => our own water proxies return to normal/dry by 2018 while the lull lasts to 2020: water state does not explain the lull (agrees with the Fable stress estimate).
+- 2026-12-03 LFE LULL = SMALL EVENTS ONLY (user: 'check if LFE got small'; checks_2026_12_01_02.py lfe_amp_lull, lfe_amp_years; amplitudes data/sci/moments/event_amplitudes.csv.gz). LFEs did NOT get smaller: median log10 A in 2016-20 vs 2013-15 +0.036 (PB +0.037, NC +0.049, same in both networks). Counts above each family's 2013-15 80th/95th amplitude percentile: ratio 0.96/1.04 (median over families); above the completeness threshold T (sci_moments, set by the noisiest epoch): 0.975; moment proxy above T 0.968. Per year 2009-2025, events above T are flat (1,807-2,069/yr) and sum A above T flat (4,657-5,304), while all events vary 8,683-15,932/yr. => the 2016-2020 'lull' (and the 2022-25 'high') is entirely in events below the completeness level; median relative noise rises from -0.02 (2013-15) to +0.01..+0.02 (2016-2021) and is lowest in 2022 (-0.034). CORRECTION to the earlier 'not a detection change' (NSta, meancc constant): the complete subset shows NO lull; most likely detection of small LFEs (noise), with the start coinciding with the NC datalogger replacement (2015-10-27 / 2016-04-28). LFE moment rate and large-LFE rate constant 2009-2025.
+- 2026-12-03 INTERFACE NORTH vs SOUTH OF THE FERNDALE FAULT (user: 'is the southern interface deeper than the northern'; checks_2026_12_01_02.py interface_ns). Depth 5 km south minus 5 km north of the fault, x 0-30 km: Slab2 +0.7 km, McCrory +1.0..+1.4, Bloch top (t) +0.2..+0.6, Bloch slab Moho (m) +0.9..+1.3 -> the south side is slightly deeper in every model, but as a smooth tilt (~1 km per 10 km), not a 4-5 km step. Relocated seismicity 3-12 km from the fault: north n 36 (top 19.0, floor 95th pct 24.9 km), south n 356 (top 18.1, floor 26.9 km) -> floor ~2 km deeper south (few northern events). The Furlong 4-5 km offset is in the fast (slab-mantle) layer at 15-25 km, i.e. below the interface; the interface step, if any, is not resolved. Suggested: smooth interface as primary geometry in the Ferndale slow-slip plan, step only as a sensitivity test.
+- 2026-12-03 FERNDALE SLOW-SLIP PLAN (Roy & Jackson method; plans/ferndale_slowslip_roy_plan.md, written by Fable with user decisions: smooth interface split N/S, stop at the M7.0, short-lived repeaters < 2 yr, slab edge bounded only). Independent Fable review (plans/ferndale_slowslip_roy_review.md): full plan NO-GO, lean first stage GO-with-changes. Rough 3-sigma detection with the real stations (cutde, Slab2, 31 stations): north interface Mw ~5.9-5.95, south ~5.9-6.05, fault ~6.0-6.25, damage zone ~5.9-6.0 (needs 17-25 cm); south interface vs fault correlation 0.68-0.78 -> only N vs S interface (as whole surfaces) separable; closure (south - north = fault slip) untestable (junction 1-sigma 14-21 mm). Shelly 2022 afterslip ~Mw 6.2 gives 2-4 mm W; network SNR 6.3 -> 2.9 with free translation+gradient; marginal. Must-fixes: no velocity breaks at tested episode dates (they absorb 82-87 % of an episode), fixed-pattern single-amplitude postseismic for the 2014 M6.8 / 2016 M6.6, no per-event translation+gradient on top of CME, closure as alternative not constraint, minimum model = N+S interface, stop rule written before running, same-season random-date null for 2022 too, two fixed dates (Dec 2015, Dec 2016) instead of an onset scan. Repeater migration: 17 families (same at <1/2/3 yr), 3 groups (Fortuna 2014, 2015-16 swarm, 2020-22 clusters) -> effective N ~3, front 5-6 km off the fault, post hoc -> descriptive only. Should-fix: scripts/sci_fd_okada_inversion.py lines 47-51, 77 call 'north side moves WSW' right-lateral (it is left-lateral = coseismic sense). Lean stage A1-A4 (~4-5 agent days): per-event offsets/rate changes + random-date null; N/S interface Green's functions + synthetic recovery (Shelly pattern Mw 5.6-6.4); 2022 calibration with stop rule; 2014/2015-16/2021 -> detection or Mw bound; descriptive repeater x-t figure.
+- 2026-12-03 USER: (1) repeaters near the fault fire years apart, a little at a time (the existing 53-family timeline figure) -> no lifetime cutoff; (2) STOP mentioning a 'no deep change' central claim - the goal is to model the slow slip; earthquakes here show deep change; (3) slab edge: as Roy & Jackson (interface only), not in the model. Plan decisions box updated.
+- 2026-12-03 FERNDALE SLIP PLAN FINAL (plans/ferndale_slowslip_final_plan.md, check plans/ferndale_slowslip_final_check.md; Fable GO-with-changes). Main hypothesis H1 (user): before 2022 the interface north of the Ferndale line is more locked, south only partly locked (south slab creeps, upper plate dragged inland then slips back seaward); strike-slip behaviour changes over time. cutde signs confirmed: upper plate north moves ENE relative to south (right-lateral sense across the trace); slab fault loaded left-lateral (2022 sense) at -5..-10 kPa/yr; 0.5 locking difference builds the mean 2022 slip in ~25-35 yr. Noise (window velocity, median 17 stations): E/N/U 2.4/1.8/5.5 (6 mo), 0.9/0.6/2.0 (1 yr), 0.45/0.2-0.3/0.6 mm/yr (2 yr). Resolution: onshore 20x20 km interface patches 3.5-8 mm/yr (2 yr), Roy-like 17.5 mm/yr onshore change recoverable in 2-yr windows (SNR 4-5), offshore not; whole N/S interface 0.6/1.0 mm/yr (2 yr); upper-plate Ferndale extension resolvable and separable (corr <= 0.5), slab fault part only jointly with the south interface; P161 2022 residual is model-dependent and not explained by shallow slip -> decide with P161 left out. P1 (N 100 % vs S 50 %): station contrast up to +3 mm/yr (P161/P162), network signal 5-6 mm/yr after translation+gradient (SNR ~12 in 2 yr, ~35 in 2009-21) but uniform locking already gives same-sense shear from the slab-edge locking end -> key discriminator is concentration of shear at the Ferndale line (boundary-position scan). Must-fixes for code: one coordinate origin, left-lateral sign test, fixed-pattern distant-quake postseismic, raw NGL + far-station CME, expectations into NOTES first, fair alternatives (slab-edge end, rotation, far-field shear), noise x1.5. Stages S0-S9 ~15 agent days.
+- 2026-12-03 FERNDALE SLIP S0/S1 PRE-REGISTERED EXPECTATIONS (must-fix 5 of plans/ferndale_slowslip_final_check.md; written BEFORE the new code touches any GNSS series; numbers from the final plan/check, not new results). Sign convention for all new code: LL = 2022 coseismic sense = north side (+y) moves WSW (-x) relative to the south side. (1) Noise, quiet-window rate-change scatter (median near stations, E/N/U mm/yr): 6 mo 2.4/1.8/5.5, 1 yr 0.9/0.6/2.0, 2 yr 0.45/0.2-0.3/0.6; P168, P170, P156 2-3x worse; S1 go = our raw-pipeline scatter within ~x1.5 of this; x1.5 noise run everywhere. (2) Resolution: onshore near-fault 20x20 km interface patches 1-sigma 8-13 mm/yr (1 yr) / 3.5-6 (2 yr); coastal/offshore unresolved without smoothing; whole north/south interface near the fault 1.2/2.1 (1 yr), 0.6/1.0 mm/yr (2 yr), correlation -0.6; upper-plate extension 10-km panels 9-16 (1 yr) / 5-8 (2 yr), |r| with interface patches <= 0.5, whole extension 1.5/0.7 mm/yr; slab-fault part only jointly with the south interface (|r| 0.7-0.8). Short episodes detectable only if >= ~Mw 5.9-6.0 on b or c -> 2014 and 2015-16 expected to end as bounds. Random-date null: only ~15-20 independent quiet windows -> smallest attainable p ~0.05-0.07. Stop rule: if the Shelly-like Mw 6.2 synthetic is not recovered above the same-season random-date null, stop the short-episode part and report bounds (multi-year history continues). (3) H1 signs (cutde, north phi 1.0 vs south 0.5, N55E, 30 mm/yr): P1 - upper plate north of the trace moves ENE relative to the south (RL sense across the trace); along-strike velocity relative to uniform phi 0.75: P162 +2.7..+3.1, P161 +1.9..+2.2, P168 +0.6, P160/P159 ~0, P167 -0.5..-0.7, P158 -1.0..-1.2 mm/yr; fault-parallel shear on the crossing triangles +65..+89 nstrain/yr above uniform, south controls +29..+38 (localized ~2x at the line); uniform locking alone already gives +24..+56 (RL sense) -> discriminator is localization at the Ferndale line (boundary-position scan). Slab below the interface loaded LL (2022 sense) -5..-10 kPa/yr at 3 km below the interface. P2 - south interface transient seaward slip (rate increase on c, not b), possibly at the 2014 and 2015-16 swarm times; expected as bounds. P3 - Delta phi 0.5 x 30 mm/yr x cos17 ~14 mm/yr -> mean 2022 slip 0.3-0.5 m in ~25-35 yr (forward model only). P4 - after 2022 north and south decouple; Shelly-type afterslip south; the 2023-24 westward speed-up (1-2.5 mm/yr) fitted as reduced south (maybe north) coupling; crossing-triangle shear moves further in the RL sense (+35 nstrain/yr for south -0.25); relocking would reverse it. Alternatives A1-A5 (uniform coupling incl. slab-edge end, coupling contrast elsewhere, regional/common mode, hydrology, single-station) in every comparison. Roy & Jackson dV comparison: pass if direction within ~30 deg and amplitude within x1.5 on common stations.
+- 2026-12-03 FERNDALE SLIP S0 + S1 CODE (NOT REVIEWED; smoke tests only, no production run; Fable code review next). scripts/sci_ffslip_s0_geometry.py (geometry + cutde Green's functions) and scripts/sci_ffslip_s1_velocities.py (raw-NGL trajectory model + window velocities) -> data/sci/ferndale_slip/ (smoke: data/sci/ferndale_slip/smoke/), quick looks figures/ffslip_s0_mesh_smoke*.png, ffslip_s1_fit_P161_smoke.png, ffslip_s1_velocities_smoke.png. S0: one frame (km from the on-trace origin O, poster az 72.3 frame; to_xy == poster xy to 0 km; epicentre at y +1.39 km); LL sign tests pass before anything is stored (rectangle jump north-minus-south = -x exactly; P161 (y +7.9) moves -x for LL on the slab fault; interface forward slip moves P161 seaward). Interface = smooth Slab2 (sigma 3 km) + McCrory updip extension to the deformation front (lat >= 40.40 N), 41.3 N, 123.0 W, <= 35 km: 366 nodes (24 on the trace), 644 coarse triangles (b 408, c 236), 10,304 fine (nsub 4; nsub 2 differs by 1e-4); depth on the trace x -20/0/20/45 = 10.7/13.4/16.0/20.1 km; Epoch I shared trace nodes / Epoch II duplicated nodes and no cross-trace edges; a = interface->30 km, u = 2 km->interface, 5-km columns x 3 rows, same junction vertices; s1 (x 26-32, 17-19 km), s2 (y -4, x 6-12, 15-20 km) vertical fault-parallel. P1 forward check (north 1.0 / south 0.5 minus uniform 0.75, along +x, mm/yr; sharp/smooth): P162 +3.2, P161 +2.2, P168 +0.7, P160 -0.1, P159 -0.3, P167 -1.2, P158 -1.9 (check: +2.7..3.1, +1.9..2.2, +0.6, ~0, ~0, -0.5..-0.7, -1.0..-1.2 -> same signs, south side ~1.7x larger; McCrory variant P158 -1.5, Bloch -2.5). Distant-quake sources (USGS Mww planes, WC94 size) predict coseismic E at P159/P160/P161/P168 14.8/14.1/18.6/11.7 mm (2014 M6.8) vs fitted free steps 12.9/10.8/14.1/9.3 -> right sign and shape, pattern ~1.25x. S1 smoke (P161, P159, P160, P168; 20 of 100 far stations for the common mode): windows 2008-06-20 + yearly 20 June, edges 2021-12-20, 2022-06-20, 2022-12-20, 2023-02-20, 2023-12-20, end 2024-12-05 (19 windows; no edge within 30 d of 2012-02-13, 2014-03-10, 2015-12-19, 2016-12-08); network postseismic amplitudes (>= 0, tau 30 d) 2010 0.000, 2014 +0.069+-0.006, 2016 0.000 (free fit: 2016 -1.09, unphysical -> bound kept); quiet-window scatter (median of the 4) E/N/U 1-yr 0.87/0.67/3.34 (check 0.9/0.6/2.0), 2-yr 0.58/0.49/2.13 (check 0.45/0.25/0.6) -> E, N 1-yr match; U and 2-yr N larger (4 stations incl. P168; decide at the production run); P161 E window velocity -11.7..-14.1 mm/yr 2008-2022, -34.1 in the 0-2 months after the M6.4, -14.6 (2-12 mo), -12.0 (2024); synthetic injection (+3 mm/yr E at P161, 2017-06-20..2019-06-20) recovered exactly in windows 9-10, 0 elsewhere. Choices made where the plan was open (review): a bottom 30 km (plan table; stage brief said ~25: bottom row removable); Epoch II split along the whole extended line y = 0; s1/s2 vertical fault-parallel (LL + north-up); free per-station coseismic steps at the five M >= 6 quakes (quake day dropped), NGL steps of smaller quakes (M 5.6-5.9, incl. 2012-02-13) not used; data from 2008-06-20 (first full June window); last window not split at 2024-06-20; per-window sigma = check's rate-change scatter / sqrt(2) x station factor (>= 1, own 1-yr quiet scatter / network median), x1.5 column; velocities in IGS20 minus far common mode (no NA-fixed rotation; S3 Euler vector absorbs it); far-station window velocities written raw (A3 check). cutde imported from another session's scratchpad (/tmp/.../8752e436.../pylib, as sci_fd_stress.py): may vanish on cleanup.
+- 2026-12-03 S0/S1 CODE REVIEW (Fable, plans/ferndale_slowslip_s0s1_code_review.md): GO-with-fixes. S0 correct (frame, signs, cutde units/orientation, mesh junction, distant-quake sources). S1 must-fixes: (1) small-quake steps (2010-02-04 M5.9, 2012-02-13, 2019-06-23, 2020-03-09, 2023-01-01) are not sub-mm -> fixed-pattern steps, one amplitude each; (2) 2016-12-08 free steps at a tested date -> fixed pattern; (3) our pipeline is ~2x noisier at 2 yr than the check (E/N/U 0.96/0.46/1.57 vs 0.45/0.25/0.6) -> use max(check, ours) then x1.5; (4) far-station CME (73/100 in Central Valley/Sierra) shifts key windows (e.g. -2.5 mm/yr E Dec 2021-Jun 2022; +-5-7 U) -> output CME rates, west-only CME sensitivity as systematic, NGL quake steps in far fits; (5) postseismic tau decides 2014-18 windows (up to -1.0 mm/yr) -> tau scan 10/30/100/300 d, spread as systematic; (6) cutde from another session's /tmp -> durable install needs user OK. Should-fixes a-m (weights, R&J amplitudes fixed, quiet-window scatter excl. tested dates, co-located pairs CME5/6 and P327/P793, P170 2019-21 flag, injection pickling, etc.). Fixes being applied by the coding agent; no production run yet.
+- 2026-12-03 FERNDALE SLIP S0 + S1 CODE, FABLE CODE-REVIEW FIXES APPLIED (plans/ferndale_slowslip_s0s1_code_review.md, GO-with-fixes; still NOT REVIEWED after fixes; smoke tests only, no production run). Supersedes the build entry above where they differ (e.g. small-quake steps are NOT sub-mm). FIXES: M1 five smaller quakes (2010-02-04 M5.9, 2012-02-13 M5.6, 2015-01-28 M5.7, 2019-06-23 M5.6, 2020-03-09 M5.8; USGS MT planes) get S0 coseismic patterns and one network STEP amplitude each (bounds 0..5); --small-steps free|none sensitivities. M2 2016-12-08 step = S0 pattern x network amplitude (--q2016-step free sensitivity); free per-station steps kept for 2010-01-10 and 2014-03-10. M3 noise table = max(check, our network median) at 1 and 2 yr (0.5 yr keeps the check's 0.5/1 ratio), written to s1_noise_table.csv. M4 CME from all far stations and west-only (lon < -122.3, 27 stations); default 'mixed' (E, N all; U west); CME window rates written; |all - west| carried as sys_cme; far_fit now includes NGL earthquake steps. M5 tau scan 10/30/100/300 d by weighted network misfit, max-min of each window velocity carried as sys_tau. M6 cutde path in ONE constant CUTDE_PATH (env override); a missing path stops with a message naming the path and the wheel cutde 26.3.6 cp311 (install awaits the user's OK). a: amplitude normal equations weighted 1/residual variance per station/component. b: Roy & Jackson fit holds the network amplitudes at the main-fit values. c: 'clean' quiet sample without windows within 30 d of 2010-01-10, 2012-02-13, 2014-03-10, 2015-12-19, 2016-12-08 (for the random-date null). d: CME6 and P793 dropped (co-located duplicates). e: P170 2019-06..2021-06 windows flagged 'nontectonic' (E -39/-31, U -40 mm/yr; its 2016-18 windows also odd, U +10/+18, N -4/-5: not flagged). f: station factor = network 75th percentile when a station has no quiet windows. g: pickle guard for inject, cme_pre argument, linear_response() (equals a full injection run to 3e-10 for +3 mm/yr at P161). h: explicit test 0 Epoch II edges join b and c; 1 orphan copy node dropped (Epoch I: 92 edges link b/c to the 24 trace nodes). i: s1 overlaps a/u at the junction - do not free both in S5 (docstring). j: frame guard AZF 72.3+-0.05 and O = (0.422, -1.322) km. k: P1 south side vs the check: check's backslip mesh (fin/c_shear.py) was x -100..100, y -40..70 with coupling full to 20 km tapered to 0 at 30 km; with that extent and taper ours gives P158 -1.60, P167 -0.95, P168 +0.50, P161 +2.18, P162 +3.09 (uniform to 35 km: -1.89, -1.18, +0.75, +2.25, +3.21) -> the taper explains P168 and ~0.3 of P158/P167; the remaining ~0.4-0.5 mm/yr on P158/P167 is unexplained (candidates: the check's Slab2 griddata fills the convex hull past the slab edge, i.e. more locked interface south of our c edge; its per-patch sign heuristic sgn()); signs unchanged. l, m: docstring notes (run --seasonal-epoch and the same-season null before reading the 2021-06..2023-02 windows; compare step + 0-2-month rate x 0.167 yr with Shelly's 2-month offsets). SMOKE (near P161, P159, P160, P168; now ALL 100 far stations for the CME, the 20-station subset has too few west stations): tau scan weighted misfit 70262/70246/70233/70217 (10/30/100/300 d) -> 300 d, at the grid edge, differences 0.06 %; 2014 postseismic amplitude 0.054/0.075/0.141/0.331 per log unit; sys_tau E 2.6 (2014-15), 1.8, 1.4, 1.1 mm/yr in the next windows, <= 0.7 after 2019, N <= 0.46. Amplitudes (tau 300): post 2010 0, 2014 0.33+-0.02, 2016 0; steps 2016 0.40+-0.09, 2010-02 0.95+-0.09, 2012 5.0 (at the bound; pattern ~0 mm at these stations), 2015 0.0, 2019 0.93+-0.11, 2020 1.52+-0.22. Noise (quiet rate-change scatter, median of the 4, E/N/U mm/yr): 1 yr ours 1.05/0.76/2.34 vs check 0.9/0.6/2.0; 2 yr ours 0.42/0.44/0.70 vs 0.45/0.25/0.6 -> used 1 yr 1.05/0.76/2.34, 2 yr 0.45/0.44/0.70, 0.5 yr 2.79/2.27/6.44; clean sample 1 yr 1.43/0.76/1.07 (3 pairs per station); all-far CME U 2.63 (1 yr) / 1.13 (2 yr) vs mixed 2.34/0.70. sys_cme E <= 0.4 except 0.68 (2021-12..2022-06) and 0.92 (0-2 mo); N <= 0.46 except 0.69 (2021-06..12) and 1.49 (0-2 mo); U 0.7-2.3 yearly, 12.9 in the 0-2 months. Sensitivities at fixed tau 30 (max |dv| E/N over the 4 stations): west-only CME 1.29 (2021-06..12), 0.81 (0-2 mo); free small-quake steps 1.42 (2014-15), 1.34 (2019-20); no small-quake steps 0.91 (2011-12), 0.71 (2019-20); free 2016 steps 3.20 (2016-17; U 2.6); seasonal per epoch changes the 0-2-month window by up to 11.8 N (P168), 7.9 N (P161), 10 U and the 2-12-month window by up to 1.9; tau 30 vs 300: 2.21 (2014-15), 1.61, 1.21, 0.97. P161 E 2014-06..2015-06 now -15.5 mm/yr (tau 300) vs -13.1 (tau 30). Open: tau optimum at the edge of the grid (4 stations; decide with the production network, maybe extend the grid), 2012 step amplitude unconstrained, 0-2-month window not robust to the seasonal choice.
+- 2026-12-03 cutde INSTALLED PERMANENTLY (user: 'install perma /home/seismic/pylib'): copied cutde 26.3.6 (+ cutde.libs, mako 1.4.3, markupsafe 3.0.4; not numpy - the lfe env has numpy 2.4.6) from the old session scratchpad to /home/seismic/pylib; import and a test displacement work. All six scripts that loaded it from /tmp now use /home/seismic/pylib (sci_fd_stress, sci_fd_areal_sensitivity, sci_fd_okada_episodes, sci_fd_nif, sci_fd_okada_inversion, sci_ffslip_s0_geometry [CUTDE_PATH]).
+
+### 2026-12-03 — Slow-slip model S0/S1 production run (first look; Fable output check pending)
+- S0 (scripts/sci_ffslip_s0_geometry.py, logs/ffslip_s0.log): interface mesh 366 nodes / 644 triangles (408 N, 236 S of the Ferndale line), Ferndale fault 'a' (slab part, to 30 km), upper-plate 'u', swarm patches s1/s2, cutde Green's functions for all stations. Note: fa_tris vertices are stored as east/north (m), not in the rotated az-72.3 frame.
+- S1 (scripts/sci_ffslip_s1_velocities.py --procs 6, logs/ffslip_s1.log): 54 near stations, 100 far stations for the common mode (E/N all far, U west only). 19 windows 2008-06-20 .. 2024-12-05.
+- Postseismic decay time chosen by scan: tau = 300 d (misfit 888538; 100 d 888628; 1000 d 888756 — shallow minimum).
+- Empirical window-velocity noise (mm/yr, E/N/U): 1 yr 1.04/0.96/3.40, 2 yr 0.69/0.76/1.45 — larger than the planning check (2 yr 0.45/0.25/0.6), especially N.
+- Network amplitudes of the S0 quake patterns: step 2019 M5.6 1.33, step 2010-02 1.04, step 2016 0.83, steps 2012 and 2015 ~0, postseismic 2014 0.40, 2010 0.02, 2016 0.09.
+- Map figure figures/ffslip_s1_maps.png (scripts/fig_ffslip_s1_maps.py; table data/sci/ferndale_slip/s1_map_changes.csv): velocity change per window minus the 2016-2021 mean. Few stations exceed 2.5 sigma in any window (0-3 of ~48); the 0-2-month window after the M6.4 is dominated by noise. Single-station changes are mostly within noise; the network inversion (S3+) has to stack them.
+
+### 2026-12-03 — S1 output review (Fable) and fixes
+- Review verdict: S2 may proceed; S3/S5 only after fixes. Checks in scripts/checks_2026_12_03_s1review.py.
+- CORRECTION to the S0/S1 entry above: tau = 300 d is NOT a misfit optimum (misfit spread 0.03 % over 10-1000 d). tau trades off with the 2014 postseismic amplitude (0.06 at 10 d .. 1.24 at 1000 d; 1000 d implies 2x the coseismic step by 2024, dropped). The 2014 and 2016 Roy & Jackson velocity changes at P161 (-3.2 / +2.6 mm/yr E) are mostly the tau-300 postseismic correction itself, so they cannot be read until tau is carried as an uncertainty. Now: central tau 300 d, all taus exported (s1_window_velocities_bytau.csv.gz, s1_post_unit_rates.csv.gz), and S3/S5 must carry the 2014 amplitude as a free nuisance.
+- Noise is closer to random walk than white (2-yr/1-yr ratio E 0.64, N 0.72); 2-yr estimates use <= 4 pairs per station.
+- Fixes in scripts/sci_ffslip_s1_velocities.py:
+  - P340 dropped.
+  - Windows flagged non-tectonic: P794 0-2 months after the M6.4 (snow/ice at 2088 m), P312 2021-12..2023-12, WDCB 2013-14.
+  - Roy & Jackson table per tau, with station factors.
+  - Amplitude sigma from a station jackknife and the tau half-range.
+  - 0.5-yr and 2-month noise measured directly from 6-month / 2-month windows. Smoke run: 2-month E 8.5 / N 10 / U 22 mm/yr; same-season 2-month 6.7 / 9.1 / 16.
+- The 2022 R&J change is the H1 sense: south stations -2.2 to -3.2 mm/yr E (seaward) after 2022-12-20.
+- The common mode itself has rate jumps (2021-12..2022-06 E -2.8; 0-2 months after the M6.4 N -2.8, U -28); carry them as a uniform-translation sensitivity in S5.
+- Production S1 and 7 sensitivity variants (cme west/all, small steps free/none, amp-free, shift6, seasonal-epoch) launched with scripts/run_ffslip_s1_variants.sh.
+
+### 2026-12-03 — Roy & Jackson velocity changes vs postseismic decay time (figures/ffslip_rj_bytau.png, scripts/fig_ffslip_rj_bytau.py)
+- S1 production + 7 variants rerun after the fixes (logs/ffslip_s1*.log; data/sci/ferndale_slip/variant_*). Measured short-window noise: 0.5 yr E 3.1 / N 3.3 / U 11.5; 2 months 7.7 / 8.5 / 28 mm/yr (same-season 2 months 6.5 / 7.9 / 18).
+- P161 east velocity change by decay time:
+
+  | change | 10 d | 300 d |
+  |---|---|---|
+  | 2014 | -0.6 | -3.25 mm/yr |
+  | 2016 | +0.8 | +2.5 mm/yr |
+  | 2022 | -1.0 | -0.9 mm/yr |
+
+  2022 does not depend on tau. Median change across tau over all stations (E): 2014 0.43, 2016 0.25, 2022 0.02 mm/yr.
+- 2016: the pattern holds at every tau, with 10-19 of 48 stations > 2.5 sigma. North of the line (P161, P168, NE stations) the change is eastward; south (P158, P159, P160, southern coast) it is westward. Only the size depends on tau.
+- 2014: the P161 westward change grows with tau; few stations > 2.5 sigma (4-5 of 52).
+- 2022: south stations (P159, P160, P158, inland south) -2.5 to -3.2 mm/yr E at every tau; north P161 / P168 about -1.
+
+### 2026-12-03 — S2 code review (Fable) and decisions
+- **S2 code:** scripts/sci_ffslip_hist.py (inversion module) and scripts/sci_ffslip_s2_resolution.py, smoke run only. Reviewer checks are in scripts/checks_2026_12_03_s2review.py.
+- **Bugs found:**
+  - Norm damping suppressed the swarm patches (s1 recovered 14 of 1404).
+  - Tests starting on 2014-03-10 used the linear path, which is invalid there. The 2014 postseismic amplitude absorbs part of an injected change (0.330 -> 0.297); this was hidden in the log.
+  - False-detection rate 12-24 % vs nominal ~5 %: the station-independent noise model is overconfident, and only 8 independent 1-yr noise vectors exist.
+- **Fixes requested:**
+  - Damping exemptions and a new lambda selection.
+  - Full-pipeline tests (or a free q2014 amplitude) at 2014, plus a 2014-09 shifted-date control.
+  - A parametric correlated covariance with a common-mode part and distance decay, fitted to the 1-yr, 6-month and 2-month quiet noise vectors. S1 now saves the short-window vectors to s1_quiet_dv_short.npz; production rerun started.
+  - Exhaustive false-detection rate.
+- **Open for the user:** at the chosen smoothing, 20-km patches recover only 15-27 % of the injected amplitude, with leakage onto the far interface. Choose an amplitude/leakage criterion or coarser surfaces (north/south blocks); figure to come.
+- **User decision 2026-12-03:** do not add the Shelly LFE plane / slab edge as a slip surface (stays out, as decision 4).
+- The Shelly LFE patch was already tested with GNSS on 2026-11-23: no detection, bounds 35-200 mm/yr.
+- 2026-12-03 TREMOR / LFE / VLFE NEAR THE FERNDALE FAULT (user question). PNSN tremor (data/sci/ducellier/pnsn_tremor_south.csv, 2009-08..2026-11, 275,356 windows; main zone median 41.0 N 122.9 W, ~30 km): only 12 / 27 / 70 windows within 5 / 10 / 30 km of the fault trace (x -15..45). They cluster at earthquake-sequence times: 2014-03-10 04:32 (Fortuna swarm / M6.8 day, x 30), Nov 2014 (x 42), 2016-07-19 (x 34-39), 2020-03-09 03:50-11:40 (hours after the M5.8, x 37-52), 2020-03-18; plus 2013-02-12, 2014-01-02, 2014-02-14 (x 1-25), many at fixed 20/60 km depths -> most likely earthquake/aftershock energy misclassified, not tremor. Shelly LFE families (27): 63-67 km SE of the fault (40.07 N, 123.6-123.7 W, 24-28 km) -> no LFEs near the Ferndale fault (template catalogue, cannot find other sources). VLFE: no catalogue found for this area. Own detection would be needed.
+- 2026-12-03 TREMOR/LFE/VLFE SEARCH around the 2014 Fortuna swarm (user: 'start with these, before and after the 2014 Fortuna swarm'): plan plans/fortuna_tremor_lfe_vlfe_plan.md (2013-09..2015-03; envelope-CC tremor detector with Furlong S times on a fault-centred grid + synthetic tremor calibration; LFE = frequency index of swarm events + matched filter; VLFE 0.02-0.05 Hz synthetic-template matched filter + coherence; earthquake/teleseism masks; streaming continuous data, raw under /data/wsd02/maleen_data/fortuna2014_tremor/). Fable plan review and implementation agent launched in parallel.
+- 2026-12-03 User: tremor search to centre on Zoe Krauss's tremor code (github zoekrauss/obs_tremor, commit c03c2be; Krauss, Wilcock & Creager, Seismica: STA/LTA emergent-signal triggering + classification, envelope CC comparison, environmental modelling). Cloned to /data/wsd02/maleen_data/ext_code/obs_tremor (untrusted; logic ported into our scripts). Implementation agent and plan reviewer informed.
+
+### 2026-12-03 — S2 production: resolution and synthetic recovery tests (reviewed: Fable GO after two fix rounds)
+**Run**
+- Scripts: scripts/sci_ffslip_s2_resolution.py and scripts/sci_ffslip_hist.py. Log: logs/ffslip_s2.log. Outputs: data/sci/ferndale_slip/s2_*. Figures: figures/ffslip_s2_*.png.
+- Summary figure: figures/ffslip_s2_summary.png (scripts/fig_ffslip_s2_summary.py).
+- Settings: 200 noise realisations. Correlated noise model per window kind (common mode rho plus distance decay):
+
+  | window | rho E / N / U | ell |
+  |---|---|---|
+  | 1 yr (also >= 1 yr) | 0.25 / 0.15 / 0.35 | 10 km |
+  | 6 months | 0.10 / 0.15 / 0.15 | |
+  | 2 months | 0.10 / 0.05 / 0.05 | |
+
+- False detections (1-yr, quiet dates): 0-2 % on onshore averages and patches, 4.6 % on a/u.
+- Offshore sigma inflated x1.38; offshore interface not interpreted.
+- Smoothing lam 0.1, damping 0.3 x lam: PROVISIONAL, user to choose.
+
+**Detected (2-yr windows unless noted) / recovered size**
+- North more locked than south 2009-21, coupling contrast 0.25 or 0.5: 100 % / 62 %. Caveat: the secular window uses the 1-yr rho, probably too low, so detection is optimistic.
+- South unlocks by 0.25 / 0.5 within 2 yr: 94 / 100 % / 45 %.
+- South interface 7.5 mm/yr faster after the M6.4: 94 % / 88 %.
+- Shelly-type afterslip: 100 % / 29 %.
+- Ferndale fault above the interface after 2022: 10 mm/yr 100 % / 85 %; 5 mm/yr 64 %.
+- Roy-type single 20 x 20 km patch, 17.5 mm/yr:
+  - from Dec 2016: 91 % / 20 %
+  - from Mar 2014: 70 % / 19 %
+  - 2014-09 control: similar. Part of the signal is taken up by the 2014 postseismic amplitude.
+- 2015-16 swarm patch, 1-yr window: Mw 5.9 100 %, Mw 5.5 52 %.
+- 2014 swarm patch (180 d), 1-yr window: Mw 6.2 100 %, Mw 5.9 51 %; size 37 %.
+
+**Pre-registered resolution**
+- Pre-registered numbers are reproduced within ~2x when using the check's noise.
+- With our noise, unsmoothed 2-yr sigma: 20-km patches 7.6-13 mm/yr, whole N / S 1.7 / 1.1 mm/yr.
+
+**Go/no-go (plan: tests 1-2 recovered at 2 yr)**
+- Detection passes for test 2 and 1b; 1a gives 70 %.
+- Size is not recovered for single patches (19-29 %): report single-patch changes as location plus a lower bound on size.
+- N/S blocks: no bug, but they read 1.3-1.7x the area-averaged truth (they weight the onshore part under the stations).
+- USER DECISION 2026-12-03 (after figures/ffslip_s2_summary.png): keep the 20-km smoothed patch model for S3-S5.
+  - North vs south and the post-2022 south change are read from it.
+  - Single-patch changes are reported as a location plus a lower bound on size (recovered ~20 %, so the true size could be up to ~5x larger).
+  - No block model.
+- 2026-12-03 TREMOR PLAN REVIEW (plans/fortuna_tremor_lfe_vlfe_review.md): GO with 13 changes (fixed station set: 5E from 2014-10-04 and 7D OBS only separately; PB 20 Hz + LH already on disk; NC/BK download ~100 GB to /data/wsd03; new PyKonal tables; Krauss adaptation: multi-station coincidence + location required, long-background STA/LTA, swarm templates masked first, teleseism-triggered class, land environmental drivers, calibration from swarm events; positive controls; LFE via FI with terms; VLFE broadband only with near-field GFs). NOTE for user: the Krauss environmental part models continuous noise AMPLITUDES (detection noise level, not dv/v). STEP 0 done: Lu (2026) statewide tremor catalogue (zenodo 18449398, data/catalogs/lu2026_tremor_zenodo18449398, raw): 83,012 detections 2000-2025; NONE within 20 km of the Ferndale fault trace, 5 within 30 km, 97 within 50 km; none within 30 km in 2013-09..2015-03 (5,756 in the region then); MTJ-region tremor median 40.80 N 122.86 W, 27.9 km (~100 km E).
+
+### 2026-12-03 — S3 code (2009-21 reference coupling state) and Fable code review
+- **Code:** scripts/sci_ffslip_s3_state.py and sci_ffslip_hist.py (Bordered class: global Euler, strain and q2014 columns).
+- **Setup:** convergence fixed at 30 +/- 3 mm/yr, N55E +/- 5 deg. Long-window common-mode rho 0.35 / 0.5 / 0.7 as sensitivities.
+- **Smoke synthetic recovery:**
+  - Delta-phi 0.5 recovered as 0.49-0.50, 0.25 as 0.24-0.25.
+  - The boundary scan finds the injected line (0 and +15 km).
+  - The distributed model gives 0.36-0.38 for 0.5.
+- **Review:** algebra correct (backslip sign landward, Schur complement, Euler/strain columns). Must-fix before real data:
+  - prior on the swarm terms (they absorb the step);
+  - calibration of the H1-vs-A1 detection: real chi2 vs synthetic, random-boundary null on real data, look-elsewhere null for the boundary scan, p_null only for matching configurations;
+  - 13 of 50 stations with incomplete window coverage (secular rate and q2014 column per station's own windows);
+  - the two-region stress rate (-20 kPa/yr) is a dislocation-line artefact and is not to be reported;
+  - leave-south-out (7 stations) replaced by leave-one-out near the line plus leave-band-out.
+- **Note:** uniform phi trades off with the strain nuisance; Delta-phi is the robust quantity.
+- 2026-12-03 User OK'd the Krauss environmental noise-level modelling (continuous noise amplitudes used only for detection thresholds, not dv/v).
+
+### 2026-12-03 — S3 real-data first run (FIRST LOOK, reviewed by Fable: not a result yet)
+Run: logs/ffslip_s3.log, data/sci/ferndale_slip/s3_*, figures/ffslip_s3_*.png. Checks: scripts/checks_2026_12_03_s3results.py, data/sci/ferndale_slip/checks_s3results/, figures/ffslip_s3_residuals_check.png.
+
+**Main fit**
+- Two-region: phi_N 0.03, phi_S 0.22, dphi -0.20.
+- chi2/dof 168 (synthetic null ~0.7): the model misfits badly. The sign flips with setup:
+
+  | variant | dphi |
+  |---|---|
+  | strain off | +0.24 |
+  | W0 2008-13 | +0.32 |
+  | full-coverage stations | -0.40 |
+  | free swarm terms | +0.45 |
+
+**Triangle sign: no bug.** Observed e_xy was recomputed exactly. The positive predicted shear comes from the free 2014 M6.8 postseismic amplitude column, which S3 pushed to +7.0 on top of S1's 0.40 (18x, unphysical). That term alone gives +280 to +290 nstrain/yr on the crossing triangles. Without it, dphi = +0.27 but chi2 rises to 33382. The swarm terms are pulled 4-7 sigma off their prior.
+
+**Misfit cause**
+- A coherent regional velocity field, mostly N-S: Pacific-NA shear across the San Andreas / Maacama / Bartlett Springs faults. The network reaches 150 km E and 166 km S of the line.
+- A quadratic velocity field (6 parameters) lowers chi2 from 23701 to 6874.
+- The 0.2 mm/yr sigma floor is unrealistic (98 % of sigmas sit on it).
+
+**Wrong null for H1.** Uniform-vs-two-region is dominated by the down-dip (coast to inland) decrease of coupling. Random-boundary delta-chi2 median by angle to the Ferndale line:
+
+  | angle to the line | median delta-chi2 |
+  |---|---|
+  | 0-20 deg | 155 |
+  | 70-90 deg | 4244 |
+
+  Among along-strike lines the Ferndale line ranks p = 0.29.
+
+**Fair H1 test (CHECK, not production):** shared depth-bin coupling profile plus an extra north-side phi, with an along-strike null of 100 lines within 20 deg.
+- dphi_N-S is negative in every variant (-0.29 to -0.60): the south is more coupled.
+- It is not specific to the Ferndale line (p 0.14-0.30; all random along-strike lines also give dphi < 0), pointing to a smooth southward increase toward the slab edge.
+- This is not trustworthy yet: unphysical depth profiles, and the south may be absorbing San Andreas-system motion.
+
+**Status for the user**
+- Coupling high near the coast, decreasing inland: clearly resolved.
+- A Ferndale-line-specific N/S contrast before 2022: not seen yet; H1 neither supported nor ruled out.
+
+**Next:** cap or fix the 2014 postseismic term; model the regional field or restrict the network; realistic sigmas; depth-profile H1 test with the along-strike null.
+- USER DECISION 2026-12-03 (S3 regional motion): use near stations only (main <= 100 km from the Ferndale trace; 75 / 125 km as sensitivities) and remove a smooth quadratic regional velocity field. No added San Andreas-system faults.
+- Revision sent to the coder:
+  - q2014 amplitude prior tied to S1;
+  - additive station sigma calibrated to chi2/dof ~ 1;
+  - H1 test = shared depth-bin coupling profile + north-side dphi, with a random along-strike-line null.
+
+### 2026-12-03 — S3 v2 REAL-DATA RESULT: coupling contrast across the Ferndale line, 2008-2021 (code reviewed GO; Fable)
+**Setup**
+- Run: scripts/sci_ffslip_s3_state.py --stage real (log logs/ffslip_s3_real_v2.log); outputs data/sci/ferndale_slip/s3_*.
+- Figure: figures/ffslip_s3_dphi.png (scripts/fig_ffslip_s3_dphi.py).
+- First-run (v1) s3_random_boundaries.csv and s3_phi_nodes.csv moved to data/sci/ferndale_slip/superseded_s3_v1/ (superseded).
+- Model: 31 stations <= 100 km, quadratic regional field + Euler + uniform strain, 2014 postseismic prior tied to S1.
+- Additive station sigma E 1.52 / N 1.72 / U 2.71 mm/yr (chi2/dof = 1). Shared 5-bin depth coupling profile + north-side dphi.
+
+**Result**
+- dphi_N-S = -0.20 +- 0.18 (dphi x V = -5.9 mm/yr), i.e. ~1 sigma toward the south more coupled: not significant.
+- Along-strike random-line null: p = 0.32 (0.26 excluding lines near the trace). Max-over-scan synthetic p = 0.18.
+- Stable across variants:
+  - tau 10-300 d: -0.16 to -0.20
+  - rho 0.35-0.7: -0.20
+  - radius 75 / 125 km: -0.05 / -0.18
+  - full coverage: -0.09
+  - W0 2008-13: -0.09
+  - swarm zero, 2014 term fixed, convergence az +-5 deg: -0.17 to -0.22
+  - leave-one-out within 30 km: -0.25 to -0.14
+- 95 % upper bound on north-more-locked: +0.16 (main), +0.08 to +0.38 across variants.
+  - A north-more-locked contrast of 0.5 is excluded in every variant (3.8 sigma in the main run, >= 2.5 sigma in the weakest variant).
+  - 0.25 is disfavoured at 2.5 sigma in the main run but not in every variant (75 km, full coverage, W0).
+- The triangles now fit: crossing shear observed -32 to -95, predicted -48 to -80 nstrain/yr. The uniform-strain nuisance (-115) carries most of it.
+
+**Interpretation**
+- As a 2008-2021 time-averaged state, the GNSS data do not support the interface north of the Ferndale line being much more locked than the south (a contrast of 0.5 is excluded; up to ~0.2-0.4 is allowed).
+- They do not show a coupling step at the line.
+- The dphi estimate trades off with the quadratic regional field (R^2 0.76), which roughly doubles its sigma.
+- Caveat: the synthetic thresholds may be anti-conservative (the real residuals are a coherent regional field); the real-data along-strike p is primary.
+- Time-dependent behaviour (south creep / drag / slip-back episodes, changes after 2014, 2016, 2021, 2022) is tested in S5, not here.
+
+### 2026-12-03 — S4 (2022 calibration) and S5 (history) code + Fable review
+- **Code:** scripts/sci_ffslip_s4_calibration.py, sci_ffslip_s5_history.py, hist.py extensions; checks in scripts/checks_2026_12_03_s45.py and checks_2026_12_03_s45review.py.
+- **Review:** GO after must-fixes. No unit, sign or covariance bug.
+  1. **W0 (2008-13) as the main reference for S5** (plan 1.3). The secular 2008-21 reference absorbs 2014-21 episodes: a 7.6 mm/yr south episode shows +6.5 in its windows and -1.2 in all others.
+  2. **S4 stop-rule threshold** = max(empirical from ~7 quiet years, parametric); two-sided p.
+  3. **Moment comparison through the same operator.**
+     - 58 % of Shelly's afterslip potency lies off our mesh: native Mw 6.17 (mu 30 GPa), on-mesh Mw 5.9.
+     - Our operator recovers ~24 % of near-fault potency noise-free.
+  4. **Kalman check** is the same estimator as the time-smoothed batch solve: relabelled as a time-smoothing sensitivity. Independent checks added: S5 on S1 variant_shift6 velocities, and the model-free triangle and station changes.
+  5. **0-2-month window** is judged against the same-season identical-inversion null.
+
+### 2026-12-03 — S4/S5 REAL-DATA RESULTS (code reviewed GO; results reviewed by Fable)
+Runs: logs/ffslip_s4.log, logs/ffslip_s5.log (scripts/run_ffslip_s4_s5.sh); outputs data/sci/ferndale_slip/s4_*, s5_*; reviewer checks scripts/checks_2026_12_03_s45results.py.
+- **S4 stop rule: GO.** Inverting Shelly's 2-month offsets with our surfaces gives Mw 6.04, against Mw 5.91 for our operator on Shelly's model (58 % of Shelly's potency lies off our mesh; his native Mw 6.17).
+- **RESULT, 0-2 months after the M6.4 (2022-12-20..2023-02-20): solid.**
+  - Stations within 30 km of the Ferndale line moved ~14 mm/yr faster WSW (along strike) than in W0 (2008-13). The change is -4.7 at 30-100 km and +2.8 at 100-125 km, so it is local, not a common-mode error (CME error <~10 %).
+  - Season-corrected (minus the 7 quiet Dec-Feb windows) slip-rate change: south interface c_near +8.4 mm/yr (raw +9.2, z 4.7, beyond all 7 quiet windows), north b_near +0.7, N-S -7.8.
+  - Potency about 70 % south / 30 % north; onshore, 10-30 km deep; centroid ~18 km south of the trace (x 23, y -17 km).
+  - Size 1.0-1.5x Shelly's afterslip model (~Mw 6.2-6.3 with Shelly's pattern; near-fault on-mesh part ~Mw 5.9).
+  - Stable across leave-one-out, radius, tau and swarm variants (z 4.0-5.0).
+  - Weaker with the free CME translation (z 2.8) and with the shift6 window edges (z 2.2).
+  - The model explains only ~30 % of the near-station east motion; the rest is probably deep afterslip off our mesh or the 2023-01-01 aftershock.
+  - This supports the H1 sense: after the rupture the south side slips (releases) more than the north.
+- **2014-15 (k6), OPEN.** South interface -3.8 mm/yr (more locking, z -3.2), same sign as Roy & Jackson's 2014 coupling increase. It trades ~1:1 with the M6.8 postseismic amplitude (S5 pulled it 82 % below S1).
+  - With the S1 amplitude fixed: -3.3 / -2.9 / -2.2 / -1.0 mm/yr at tau 10 / 30 / 100 / 300 d.
+  - The near-station -x motion in 2013-19 is local (<= 30 km), not regional.
+  - Joint tau / amplitude test requested.
+- **Nothing else detected:** 2015-16 swarm, R&J 2016, 2-12 months after the M6.4, 2024. Upper-plate Ferndale fault in 0-2 months: -10 +- 5.8 mm/yr, not detected.
+- S5 figure labels said "relative to 2008-2021" (wrong; the reference is W0); fix requested.
+- **2014-15 joint check** (scripts/sci_ffslip_s5_q2014.py; real data; not separately reviewed; outcome conservative):
+  - Near stations alone want a small M6.8 postseismic amplitude (0.026-0.033) and give south interface k6 = -4.0 +- 1.2 mm/yr at every tau. Tau is not constrained.
+  - Far stations alone want amplitude 0.26-0.71. With that value k6 becomes +0.4..+2.0 mm/yr, but the near misfit rises by delta-chi2 ~46.
+  - The patterns overlap (cosine -0.55 raw, -0.34 whitened).
+  - => The 2014-15 south locking is NOT established: near and far stations disagree on the M6.8 postseismic size.
+- **Labels fixed** (reference W0). s5 CSVs now carry 'reference', season-corrected k16 values and z_quiet_scaled. Summary figure: figures/ffslip_s5_summary.png.
+
+### 2026-12-03 — Roy & Jackson 2026 GRL read (papers/Roy_Jackson_2026_GRL_coupling_changes.pdf; doi 10.1029/2026GL124650)
+**Method**
+- PANGA 2005-2025, far-station CME.
+- Trajectory model: secular + seasonal + steps + log postseismic (selected quakes; T by grid search) + Heaviside ramps dV*H(t-tvc)(t-tvc) at regional quake dates.
+- Record split into 2005-10, 2010-20, 2020-24.
+- NNLS with one sign per event; PyLith Green's functions; JdF-Oregon Euler pole slip direction; L-curve Laplacian smoothing.
+
+**Results**
+- Velocity changes of ~2 mm/yr at 2008-04, 2012-02, 2014-03, 2016-12, 2021-12 and 2022-12.
+- Coupling increase at 2014 and 2021; decrease at 2012, 2016 and 2022.
+- Patches:
+  - onshore ~40.3-40.4N, 123.2W, 28-30 km (updip of ETS), moving to 23-25 km for 2021/22;
+  - offshore ~41.0N, 124.7W, ~10 km (2014, 2016, 2021).
+- Up to 15-20 mm/yr.
+
+**Their arguments against postseismic**
+- The largest dV is not nearest the epicentre.
+- Piecewise-constant, no visible decay for years (their Fig. S8).
+- Static stresses negligible (Materna 2019).
+
+**Interpretation in the paper:** dynamic shaking breaches a fluid seal updip of ETS; increases come early in the ETS cycle, decreases late.
+
+**Relation to ours**
+- Their onshore patch is at x ~92, y ~-49 km (28-30 km), outside our near box. Their offshore patch is at x ~-30, y ~+55, offshore and not interpreted in our model.
+- So our 2014-15 c_near signal (south interface near the Ferndale line, decaying -4.0 / -1.1 / +0.3 mm/yr over 2014-17) is a different place and a different time shape.
+- A T5 (reproduce Roy at their patches with our pipeline) has been added to the 2014 plan review.
+
+### 2026-12-03 — 2014-15 separation plan: Fable review GO-with-changes
+Plan: plans/ferndale_2014_separation_plan.md. Review: plans/ferndale_2014_separation_review.md.
+
+**Findings that support the locking reading**
+- If the far-station M6.8 amplitude is put on the near stations, k5 becomes c_near +8.8 mm/yr (z ~8), which is implausible. So the coseismic-shaped S0 postseismic pattern cannot carry the far amplitude to the near stations.
+- The far fit is poor (chi2/dof 3.8) and its amplitude grows with tau. The far stations want a long-lived ~1-2 mm/yr signal, Materna-sized, so the far "postseismic" may be a regional coupling change.
+
+**Limits of each test**
+- T1 (time shape) cannot separate transient locking from postseismic. Only tau <= 300 d separates a log from a ramp. Decay -4.0 -> -1.3 +- 1.1 is ~1.7 sigma. The 3-month window after the M6.8 is the most informative (it contains the Fortuna swarm).
+- T2 (viscoelastic) is the decisive test. The needed signal requires eta ~1e18 Pa s. Compute the fully relaxed bound first.
+- T5 (Roy patch with our pipeline) is the cleanest ramp-vs-log test (~150 km from the M6.8). ETS must be removed.
+- T3 has about 60 events/yr in the south band. Repeaters are bursty, so low power. Count script: scripts/checks_2026_12_03_t3count.py.
+- T4 (vertical) is a sensitivity only.
+
+**Order:** step 0 (far-station residual maps, joint near+far amplitude) -> T5 -> T2 -> T1 -> T3 -> T4.
+
+**Must-fixes**
+- persistent vs transient locking;
+- physical postseismic patterns only (no free pattern);
+- regional field in the far fit;
+- end T1 at 2016-12-08 or model the M6.6; add the 2015-01 M5.7;
+- synthetics for transient locking, regional and Roy cases;
+- an along-strike null;
+- declustered seismicity;
+- review sci_ffslip_s5_q2014.py;
+- verdict options: persistent locking / local transient locking / regional / postseismic / not separable.
+- USER DECISION 2026-12-03: drop T5 (reproducing Roy & Jackson at their patches). 2014 tests now: step 0, T1, T2, T3, T4.
+- PSGRN/PSCMP for T2:
+  - cloned on the user's instruction from github.com/pyrocko/fomosto-psgrn-pscmp (commit a04ff16, 2020-05-27) to /home/seismic/tools/psgrn (outside the repo);
+  - build files read; no shell calls in the Fortran sources;
+  - compiled directly with gfortran 8.5 (-O2 -mcmodel=medium -std=legacy) to /home/seismic/tools/psgrn/bin/{psgrn2008a,pscmp2008a}; no install.
+  - The test run of the bundled Wenchuan example was stopped by the user before finishing.
+
+### 2026-12-03 — Materna et al. 2019 reproduced with our velocities (figures/materna_epochs_ours.png, scripts/fig_materna_epochs.py; FIRST LOOK)
+- Paper saved: papers/Materna_etal_2019_GRL_coupling_changes.pdf.
+- Materna: ~2 dozen stations moved 2-3 mm/yr more eastward in 2014-03..2016-12 than in 2010-14, reversed after 2016-12. Coupling increase / decrease at a patch near 40.3N 123.2W, 25-28 km. They rejected afterslip / viscoelastic: the largest changes are inland, not near the quakes, and there is no decay.
+- Our epochs: T2 2010-06..2013-06, T3 2014-06..2016-06, T4 2017-06..2019-06 (the straddling windows are left out).
+
+| velocity change | stations > 2 sigma | median E | median N |
+|---|---|---|---|
+| T3-T2, S1 postseismic added back (as Materna) | 14 of 47 | +0.9 | +0.6 mm/yr |
+| T4-T3, as Materna | 12 of 48 | -0.8 | -0.4 mm/yr |
+| T3-T2, our S1 velocities | 9 of 47 | -0.4 | +0.6 mm/yr |
+
+- Without our postseismic correction we reproduce Materna's changes: eastward in 2014-16, largest near the coast and the Ferndale line, and the reversal after 2016.
+- Our S1 2014 M6.8 postseismic term (tau 300 d) is itself eastward at 1-2.5 mm/yr at the coastal near-fault stations in T3. It removes most of the signal and leaves westward residuals at the coast (this is the S5 k6 c_near trade-off).
+- So the Materna signal is in our data. The question is only whether it is M6.8 postseismic or a coupling change.
+- Reversal size: T4-T3 is about -0.84 x (T3-T2) for the medians. A log decay with tau 300 d predicts about -0.5x; a full coupling reversal predicts -1x. This is suggestive, but the 2016 M6.6 confounds it; T1 and T2 must test it.
+
+### 2026-12-03 — 2014 test T3: seismicity and repeaters on the south interface (scripts/sci_ffslip_2014_seismic.py; FIRST LOOK, not reviewed)
+**Setup**
+- Outputs: data/sci/ferndale_slip/s2014_seismic_*, figures/ffslip_2014_seismic.png; quick checks scripts/checks_2026_12_03_t3.py.
+- ComCat, declustered, Mc 2.0.
+
+**Results, 2 yr after vs 2 yr before 2014-03-10**
+
+| band | after / before | ratio | Poisson 95 % | p |
+|---|---|---|---|---|
+| south +-2 km of Slab2 | 3 / 4 | 0.75 | 0.11-4.4 | p_low 0.27 |
+| south +-4 km | 8 / 10 | 0.80 | 0.27-2.25 | |
+| south repeats (swarms removed) | 10 / 7 | 1.43 | | 0.51 |
+
+- North band and the Roy patch: too few events (0-5 per window).
+- => Not resolvable: it cannot detect less than a ~2-4x rate drop.
+
+**Other findings**
+- The deeper slab box (12-30 km) fell 52 -> 31 (0.60). This comes from high 2012-13 activity, not a step at the M6.8; 1-yr windows give 19/22.
+- South repeats 12 -> 0 after 2016-12-08 (the known 2016-18 repeater low).
+
+**Caveats**
+- The random-date null has only ~1-2 independent 4-yr windows, so all p values are weak.
+- The hypoDD cc relocations start in 2014.
+
+**Verdict:** seismicity neither supports nor rules out the 2014-15 south locking.
+- 2026-12-03 PSGRN/PSCMP build verified: the bundled Wenchuan example runs to completion (psgrn 1597 s, pscmp OK) in the scratchpad.
+- T2 (viscoelastic M6.8) launched with the compiled binaries; runs go to data/sci/ferndale_slip/visco_runs/ or /home/seismic/LFE_work.
+
+### 2026-12-03 — 2014 step 0 (real, descriptive) and T1/T4 synthetics (code by agent; Fable code review pending)
+**Step 0** (scripts/sci_ffslip_2014_step0.py; figures/ffslip_2014_step0.png)
+- Far stations prefer the S0 M6.8 postseismic over a regional field alone (delta-chi2 20-25).
+- Far amplitude 0.30 / 0.45 / 0.71 / 1.09 at tau 10 / 30 / 100 / 300 d; near stations want ~0.03.
+- One amplitude for both: z 2.7-3.2.
+- A Roy/Materna ramp adds nothing at the far stations.
+
+**T1/T4 synthetics** (scripts/sci_ffslip_2014_timeshape.py; refit scripts/sci_ffslip_2014_refit.py not yet run on the full network)
+- Postseismic classified 100 %, regional 94-95 %.
+- Injected locking: mostly "not separable", only 2-4 % misread as postseismic.
+- Persistent and transient locking cannot be told apart.
+- -4 mm/yr locking recovered as -3.9 +- 2.6.
+- Null: 92-96 % "not separable".
+- The Materna reversal ratio is noise-biased (noise alone gives -0.55 +- 0.21) and does not discriminate.
+- U at full weight changes little.
+- 2026-12-03 FORTUNA 2014 TREMOR/LFE/VLFE SEARCH DONE (UNREVIEWED; scripts/sci_fortuna_tremor_*.py, data/sci/fortuna2014_tremor/, raw /data/wsd03/maleen_data/fortuna2014_tremor/ 50 GB, figures/fortuna2014_tremor_lfe_vlfe.png). 15 fixed stations; 4,914 NC/BK station-days + PB 20 Hz + LH. Swarm MF (63 templates) 13,088 detections, masked first. TREMOR (Krauss STA/LTA + >= 4-station coincidence + envelope-CC location): near-fault candidates 9 / 2 / 2 (before / swarm / after; 4 / 1 / 1 above common threshold), long-LTA run 0; all visually = uncatalogued quakes, regional wave trains or a glitch; envelope-CC near-fault windows 7.3 / 6.6 / 6.5 per 30 d (flat, top ones = quakes). 50 % injection recovery 16-32 nm/s RMS at 20 km (~20 nm/s at B045; typical tremor ~0.2 um/s) in all periods; offshore x < 10 km poorly located. Positive control FAILED for the PNSN/Lu burst ~100 km E (Dec 2013-Jan 2014); weakly positive for Shelly LFE hours (5.9 % vs 0.55 %). LFE: 701 events FI with terms; 14 low-FI (6 near fault = Fortuna swarm, tail of swarm-wide lower FI, p 1e-22 -> path/site likely); low-FI MF detections follow the swarm -> no separate LFE population. VLFE (7 broadband, 0.02-0.05 Hz, full-space near-field GFs): 50 % recovery Mw ~3.5, detections 0.52-0.54/day flat, random polarity, enriched in teleseism surface-wave windows -> no swarm-related VLFE. Not done: 5E/7D look; same-season random-date windows (needs ~2.5x download, user OK). Code review launched.
+
+### 2026-12-03 — 2014 test code review (Fable): no real T1/refit yet
+**Bugs and limits found**
+- **ETS free steps** are unjustified at 11 stations more than 40 km from ETS. The episodes cluster in the tested windows, and a step correlates 0.87 with that window's rate.
+- **T1 decision rule is asymmetric** because of injection size and how the hypotheses are split, not physics.
+  - Locking -4 mm/yr is only ~1.5 sigma (sigma 2.6).
+  - Persistent and transient locking cannot be separated, so pooling is needed.
+  - Common-mode leakage would make an eastward regional signal look like extra locking.
+- **Far-station M6.8 amplitude is fragile**:
+  - 2014 Napa M6.0 stations contaminate it.
+  - The per-window amplitudes are not log-like.
+  - Dropping the 5 most M6.8-sensitive far stations raises the amplitude from 0.71 to 1.50.
+  - The near stations still reject S0 at the far amplitude (delta-chi2 ~46).
+- **Roy ramp at the far stations**: unresolved (-98 +- 227), not "no effect".
+
+**Required wording for T1:** "not separable" is not evidence against locking.
+
+**Fixes requested:** ETS off (or pattern east of 123.6W), pooled locking + "both" candidates, per-window translation, realistic P injections, Napa excluded. T2 (viscoelastic) decides.
+- 2026-12-03 2014 fixes applied:
+  - ETS off in the main run (--ets free as a sensitivity run);
+  - per-window translation added;
+  - locking pooled, with L+P and L+P+R candidates;
+  - Napa cut applied in step 0 and s5_q2014.
+- Far M6.8 amplitude by tau: 0.37 (10 d) .. 1.47 (1000 d). Per window at tau 100: 1.37, 0.51, -0.41, 0.91, which is not log-like. Near vs far, one amplitude is rejected at 2.2-3.1 sigma. Roy ramp unresolved (-99 +- 267).
+- Synthetics, joint L amplitude: -4 injections recovered as -3.4 +- 2.8 (persistent), -3.6 +- 2.9 (L+P), transient -1.8; nulls 0 +- 3.
+- The family-AIC rule cannot pick P, because P is nested in L+P, so it is replaced by a nested likelihood-ratio test calibrated on synthetic nulls.
+- Next: full refit, then the real T1.
+- 2026-12-03 TREMOR/LFE/VLFE CODE REVIEW (plans/fortuna_tremor_lfe_vlfe_code_review.md): GO for a QUALIFIED NULL after 11 fixes. CORRECTIONS to the entry above: dedup bug -> VLFE unmasked rate 0.37 / 0.34 / 0.38 per day (not 0.52-0.54; still flat); tremor threshold not per-period: pooled ~50 % at 32 nm/s, 75-90 % at 64 nm/s ('16-32' dropped); VLFE 'Mw 3.5' not an absolute limit (exact-template injections); 'Mw >~4 under the fault probably seen'. Positive-control failure likely because continuous tremor raises the hourly 2-8 Hz level (+0.08-0.12 log10 at KCS/B935/KMR in PNSN tremor hours) without triggering (1000-s LTA absorbs it) -> detector valid only for 2-40 min episodes, blind to hours-days tremor. FI selection drops traces with only low-band signal (33 % near fault) -> LFE result only for events with measurable 10-20 Hz. NEW (to verify): FORTUNA SWARM STARTED ~5 WEEKS EARLY: swarm-location MF detections rise from 1-2/week to 25/week from ~2014-01-27, 127 in Feb 10-16 (> 103 in the first March week); ComCat has nothing there before 2014-03-02 -> earlier 'pre-swarm: nothing' statements (dv/v, GNSS) that used the 03-02 onset need re-checking. Reportable: no 2-40 min tremor episode near the fault in any period (all 57 near-fault candidates = quakes/regional/glitch); no separate LFE population among events with measurable 10-20 Hz; flat LP rate, VLFE Mw >~4 under the fault probably seen. Fixes sent to author.
+- **2026-12-03, T1 nested likelihood-ratio test calibrated on synthetic nulls**
+  - Threshold: 5.65 (U x1) and 5.83 (U x3).
+  - False-positive rate: 2-7 %.
+  - Power with P free: L -2 mm/yr 5-8 %, -4 mm/yr 14-20 %, -6 mm/yr 33-39 %.
+  - The joint L amplitude is unbiased, sigma ~3.1 mm/yr; it is the main number.
+- **Refit vs S1 before 2014**: E/N rms 0.36 mm/yr, U 1.1 mm/yr (main, ETS off); the ETS-free variant agrees worse.
+- The real T1 run was launched together with a Fable check of the LRT, the refit and the real-data numbers.
+- **2026-12-03 T1 review**: the LRT logic is correct.
+- **Noise model too conservative (must-fix).** The 6-month windows are treated as independent at 3.1-3.3 mm/yr. That gives sigma_L ~3.1, about 2x the data: adjacent 1-yr windows are close to independent, and S5 k6 has sigma ~1.07-1.5. The power numbers above (14-20 % at -4 mm/yr) are therefore a limit of the noise model, not of the data.
+- **Threshold (must-fix).** Use the largest per-class null threshold (7.36 for P 0.3), or calibrate on the real H0 fit.
+- Both fixes were requested before the real T1 verdict.
+- 2026-12-03 Tremor/LFE/VLFE fixes applied (UNREVIEWED, re-check launched): dedup fixed (swarm MF 12,568; low-FI 6,334; VLFE 429). SWARM ONSET ~2014-01-27 verified on record sections (swarm-location MF detections per week: 0-8 before 27 Jan, then 31/51/164/92/80, 212 in the first catalogued week; top 8 Jan 20-Mar 2 = local M0.8-1.9 quakes with swarm moveout) -> new 'preswarm' period 2014-01-27..03-02; figures/fortuna2014_swarm_onset_mf.png. Tremor (876 + 12 x 6-h injections through the real chain): pooled 50 % at 31 nm/s RMS at 20 km (29-33), 75 % at 69; plateau ~80 %; per-period not resolved; offshore weaker. Near-fault candidates 7/0/0/1 (before/preswarm/swarm/after): blind check 6 quake-like + 2 tremor-like (2013-11-13 12:45, 2013-12-01 12:55) whose moveout is from the WEST/offshore, not the fault. 60 of 121 near-fault WC windows checked: 57 quakes, 3 glitches. Hourly 2-8 Hz level excess in PNSN tremor hours: B935 +0.070+-0.011, KMR +0.048, KCS +0.040, west stations ~-0.02 -> real far tremor seen as level rise. Steady near-fault tremor 2-sigma limit ~11 nm/s (x 30). LFE: censored traces add nothing; 14 low-FI, swarm tail. VLFE realistic injections 66 % at Mw 3.5, 99 % at Mw 4; rates 0.41/0.21/0.34/0.38 per day; 2015 M5.7 missed (outside grid + tilt/clipping).
+- 2026-12-03 Tremor/LFE/VLFE RE-CHECK: GO with condition R1 (look at the 156 near-fault rule rejections, esp. 61 above the 25 nm/s cut: 22 impulsive, 26 too-short, 13 outside-located) before saying 'no tremor'. Confirmed: swarm onset ~2014-01-27; tremor 50 % at 31 nm/s, 75 % at 69 (827 injections), offshore weaker; steady tremor 2-sigma ~10-11 nm/s (level method detects the PNSN burst at eastern stations, incl. KSM +0.042); STA/LTA did not pass the far continuous positive control; no separate LFE population; no VLFE Mw >~4 under the fault (approximate scale). Blind check not fully blind for the 8 real candidates; 2013-11-13 probably a missed regional quake. R1 sent to the author.
+- 2026-12-03 T1 REAL (1-yr windows aligned to the M6.8 plus a separate 3-month term; threshold = largest per-class synthetic null 6.55 / 6.89; power for -4 mm/yr 54-68 %; sigma_L 1.4). Result review pending.
+  - ETS off: delta-chi2_L 5.90 / 5.73, below threshold; exceeds the H0-bootstrap threshold (4.7 / 4.3, p 0.02).
+    - Joint L -2.1 +- 1.4 mm/yr; P amplitude 0.13 +- 0.03; chi2/dof 0.74.
+  - ETS free: delta-chi2_L 1.7, L -1.2 +- 1.4.
+  - T2-shaped P: 5.26 / 5.02 vs 4.87 / 4.93, marginal.
+  - Persistence: the S5-k6 slip pattern is +4.7 +- 1.1 in 2014-06..2015-06, -0.2 +- 1.0 before and +0.4 +- 1.0 after, i.e. a ~1-yr episode, not persistent.
+  - The 6-month results are renamed superseded_noisemodel__*.
+- **2026-12-03 T1 REAL, REVIEWED (Fable): a ~2 sigma south-interface locking signal in 2014-15, stable across postseismic models; not established.**
+  - Locking alone gives -3.6 +- 1.4 mm/yr; joint with the postseismic free, L = -2.1 +- 1.4.
+  - p ~0.02-0.03 against data-matched nulls (H0 bootstrap / P 0.1 class), 0.04-0.05 with a T2-shaped postseismic. It is below the worst-case per-class threshold.
+  - The P amplitude (0.12 +- 0.03) now lies between the near (0.03) and far values.
+  - **Time shape:** next-year / first-year ratio 0.09 +- 0.22.
+    - It rules out a change lasting until 2016-12 (~4 sigma), so it is not the persistent Roy/Materna-type change.
+    - It matches T2 viscoelastic eta 10^17.5 timing (predicted 0.28), not 10^18 (0.65).
+    - But T2 at eta 10^17.5 does not reproduce the pattern in space (L still improves the fit, p 0.04-0.05).
+  - The ETS-free variant absorbs the signal: its steps fall inside the signal year, so it is not independent evidence against.
+  - The k6 amplitude in its own year is circular (the pattern was fitted to that year); the reversal ratio is dropped.
+  - Deciding test still open: a per-year spatial fit of L plus the T2 field.
+- 2026-12-03 R1 DONE (condition of the GO): all 161 near-fault rule rejections (impulsive 71, too-short 54, location-window 31, telemetry 5; 66 above the 25 nm/s cut) checked blind, mixed with 15 injections (14/15 injections tremor-like): 0 of 161 tremor-like (2014-08-03 09:47 = scattered bursts at 3-4 stations, no common moveout; 2014-09-27 08:35 = local quake of the x 21 / y 9 cluster). FINAL (reviewed): no tremor-like episode (2-40 min, 6 h) near the Ferndale fault before / preswarm / during / after the 2014 Fortuna swarm (50 % recovery ~31 nm/s, 75 % ~69 nm/s RMS at 20 km; offshore weaker); no steady tremor (2-sigma ~10 nm/s; level method sees the PNSN burst at eastern stations, B935 strongest, KSM also raised); STA/LTA did not pass the far continuous positive control; no separate LFE population (swarm tail); no VLFE Mw >~4 under the fault (approximate scale); FORTUNA SWARM ONSET ~2014-01-27, ~5 weeks before its first catalogued event (earlier pre-swarm analyses using 2014-03-02 flagged). Unexplained emergent signals from the west/offshore 2013-11-13 (probably a missed regional quake) and 2013-12-01.
+
+### 2026-12-03 — 2014 test T2: viscoelastic M6.8 (PSGRN/PSCMP; scripts/sci_ffslip_2014_visco.py; results review pending)
+**Setup**
+- Outputs: data/sci/ferndale_slip/s2014_visco_*, figures/ffslip_2014_visco.png.
+- Source: USGS W-phase M0 3.1e19 N m (Mw 6.93), plane 228/82/-14; W&C rectangle 53 x 12.9 km, 11.6-24.4 km. The S1 coseismic steps are ~0.7x the prediction.
+- Earth models from simplified Furlong layering: Maxwell 30-km lid, Burgers, weak 25-60 km layer; eta 1e17.5-1e20.
+
+**Results**
+- Fully relaxed near bound: 33-49 mm.
+- Fit to T3-T2 (Materna-style, no postseismic correction):
+  - near stations: best Maxwell 1e17.5 at 0.14 x moment, chi2 87 vs 158 without postseismic;
+  - at the USGS moment: Maxwell 1e19 (amp 1.03) chi2 104, Burgers 1e20 chi2 104.
+- Pattern: predicted and observed both peak at the coast within 30 km and fall to ~0 by 100 km (r 0.70-0.78). Near median observed 1.51, predicted 1.30-1.45 mm/yr.
+  - So at our stations relaxation reproduces WHERE the 2014-16 change sits. This contradicts Materna's spatial argument here.
+- Reversal: observed T4-T3 -0.78 mm/yr; yearly near medians 1.40, 1.34, ~0.
+  - Maxwell 1e19 at the USGS moment predicts no reversal (-0.02; flat ~1.2 through 2020).
+  - Low eta reverses, but needs only 14 % of the moment and decays faster than observed.
+  - The 2016 M6.6 was not modelled.
+- => The 2016 stop / 2017-19 reversal is not explained by M6.8 relaxation.
+- **2026-12-03 T2 RESULTS REVIEWED (Fable): correct and usable.**
+  - Small error: T_QUAKE was 17:18 UTC instead of 05:18 UTC; harmless for epoch rates.
+  - Maxwell times: ~0.15 yr at eta 1e17.5, ~4.9 yr at eta 1e19.
+  - The 0.7x coseismic steps point to the moment (0.7 x 3.1e19 = Mw 6.83, the catalogue M6.8), not to the lid thickness.
+  - Burgers at eta 1e19-1e19.5 needs 0.59-0.62 x the USGS moment, about 0.85 of the coseismic-implied moment, which is consistent.
+- **SYNTHESIS 2014-16**
+  1. The eastward 2014-16 motion near the coast is mostly M6.8 viscoelastic relaxation: right pattern (r 0.71-0.78), right size (1.34-1.45 vs 1.51 mm/yr), and a 2-yr plateau (next/first-year ratio Maxwell 1e19 0.97, observed 0.96 +- 0.24).
+  2. Relaxation does NOT produce the stop at the end of 2016 (yearly near medians 1.40, 1.34, 0.15; T4-T3 -0.78 observed).
+     - Maxwell 1e19 gives -0.02; Burgers at the plausible moment gives about half (-0.35).
+     - The 2016 M6.6 postseismic is already removed and accounts for only ~0.2-0.3 mm/yr.
+     - So something changed at the end of 2016, consistent with Materna's 2016 coupling decrease (or faster Burgers relaxation than modelled).
+  3. Close to the Ferndale fault there is a separate small south-interface locking signal in 2014-15 (-2 mm/yr, ~2 sigma), lasting ~1 yr. T1 sees only the short-wavelength part, after the translation and postseismic are removed.
+  4. Seismicity and repeaters are too sparse to confirm it. The far-station step-0 amplitude is contaminated and is not a constraint.
+- **Most decisive next test:** fit 2013-2020 windows with Burgers relaxation at the coseismic-consistent moment plus a modelled M6.6, with vs without a coupling-change step at 2016-12-08 (and the 2014-15 local term).
+
+### 2026-12-03 — Decisive 2016-step test (scripts/sci_ffslip_2014_2016step.py) + Fable review
+**Setup:** 30 near stations, yearly k2-k12, Materna-style; M6.8 and M6.6 relaxation (PSGRN, Burgers / Maxwell), per-window translation.
+
+**Fits**
+- A 2016-12-08 coupling step: delta-chi2 6.7, delta-AIC +0.7; random-date p ~0.27.
+- Materna patch: 1.6 +- 1.4 mm/yr slip, with its sign unstable across fits.
+- The 2014-15 local term adds delta-chi2 ~17.
+
+**REVIEW**
+- The stop at the end of 2016 is absorbed mostly by the per-window translation. The near-station stop (1.40, 1.34, 0.15 mm/yr) is network-uniform, so it is NOT the localized deep patch change Materna proposed at 40.3N 123.2W.
+- A broad change over >= 100 km cannot be tested with the near stations once translations are free.
+- "Materna-size step ruled out" is too strong. Fair wording: a concentrated patch change of their size would show as a gradient across our network and is not seen.
+- The random-date null peaks just after the true date (2017-06..2018-06), which suggests a gradual 2017-18 slowdown.
+- The M6.8 amplitude sits at the 0.5 floor of the grid (misfit sign): no rheology gives both the 2-yr plateau and the stop.
+- The 2014-15 local term delta-chi2 is partly circular (the S5 k6 pattern was fitted to the same year); a split-half test is needed.
+
+**Status for the user**
+- Relaxation explains the size and pattern of the 2014-16 motion, but not the ~2017 stop.
+- The stop is uniform within 100 km.
+- The cause is open: a regional change or a faster-decaying mantle response.
+- The 2014-15 local locking signal remains suggestive (~2 sigma).
+
+**Fixes requested:** free the M6.8 amplitude; split-half 2014-15 pattern; ring medians beyond 100 km and far-station CME; a 2017-18 ramp alternative.
+- **2026-12-03 2016-step fixes (first look, not reviewed)**
+  - M6.8 amplitude settles at 0.46-0.49, a real minimum.
+  - The 2014-15 local term fails the split-half test in one direction: not established.
+  - Rings, E (T3-T2 / T4-T3, mm/yr): 0-30 km +1.38/-1.23; 30-100 km +0.98/-1.56; 100-200 km -0.20/+0.10; far 0.00/+0.26; CME -0.17/+0.32.
+    - => The 2014-16 plateau AND its stop are local (within ~100 km), not regional; not a frame or network-wide hydrology effect.
+  - Ramp 2016-12..2018-06: delta-chi2 8.4-8.7, at the level of the largest random dates.
+  - With a 200-km network: step delta-chi2 5.3-9.8; Materna patch +2.2-3.2 mm/yr slip (coupling decrease) vs ~18 reported.
+  - Figure: figures/ffslip_2014_rings.png.
+- **2026-12-03 review of the 2016-step fixes: the rings are right; the plateau and the stop are local (within ~100 km).**
+  - It is NOT a simple stop. After 2017 the near stations move 0.5-1 mm/yr further WEST than in 2010-13 (0-30 km E -0.4 to -0.5; 30-100 km E -0.6 to -1.1). Relaxation (Maxwell, or a Burgers transient ending) cannot do this.
+  - Statewide hydrology has the wrong sign; the far rings show nothing.
+  - At 30-100 km the change direction is ~N60E (2014-16), then ~S65W (after 2017), close to the convergence direction, as an interface coupling change predicts.
+  - The tested patches (c_near, b_near, Materna) do not reproduce it. A broad near-coast interface region at 10-35 km is the leading candidate.
+  - With the 200 km network the 2016-12 step is not yet significant (delta-chi2 5.3-9.8 for 3 parameters); a random-date null is needed.
+  - 2014-15 term: "not reproducible across station halves" (one half's fit is ill-conditioned).
+- **Next:** a broad coastal interface pattern (step / ramp), a 200 km random-date null, U plus a seasonal-amplitude hydrology check, and a direction test.
+- **2026-12-03 broad-coupling tests** (first look, not reviewed; figures/ffslip_2014_after2017.png)
+  - A uniform coupling change on b+c at 10-35 km is not required on top of relaxation (M6.8 amplitude free).
+    - 100 km network: step delta-chi2 2.3-2.5, ramp 3.4-3.5; N/S separately 6.0-6.3 (north -2.3, south ~0).
+    - 200 km network, Burgers: b+c step 0.1-0.6 (null rank 5, 9 of 15), ramp ~0. N/S step 4.8-5.0, rank 1 but the next date is 4.6-4.9.
+    - Maxwell 1e19: 5.5 (rank 4) and 9.4 (rank 3).
+  - U: near T3-T2 -1.2..-1.4, T4-T3 +1.1..+2.0, same sign as the far stations and the CME, so regional or hydrologic. Seasonal amplitudes are unchanged after 2017.
+  - T4-T3 directions:
+    - 0-30 km 275 deg, matching M6.8 relaxation (278 deg);
+    - 30-100 km 240 deg, closer to a broad decrease (225 deg) than to relaxation (283 deg, 0.3 mm/yr).
+  - Final Fable review requested.
+
+### 2026-12-03 — FINAL (reviewed) 2014-2017 GNSS verdict
+1. **Materna's 2014-16 eastward shift and its post-2016 reversal are confirmed in our data.** Both are confined to within ~200 km (far rings ~0).
+2. **Within ~30 km of the coast, both phases match the M6.8 viscoelastic relaxation** in direction and size:
+   - observed 91 / 275 deg, predicted 98 / 278 deg;
+   - M6.8 amplitude 0.43-0.76 x the USGS moment.
+3. **At 30-100 km the change follows the convergence direction:** 57 deg in 2014-16, 240 deg after 2016. This is Materna's coupling-increase-then-decrease pattern, which relaxation does not produce (it predicts 283 deg at 0.3 mm/yr against 1.5 observed).
+   - It is broad, ~200 km scale. The per-window translations absorb it, so the near network cannot separate a coupling change from regional motion.
+   - Post-2017 mean: E -0.16 (0-30 km), -0.58 (30-100), -0.50 (100-200 km), ~2 sigma.
+   - => A coupling change is consistent with the data, not proven.
+4. **The user's 2014-15 local locking near the Ferndale fault:** ~2 sigma for one year, not reproducible across station halves; seismicity is too sparse. OPEN.
+5. **U** is dominated by regional or hydrologic signals and is not diagnostic.
+6. **Recommendation (Fable):** park this thread and move to S6-S9.
+   - Optional cheap check: project the 30-100 km vectors on the convergence vs relaxation directions using 200-400 km stations as the frame.
+- 2026-12-03 User OK: redo Fortuna 2014 pre-swarm tests with onset 2014-01-27. Plan plans/fortuna2014_onset_recheck_plan.md: GNSS (offsets/areal strain for windows ending at the new onset and for the precursory phase 2014-01-27..03-01, timing of the westward motion vs onset, model comparison incl. drought load and broad deep slip) + dv/v WITHOUT ambient noise (LFE-coda bins, repeater coda pairs); the earlier noise-based Fortuna dv/v (sci_fortuna2014_sc.py, sci_dvv_nearfar_back.py) is NOT redone (rule) and is only flagged as using the old onset. Fable plan review + implementation agent launched in parallel.
+- 2026-12-03 User: drop the repeater-coda dv/v part of the Fortuna onset re-check (earlier work resolved only the M7.0; too few pairs near the swarm in 2014). Re-check = GNSS + LFE-coda bins only.
+- 2026-12-03 ONSET RE-CHECK PLAN REVIEW (plans/fortuna2014_onset_recheck_review.md): GO with changes. Quick checks: network-median GNSS (55 sta, rel. Sep-Oct 2013) westward motion starts early Dec, peaks ~onset (E -0.90, U +2.4 mm in the 14 d from Jan 13), partly reverses in P1 (E -0.67 mm vs Sep-Oct); 'P1 vs 60 d before' ~0 because that baseline is the excursion. Rain: none 01-12..01-28, first rain 2014-01-29 (2 d after onset); 95 mm week Feb 9-15 = MF peak week (164). CORRECTION: '0-8 per week before 27 Jan' (my 12-03 entry, from the author's report) is wrong: late-Nov 2013 week of 11-25 has 22 swarm-location MF detections (5 with ratio >= 3, 2 ComCat events in the box), week of 09-09 has 23 -> onset definition to be fixed. LFE-coda dv/v cannot sample the swarm volume (families 64-77 km S); smoothed products leak the M6.8 into the P1 bin. Repeater part dropped by the user. FLAG: the earlier noise-based Fortuna dv/v results (sci_fortuna2014_sc.py, sci_dvv_nearfar_back.py; 2026-11-30) used the 2014-03-02 onset; not re-analysed here (noise rule).
+- 2026-12-03 FORTUNA ONSET RE-CHECK DONE (UNREVIEWED; scripts/sci_fortuna2014_onset_recheck.py -> data/sci/fortuna2014_onset/, figures/fortuna2014_onset_recheck.png; no ambient noise). GNSS (median 56 sta, CME removed): westward ramp ~23 Nov -> ~21 Jan (E -0.83 mm; P(end before 27 Jan) 0.89; 0/10 other years as large), then partial reversal (+0.34 mm/30 d) in P1 as rain arrives; P1 vs Sep-Oct E -0.67 mm (4.5 % random, 0/10 yr; rain-adjusted -0.71), U +0.71 (regional); no new motion inside P1 (E -0.04). P1 fault-slip 90 % detection Mw 5.6 (deep Mw 6.4); swarm sum ~Mw 3.5. Models: P1 only load helps (p < 0.002); fault p 0.37, deep p 0.46. Descriptive: north +0.40 mm at <= 45 km in P1 (unplanned, 1 of ~36 looks); 4/14 triangles z >= 2 expansion (inland/east) in P1. MF onset = first of >= 5 consecutive weeks >= 30 detections (27 Jan); earlier peaks 23 (9 Sep, weak/day-boundary artefacts) and 22 (25 Nov = M1.88 27 Nov 5.1 km E of the swarm centroid + aftershocks, not at the swarm); ComCat M1.87 4 Nov 0.7 km from the centroid. LFE-coda bin step null (noise 0.12-0.8 % vs expected <= 0.06 %). Code review launched.
+- 2026-12-03 ONSET RE-CHECK CODE REVIEW (plans/fortuna2014_onset_recheck_code_review.md): GO (no number-changing bug; reused GNSS code reproduces old offsets to 1e-16; null exclusion and year counts correct). WORDING/RESULTS: westward GNSS ramp 23 Nov -> 21 Jan (-0.83 mm; 0/10 other years as large, p <~ 0.09) ends before or within the onset week (P(end <= onset+7 d) 1.00; flat-ramp-flat model ends 8 Jan); common-mode-free check (<= 45 km minus far, E) agrees (-0.35..-0.46 mm Dec-Jan, back to -0.1 by mid-Feb). P1 stays west of Sep-Oct at a marginal ~2 sigma (= persisting Dec-Jan excursion; nothing new in E/U during P1). No fault or deep slip (p 0.37 / 0.46); detection Mw 5.6 (slip done by 27 Jan) to ~5.8 (spread through P1) vs swarm ~Mw 3.5. Load-like pattern through Dec-Mar (drought), not P1-specific, amplitude not separable from the uniform shift. LFE-coda: no change, monthly bins bound <~ 0.1 %. Onset definition set after seeing data (27 Jan passes the 30/week threshold with 31; >= 32 gives 3 Feb); onset 2 d before first rain; MF peak week = 95 mm rain week. NOT results: north offset, areal triangles, KMPB step, water amplitudes, noseas all-season fractions. Bookkeeping fixes (logs, 53 sites) sent to the author.
+- 2026-12-03 Onset re-check bookkeeping fixes done (one log per stage, 55 series / 53 sites, noseas year counts only, reportable/not_reportable lists in data/sci/fortuna2014_onset/summary.json, figure wording = review statements, onset threshold sensitivity in mf_onset.json). Final figure figures/fortuna2014_onset_recheck.png (code-reviewed).
+- 2026-12-03 FAULT-WIDE TEMPLATE MATCHING 2014-2026 (user: 'go ahead'): plan plans/ferndale_fault_mf_plan.md (Ferndale box; ~300 representative templates from run_cc_v2_main + combined cc run; fixed permanent station set within ~60 km, optional all-station pass; 2-8 / 3-12 Hz; 9 x MAD, >= 4 stations; dedupe; GPU via a new conda env (cupy) or Liu GPU-M&L; relative location + amplitude-ratio magnitude; validation vs catalogues, Mohanna/Liu windows, shuffled-data false detections, injections, completeness per year; raw streamed to /data/wsd03/maleen_data/ferndale_mf/). Fable plan review + implementation agent launched in parallel.
+- 2026-12-03 FAULT MF PLAN REVIEW (plans/ferndale_fault_mf_review.md): GO with 12 changes: CPU reference (~1,000 core-h, ~3.5 d on 12 workers; GPU env lfegpu with cupy exists, only after matching CPU on 5 days; no Liu code); keep data on /data/wsd03 (~250-350 GB, ~8-10 h download); 2-8 Hz/20 sps primary on fixed stations, 3-12 Hz secondary; explicit station-epoch table (KSM gap 2020-11..2023-01 over the M6.4, KCS ends 2020, KCR loc change, several sensor swaps, KMPB ends 2026-07, B933 gap 2023-24; offshore x < 10 poorly covered); template pool skewed to 2022-23 -> time-balanced templates and before/after-template rate checks, footprint map; guard templates outside the box; >= 2 non-PB stations, day padding, empirical false rate, G-R; projection-amplitude magnitudes; GrowClust/hypoDD final locations; non-circular validation incl. reproducing the reviewed 2014 Fortuna onset; PILOT ~15 days shown to the user before the full scan. Sent to the author.
+- 2026-12-03 Fault MF milestone 1 (author): GPU env 'lfegpu' (cupy-cuda12x 14.2 + obspy; created by the author; lfe untouched); CPU is the reference. Fixed set 13 stations: HH KCT, KMPB, JCC, KHMB, KMR; EHZ KCO, KCR (loc 02->03); PB B045/46/47/49/932/935 (MTJ_20Hz); KSM/KCS/B933 excluded. Download ~30k station-days, 8 workers, 7-9 h, kept on /data/wsd03/maleen_data/ferndale_mf/. Template candidates 434 in the box (2.5 km x,z cells x 4 km y; best per pre/post-M6.4 epoch; ours 330, Mohanna 104) + 80 guard templates. Next: cut templates, merge near-duplicates, pilot ~19 days -> shown to user before the full scan.
+- 2026-12-03 USER: "Ok", read as approval to park the 2014-17 thread and move on to S6-S9. The optional projection check was not done. S6 (swarms in the history) and S7 (upper-plate Ferndale fault after 2022) were sent to the coding agent; a code review comes before any real-data verdict.
+- 2026-12-03 (slow-slip thread) USER pointed to the other agent's template-matching result: Fortuna 2014 swarm onset ~2014-01-27 (~6 weeks before the M6.8), with a late-Nov-2013 cluster; GNSS westward ramp 23 Nov 2013 - 21 Jan 2014 (reviewed GO). S6 updated:
+  - s1 onset 2014-01-27;
+  - pre-M6.8 window 2014-01-27..03-09, free of M6.8 relaxation;
+  - precursory window 2013-11-23..01-27;
+  - their tests are not redone.
+- 2026-12-03 Fault MF milestone 2: 505 templates (425 box: pre-M6.4 184 / post 241, ours 329 / Mohanna 101, 5 near-duplicates merged; 80 guard), cut from the same 20-sps 2-8 Hz data; separate P (Z) and S windows; SNR >= 3; >= 5 stations incl. >= 2 non-PB, >= 6 windows (median 32 windows / 11 stations). Station epochs and changes in data/sci/ferndale_mf/station_epochs.csv, station_changes.csv (KCT outage 2025-09..2026-04; KCO gain x1.68 2016-09; NC x1.049 2015-10; KCR loc change; KCT/KMR swaps). Download ~5.5 h left. GPU ~8 s/day for 505 templates (~10 h full span) pending CPU-GPU equivalence test; pilot next.
+- **2026-12-03 USER: update the Fortuna 2014 paper figure with the new onset story.**
+  - Chosen changes:
+    - a GPS-east time panel (network median, other-years band, near-minus-far, ramp shaded);
+    - panel (a) as two maps (pre-swarm ramp | 2 Mar-30 Apr);
+    - the earthquake panel from a combined matched-filter + catalogue list showing the 27 Jan onset;
+    - the swarm-start line at 27 Jan.
+  - The noise dv/v panels (h, i) are kept unchanged (the other agent's work).
+  - Output: figures/paper/fig_fortuna2014_onset_nomodel_areal.* via --onset; the original figure is not overwritten.
+  - Wording: the ramp is ~0.8 mm, network-wide, load-like; no fault slip claimed.
+- 2026-12-03 User: cut windows instead of keeping the raw continuous data. Plan: keep continuous days only until CPU-GPU check, pilot, full scan, false-detection test (and review reruns) are done; then cut -30..+90 s windows around every detection and catalogued event at all fixed stations (verify CC on a sample), then delete continuous days after confirming with the user. Sent to the MF agent.
+- 2026-12-03 User: one day at a time. MF pipeline per day: download -> scan -> same-day false-detection test -> save low-threshold (~6 x MAD) CC peaks + daily MAD (threshold changes without re-scan) -> cut -30..+90 s windows around detections and catalogued events -> verify -> delete the day; rolling buffer only; pilot and CPU-GPU test days kept until the user sees the pilot. Re-scans with new templates would need re-download.
+- 2026-12-03 USER correction: map (a2) of the Fortuna onset figure = early swarm 2014-01-27..03-09 (onset to the day before the M6.8; free of M6.8 motion), not 2 Mar-30 Apr. P1 areal strain / north offset are not reviewed results, so they are not highlighted.
+- **2026-12-03 S6/S7 coded and smoke-tested** (scripts/sci_ffslip_s6_swarms.py, sci_ffslip_s7_upper.py)
+  - S6: s1 onset 2014-01-27, split at the M6.8 into pre (01-27..03-10) and post (03-10..08-29); the post-M6.8 M6.8 term is the T2 Burgers 1e19 pattern at amplitude 0.587. Fake s1_post Mw 6.2 recovered.
+  - S7 known problem: interface afterslip leaks into u in the 0-2 month window (u ~ -12 mm/yr for true u = 0; false detections 40-85 % in the smoke run).
+  - Fable code review launched before production.
+- 2026-12-03 DISK (/home 99 % full, 28 GB free): moved to /data/wsd03/maleen_data/LFE_archive/ WITH SYMLINKS (nothing deleted; paths unchanged): 110 superseded hypoDD runs (kept in place: run, run_main, run_cc_main, run_cc_v2_main, run_cc_hnv2_main, run_combined_cc_v4_w03_d400_600, run_combined_v4_w03_d400, run_combined_d400, run_combined_v2_d400), data/sci/ferndale_combined_arrays (9.1 GB), data/sci/ferndale_hn (2.7 GB raw HN), Mohanna repo_v1.zip. /home now 52 GB free; archive 24 GB. Fault MF data is on /data/wsd03 (1.5 TB free).
+- 2026-12-03 S6/S7 code review (Fable): NO-GO until M1-M7 are fixed.
+  - M1: the T2 transform was applied to synthetics.
+  - M2: episode columns are not reference-centred.
+  - M3: large same-season offsets; use season-corrected values.
+  - M4: nulls and leave-one-out only for one configuration.
+  - M5: the synthetic rule is more optimistic than the real one.
+  - M6: S7 afterslip leaks into u. The S5 u -10 +- 5.8 in 0-2 months is fully explained by leakage plus the season offset. Fix: a joint Shelly afterslip term; 0-2 months reported only jointly with c; the verdict comes from 2-12 months and 2024.
+  - M7: synthetic truth and detection panels must match.
+  - Also: report the s1 pre+post sum (r -0.82); bounds are patch-area specific (s1 12 km^2: Mw 6.0 = 3.5 m).
+- Fixes sent to the coder.
+- **2026-12-03 Fortuna onset figure DRAFT**: figures/paper/fig_fortuna2014_onset_nomodel_areal.{pdf,png} (fig_paper_fortuna2014.py --ep 2014 --nomodel --areal --onset; the old figure is untouched; the new code is not yet reviewed). Panels:
+  - (a1) 1 Dec-26 Jan vs Sep-Oct 2013: median E -0.54 mm, 0/10 years; areal strain faded, no |z| >= 2.
+  - (a2) 27 Jan-1 Mar vs Sep-Oct 2013 (the reviewed P1 window): median E -0.67 mm; arrows only.
+  - (e) GPS east network median with an other-years band, near-minus-far, ramp shaded; matches the re-check to 1e-16.
+  - (h) combined catalogue: 5,147 MF-only detections + 77 ComCat (84 duplicates removed) and weekly counts; the 27 Jan onset and the late-Nov cluster are visible.
+  - Swarm-start line at 27 Jan.
+  - CME6 is left off the maps (-3.5 mm vs co-located CME5 -0.4).
+  - No single station exceeds 2.5 sd; the signal is in the network median.
+- 2026-12-03 FAULT MF PILOT (19 days; unreviewed): CPU = GPU (identical detections, 101 templates x 5 days); per-day chain works (windows reproduce CC exactly; ~4 MB/day windows + 2.7 MB candidates; 8-16 s/day GPU). Shift null 6 false over 19 days (4 on M6.4 days); reversed-template null weak on aftershock days. Guard templates take most M7.0-sequence detections (89/105, 176/222). KEY: sharp footprint: held-out injections recovered 97 % within 0.5 km of a template, 46-48 % at 0.5-1.5 km, 29 % at 1.5-2 km; recall of catalogued non-template box events 62 % -> 'footprint catalogue'; completeness only for events within ~0.5 km of templates. Magnitude: projection amplitude on windows with CC >= 0.4 (c 0.61, scatter 0.20). 2025-09..2026-03 days 7-10 stations (flagged < 10). Awaiting user go/no-go.
+- **2026-12-03 onset quality check** (scripts/checks_2026_12_03_onset_quality.py; the other agent's swarm-location weekly counts, read only)
+  - The 27 Jan onset does not depend on detection quality.
+
+    | detections at the swarm location | 2 Dec-20 Jan (max/week) | week of 27 Jan | following 4 weeks |
+    |---|---|---|---|
+    | high quality (ratio meancc/threshold >= 2) | 0-1 | 12 | 23, 78, 45, 43 |
+    | ratio >= 3 | 0 | 6 | 17, 39, 20, 33 |
+
+  - The late-Nov week (9 at ratio >= 2) is the 27 Nov M1.9, 5 km E of the swarm, plus aftershocks.
+  - Caveat: the onset rule (>= 5 weeks >= 30, all detections) was set after seeing the data; thresholds 20-30 give 27 Jan, >= 32 give 3 Feb.
+  - Whole-fault-box counts (all templates) are NOT the onset selection and give misleading weekly numbers.
+- Panel (h) of the onset figure is being revised: swarm-location detections only, shaded by quality (ratio >= 2).
+- CORRECTION (2026-12-03): my statement that the onset figure's grey dots were whole-fault-box detections was wrong. The panel already used only swarm-location detections (x 24-34 km, |y| < 6 km; N 5,225).
+  - Panel (h) is now revised: dark dots ratio >= 2 (2,283), light dots ratio 1-2 (2,858), weekly bars for all and for ratio >= 2, plus the onset-rule note and the late-Nov label.
+  - Figure height 258 mm.
+- 2026-12-03 USER: panel (h) of the onset figure keeps only high-quality matched-filter detections (ratio >= 2) and catalogued events; the low-quality dots and the all-detection bars are dropped.
+- **2026-12-03 USER: the 2014 swarm detections will be catalogued (relocation, magnitudes) by the other agent's fault-wide template-matching pipeline. Not done here.**
+- **2026-12-03 S6/S7 M1-M7 applied**
+  - S7 production synthetics, with a joint Shelly afterslip term:
+    - false u detections <= 2 % under 7 afterslip shapes; leakage <= 0.4 mm/yr;
+    - power: 2-12 months u5 14-31 % / u10 62-79 %; 2024 u5 25-33 % / u10 81-91 %;
+    - u recovered at ~0.8x;
+    - only 4 quiet 1-yr nulls outside W0 (p >= 0.2);
+    - 0-2 months reported only jointly with c_near.
+  - S6: synthetic chain still running (PID 148752; logs/ffslip_s6_chain.log).
+  - s1_post end set to 2014-11-24 (MF weekly >= 30 rule; 08-29 would miss 755 of 4,740 detections), with 08-29 as a sensitivity run.
+  - Bounds given as slip, as Mw on the patch, and as Mw if spread over 100 km^2.
+- **2026-12-03 S6/S7 fix verification (Fable): GO**
+  - S7 real stage now; S6 real stage once its synthetics show false detections <= 10 % per test.
+  - The N(0,100 m) prior and the 11-24 end date are fine.
+  - Leakage up to -0.62 mm/yr.
+  - S7 "observed" rule: |z| >= 2.5 with and without P161, same sign, beyond all 4 quiet years, stable across the mapped-fault variants. Otherwise give a bound (power at u = 10 is 62-91 %).
+- **2026-12-03 S7 REAL (upper-plate Ferndale fault u, x 10-40 km; joint Shelly afterslip; reviewed code): NOT observed in either verdict window; bounds given.**
+
+  | window | u, all stations | u without P161 | 95 % bound |
+  |---|---|---|---|
+  | 2-12 months | -0.8 +- 2.1 mm/yr | -4.7 +- 2.9 | \|u\| <= 9.5 mm/yr |
+  | 2024 | -2.3 +- 1.8 | -1.8 +- 2.5 | \|u\| <= 6.3 mm/yr |
+
+  - The Russ and Little Salmon fault variants give the same picture.
+  - 0-2 months (joint with c_near only, season-corrected, n = 7): u 9.9 +- 6.3, but 0.1 +- 5.5 without P161, so it rests on P161 alone.
+  - With the free Shelly term, c_near in 0-2 months is 0.3 +- 1.2: the afterslip goes into the Shelly-pattern term.
+  - Outputs: data/sci/ferndale_slip/s7_events.csv, s7_verdict.csv; logs/ffslip_s7_real.log.
+- **2026-12-03 S6 REAL (swarms in the history; reviewed code; false detections <= 6 % in every test): neither swarm detected; bounds given.**
+
+  | episode / window | slip (mm) | 95 % slip bound (mm) | Mw on patch | Mw over 100 km^2 |
+  |---|---|---|---|---|
+  | s1 (2014 Fortuna), sum 01-27..11-24 | 456 +- 310 (z 1.5) | 966 | 5.63 | 6.24 |
+  | s1 precursory 2013-11-23..01-27 | -222 +- 282 | 686 | 5.53 | |
+  | s1 pre-M6.8 01-27..03-10 | 50 +- 310 | 559 | 5.47 | 6.08 |
+  | s1 post-M6.8, 3 months | 177 +- 313 | 692 | 5.53 | |
+  | s2 (2015-16), history | 21 +- 89 | 197 | 5.43 | 5.78 |
+
+  - s1: 0 of 7 short-window tests detected. The 2-month run (random-date p 0.03) has z only 1.1.
+  - s2: random-date p 0.86.
+  - Stable across the M6.8 term variants and the onset/end sensitivity runs.
+  - Bounds lie just below the synthetic Mw90 levels (5.6-5.9), as pre-registered.
+  - The precursory window shows no swarm-patch slip: the westward ramp is not a patch-slip signal.
+  - Outputs: data/sci/ferndale_slip/s6_short_events.csv, s6_history_episodes.csv; logs/ffslip_s6_real.log.
+- 2026-12-03 FAULT MF REGRESSION (unreviewed): new pipeline reproduces the Fortuna onset (first non-zero week 2014-01-27; rising through Feb; late-Nov 2013 bump absent = not swarm-located) but counts are only 25-30 % of the old 2014 scan (e.g. week 02-10: 29 vs 164; 03-03: 43 vs 212) -> mainly templates (old: 50 swarm-period templates; new: time-balanced one per cell per epoch) and 5-s P/S windows vs 10-s P+S; station rule explains little. Mohanna recall on pilot days: 49 % with all templates, 30 % with Mohanna-derived templates removed. Supports densifying templates before the one-pass scan. Awaiting user go/no-go.
+- 2026-12-03 FAULT MF PAUSED (user: discuss disk space first). Downloader stopped (PIDs), nothing running, nothing deleted. /data/wsd03/maleen_data/ferndale_mf ~34 GB (d40 31 GB: 3,534 station-day files / 565 days; windows 1.4 GB; scan 0.97 GB). Resume: sci_fd_mf_download.py --workers 8 --max-gb 30, then sci_fd_mf_day.py --tag prod (resumable; deletes each day after windows unless --no-delete; protected_days.txt keeps pilot/equivalence days), then sci_fd_mf_post.py, _validate.py, _figure.py. Pending user decisions: densify templates (recommended) vs 505; KMPB/KMR reuse of MTJ_20Hz; disk clean-up (group A delete ~125 GB on data disks; move /home raw waveform folders ~200 GB to wsd03; repeaters_west).
+- **2026-12-03 USER story (Fortuna 2014)**
+  - Sequence: westward GNSS before the swarm -> swarm starts during/at the end of it -> assume an undetectable slow-slip event (SSE) -> how locking fits.
+  - My synthesis: locking varies in time, not as a permanent N/S contrast. SSE winter 2013-14 -> relocking 2014-16 -> coupling loss after 2016 -> 2022 rupture and south afterslip.
+- **Key fact from the onset re-check data**
+  - Without the seasonal fit, Dec-Jan minus Sep-Oct E is +0.15 mm in 2013-14 vs +0.5..+1.2 in 10 other winters, so the usual eastward winter-loading push is MISSING. U -5.2 vs -4.9..-7.1 is nearly normal.
+  - => The "westward motion" is mostly a missing winter push (dry until 2014-01-29). An SSE may add to it but is not required by the shift alone.
+- **USER "Ok"** read as approval to run test A (interface SSE in Dec-Jan jointly with load) and test B (Coulomb on the swarm patch).
+  - Plan: plans/fortuna2014_sse_story_plan.md; Fable plan review launched.
+- **2026-12-03 SSE story plan review (Fable; plans/fortuna2014_sse_story_review.md): GO with M1-M6.**
+  - Quick checks: scripts/checks_2026_12_03_sse_review_{sse_est,rainyr}.py.
+  - **SUPPORT for the user's SSE idea / CORRECTION of my "missing winter push = drought" reading:**
+    - 2013-14 minus the mean of 10 other winters (no seasonal fit): E -0.71 mm (-2.7 year-sd), U only +0.80 (+1.3 sd).
+    - A load deficit large enough for the E would give U ~+4.5 mm (normal winter E/U ~0.15), so the load does not explain the E.
+    - Winter E/U do not follow Eureka Oct-Jan rain across years (r 0.26 / 0.05).
+  - **What an interface SSE can explain**
+    - Only the near-minus-far -0.4 mm, needing:
+      - near-coast north 10-35 km, 3 mm slip, Mw 5.9;
+      - near-coast south, 2 mm, Mw 5.6;
+      - down-dip 35-50 km, 15 mm, Mw 6.2.
+    - Tremor patch: wrong sign (to be verified).
+    - No interface source gives the network -0.8 mm: 81 % of the far stations are south of the slab edge.
+    - SSE vs load patterns are separable in principle: |r| <= 0.26 after translation; |E|/|U| 3-4 near-coast vs 0.16 for the load.
+  - **Must-fixes**
+    - M1: load model not tuned to the anomaly (other-year winter patterns + ESMGFZ/NLDAS).
+    - M2: no free U translation.
+    - M3: test slip direction with N (convergence-direction slip predicts N ~-0.5 vs +0.05 observed).
+    - M4: region-max null plus a drought-type load from a different model; false SSE <= 10 %.
+    - M5: tremor-patch sign check.
+    - M6: Coulomb source-edge scan, near cells excluded, signed range.
+  - **Coulomb expectation:** near-coast 0.1-7 kPa (sign depends on the edge); deep <= 0.7 kPa.
+- **2026-12-03 SSE test coded** (scripts/sci_fortuna2014_sse.py; data/sci/fortuna2014_sse/; real stage not run)
+  - Load: a 10-year winter template (no external product).
+  - Statistic: region-max null thresholds 42.6 (resid) / 18.4 (resid+cme).
+  - Tremor-patch sign verified: forward slip there moves the coast east.
+  - Calibration problem: a drought load sized to the observed E (99 mm water, U +4.5 mm) gives 29-32 % false SSE detections, against 7 % when sized to the observed U. So U is the discriminator.
+  - Mw90: near-coast 6.0, deep 6.4.
+  - Coulomb at Mw90: LL receiver -2.3..+0.1 kPa; slab-top thrust +2..+11 kPa; deep sources <= 0.6.
+  - Fable code review launched.
+- **2026-12-03 SSE code review (Fable): NO-GO until 4 must-fixes**
+  - npz object array;
+  - CME-inconsistent load injections: the far-station CME removes nearly all of the load's U, which was the cause of the 29-32 % false rate. With the CME-consistent load it is 6 %;
+  - the resid+cme template needs the CME restored;
+  - primary model = translation + template + CME-consistent uniform load, both free.
+  - **Pre-registered rule:** SSE observed only if resid p < 0.05 AND resid+cme p < 0.10 (same model) AND the network U predicted by the SSE model is within 2 sigma of the observed U.
+  - resid is the primary result. The thresholds differ because sigma differs; each is calibrated empirically.
+- **DISCLOSURE (PEEK):** the reviewer computed the real region-max delta-chi2 on the observed Dec-Jan data with both loads free: 2.7 (resid) and 0.4 (resid+cme), against thresholds ~42 and ~18. The real result is effectively seen before the final run. The rule above was written from the calibration logic, not from this number.
+- **2026-12-03 SSE TEST REAL (reviewed code; pre-registered rule): NO interface SSE observed in Dec 2013-Jan 2014.**
+  - Region-max: resid p 0.62 (delta-chi2 2.67 vs threshold 44.3); resid+cme p 0.74.
+  - Best fit near-coast N, convergence direction: 0.7 +- 0.4 mm slip (that region alone p 0.16). It reproduces the near-minus-far E (-0.35 predicted vs -0.36 observed). Same-season rank: 7 of 10 other winters higher.
+  - Mw90 bounds: near-coast N/S Mw 6.0 (5-7 mm); down-dip / tremor patch Mw 6.4.
+  - Coulomb at the bounds (mu' 0.4):
+
+    | source | vertical LL swarm plane | slab-top thrust |
+    |---|---|---|
+    | near-coast N | -2.3..+0.1 kPa | +2.2..+8.6 kPa |
+    | near-coast S | -0.1..+3.2 kPa | +2.8..+11.4 kPa |
+    | deep sources | <= 0.6 kPa | <= 0.6 kPa |
+
+  - Calibration: false SSEs 2.4-6.1 % for realistic droughts; coastal-load stress test 38 % (needs U +6 mm, unrealistic). Sparse templates flagged: CAEU, GASB.
+  - Outputs: data/sci/fortuna2014_sse/real_*; figures/fortuna2014_sse.png.
+- 2026-12-04 Working story saved (user request): plans/fortuna2014_slowslip_story.md. It is a HYPOTHESIS built on the user's assumption that the March 2014 near-swarm dv/v drop marks slow slip. It contains a 7-step table with evidence and strength, the constraints, and 4 tests (swarm migration, dv/v 2-9 Mar, repeaters near the patch, b-value).
+- 2026-12-04 SEASONALITY of large MTJ quakes (user: 'do large earthquakes in Mendocino occur around Dec'); ComCat M>=5 within 200 km of 40.4 N 124.6 W, 1900-2026 (data/catalogs/comcat_mtj_m5/mtj_m5_200km.csv, raw). Not declustered. M>=6 since 1900 (n 48): months [4,3,4,4,2,6,3,5,3,4,3,7], Dec 15 % (8.5 % expected), Rayleigh p 0.98; M>=5.5 since 1970 (n 42): Dec 17 %, p 0.70; M>=5 since 1980 (n 82): Dec 11 %, p 0.31 -> no significant seasonality over the long record. Recent cluster: 4 of the last 6 M>=6 in December (2016-12-08, 2021-12-20, 2022-12-20, 2024-12-05; others 2010-01-10, 2014-03-10) -> striking but post hoc (rough chance ~1 % for any month, more with a chosen window).
+- 2026-12-04 DELETED (user request): /data/wsd02/maleen_data/LFE_continuous (97 GB; 235 continuous days around Petrolia 2021, M6.4 2022, M7.0 2024; ~38 stations; used by the finished LFE template scans, results in data/scan_quakes) and the link data/continuous. Re-download with scripts/download_continuous.py if ever needed (~16 min per 60 days).
+- 2026-12-04 User: 'ok do that' -> densify MF templates (plans/ferndale_fault_mf_plan_amend1.md: ~1,500-2,500 box templates at 0.5-1 km + ~200-300 guard; 9 x MAD with rule-based raise if false rate > 2x pilot; >= 6 x MAD candidates saved; KMPB/KMR downloaded all years; quality tiers fixed in advance: HIGH = ratio >= 12, >= 6 stations incl. >= 3 non-PB, template distance <= 3 km, not low-station day; re-validation on pilot days + Fortuna window before the full run). Quick Fable check of the amendment + MF agent resumed (downloader restart, dense templates, validation first).
+- 2026-12-04 MF amendment 1 review: GO with required A1-A6 (plans/ferndale_fault_mf_review.md). A1 keep channels across 2025 sensor swaps via CC-continuity (else consistent catalogue ends ~mid-2025; 13 -> 11 -> 7-9 stations); A2 dense-set false rates on the 19 pilot days before production, aftershock days separate; A3 dedupe the saved >= 6 x MAD candidates; A4 success criteria fixed before re-validation (one-by-one Fortuna recall by old ratio class, distance bins); A5 Mohanna recall without Mohanna-derived templates; A6 footprint limit, pre/post-M6.4 template groups. Dense set: 1,478 box (pool-limited; 460 pre / 1,018 post M6.4; 728 ours / 750 Mohanna) + 250 guard; download cap 80 GB on wsd03. Forwarded to the MF agent.
+- 2026-12-04 MF dense-set validation (unreviewed): threshold raised to 9.5 x MAD by the pre-set rule (shifted-CC null 25/19 pilot days, none in HIGH; reversed templates 17 quiet / 442 aftershock days, none in HIGH); injection recovery M>1 91 % (0-0.25 km), 83 % (0.25-0.5), 33 % (1-2); non-template catalogued recall 83-87 % (v1 62 %); Mohanna without Mohanna-derived templates 55 % (v1 30 %); footprint 27 % of seismogenic 0.5-km cells within 0.5 km of a template; stations/day 13 (2014-19) -> ~11 (2023-24) -> 9.6 (2025-26) from NCEDC gaps (figures/ferndale_mf_stations_per_day.png); Fortuna one-by-one recall of old ratio>=2 detections 98.9 % (target 70 %), onset week unchanged (sustained rise week of 2014-01-27). Production started by the agent before the user's answer (raw days re-downloadable, protected days kept); Fable code review launched in parallel -> plans/ferndale_fault_mf_code_review.md.
+- 2026-12-04 MF code review (plans/ferndale_fault_mf_code_review.md): PRIORITY 1 scan core GO (CPU rerun with 1,508 templates = GPU 70,920/70,920 candidates; null identical; template self-detections meancc 1.000). Overall GO with changes, none needs re-scan: (1) 9.5 catalogue from _detcand [done]; (2) injection days protected [done, 543 days ~25 GB]; (3) HIGH requires loc_ok; (4) corrected numbers at K=9.5: Mohanna leave-out 52.6 % (52.2 % w/o self), not 55 %; injection 1-2 km 0/6 (91/83/33 % were at 9 x MAD); (5) Fortuna onset criterion as pre-written (first week >= 5) gives 2013-11-25 for BOTH old and new scans; sustained step at 2014-01-27 in both (old 6->31, new 7->40); operational onset to be defined (>= 3 consecutive weeks >= 20); (6) re-threshold exact only for K >= 9. KCO EHZ ends 2022-03-16 -> 13-station period ends 2022-03.
+- 2026-12-04 MF review changes 3-6 + O2/O3/O4/O10 applied in post (scan unchanged). Re-quoted at K=9.5 non-circular: Mohanna leave-out 52.2 % (n=1,477); injections M>1 92 % (0-0.25 km, n=136), 84 % (0.25-0.5, n=32), 0 % (1-2 km, n=6); stations <=9: 75 %, 10-13: 94-95 %; Fortuna old ratio>=2 recall 99.0 %; operational onset (>=3 consecutive weeks >=20) = week of 2014-01-27 for both scans; null at 9.5: 0 quiet / 3 aftershock (19 days), none HIGH; footprint 56 % of catalogued events / 24 % of seismogenic cells within 0.5 km. Downloader --max-gb 105.
+- 2026-12-05 MF production finished 10:35 (4,698/4,698 days, no failed downloads; channels/day ~35 early -> ~25-31 in 2025-26). Post-production started (catalogue/tiers, benchmarks, continuity, off-template injections, figure, per-regime completeness, cluster rates by pre/post template groups). Protected days kept.
+- 2026-12-05 MF post-production (unreviewed): 97,576 detections (17,816 guard-won; 77,294 fault; 67,667 unflagged: HIGH 32,595 / MEDIUM 29,795 / LOW 5,277); recall ComCat box 93 % (n=510), Mohanna leave-out 41.1 % (n=5,433 incl first 24 h; pilot 52 %), Liu S1 67 %; only 14 %/31 % of ours match Mohanna/Liu (excess = open point); null 312 box-won over all days (~0.5 %); M50/M90 0.15/0.52 (>=12 sta), 0.20/0.61 (10-11), 0.56/1.83 (<=9); off-template injections M>1: 98/94/86/73/40 % at 0-0.25/0.25-0.5/0.5-1/1-2/>2 km; c=0.72 (265 events); cluster rates by template group in rates_cluster_year.csv (aftershock surge only in post-M6.4 group; interseismic drops after 2022 in both groups); KMR.HHN -0.12 step at 2025-09-17 swap left unsplit. Post-production code review sent to the Fable reviewer.
+- 2026-12-05 User asked for the HIGH-tier MF catalogue plot -> scripts/fig_fd_mf_high.py, figures/ferndale_mf_high.png (32,595 HIGH; persistent streaks x 16/14/8/-8/-12 km pre-M6.4; Fortuna two depth levels 17-20 km swarm + 30-32 km persistent; 2025-26 gaps = low-station days). User: 'and repeaters?' -> plans/ferndale_mf_repeaters_plan.md (fixed_90 rule on saved raw MF windows; HIGH+MEDIUM; merge with existing families); Fable plan review + MF agent coding in parallel. Rough indicator only: 239 HIGH non-self detections have meancc >= 0.9 to their template (138 templates) - different measure (2-8 Hz, 20 sps, short windows).
+- 2026-12-05 MF repeaters plan review (plans/ferndale_mf_repeaters_review.md): GO with changes. Saved windows are 40 sps NC/BK and 20 sps PB (not 100 sps) -> fixed_90 1-12 Hz not possible at PB. User chose: BOTH from one pass, primary mf_90 1-12 Hz at NC/BK only (PB no vote), secondary 1-8 Hz at all 13 with the threshold calibrated on decimated 100-Hz arrays. Other required changes: actual window/SNR (3-D tt) and |dz|<=5 km; pruning validated (>=99 % of fixed_90 pairs among 290 overlap events); n_eligible + >=3-votes variant; template-bias nulls (same-template pairs >0.5 km apart, families spanning templates, drop <3 s pairs); overlap flags + post-24 h variant; noise-window null + synthetic recovery by station count; station-loss re-vote; call M<1 families 'co-located families', M>=1.5 subset vs existing catalogue.
+- 2026-12-05 MF post-production review (plans/ferndale_fault_mf_code_review.md 'Post-production review'): GO with changes, no re-scan. Counts/tiers/flags exact; null 0 HIGH, 0.5 % MEDIUM, 2.6 % LOW; off-template injections no leakage (73 % at 1-2 km M>1); Mohanna recall 41.1 % (38.6 % after 24 h) explained by Mohanna's smaller later events (pick counts), precision vs Mohanna rises 8 % (M<=0) -> 90-95 % (M>=1.5); half of MEDIUM/LOW show no energy above noise -> HIGH = confirmed, MEDIUM/LOW = candidates until blind visual check. Trends (all tiers, M>=1, per 100 usable days, Poisson 2024-26 vs 2014-21): Fortuna pre-group decay robust (1 vs 32.7 expected); interseismic pre-group ~10x drop (9 vs 96, p 4e-30; also >=12-station days); rupture-zone pre-group ~2x drop (25 vs 52, p 2.5e-5; M>=1.3 p 0.003); interseismic post-group back to its low pre-2022 level. Required: magnitudes of Mohanna templates -0.6 biased (RMS-ratio fix), secondary-phase flag (9 % of M>=2), template anchors (235 Md 2.24 ~0.55 high; 274), rate wording, blind visual check, KMR.HHN deviation note. Template 235 = steady deep source x 30, z 31 km (2025-26 drop = station loss). Forwarded to MF agent (magnitudes before repeater pairing).
+- 2026-12-05 User: 'do what needs to be done to get a robust repeater catalog from these new catalog' -> MF agent: catalogue fixes 1-3 first; mf_90/95 (1-12 Hz NC/BK primary, 1-8 Hz all secondary, sub-sample CC peak); approved 100-sps top-up for candidate/borderline/low-eligible pairs and family events (NC/BK NCEDC, PB EarthScope, /data/wsd03/.../rep100, never pushed) then exact fixed_90 re-vote; cc relocation of family events -> 'repeating' only where members overlap within rupture radii (or M>=1), else 'co-located families'; blind visual checks, nulls, synthetic recovery by station count, station-loss re-vote, fixed_90 recovery, label merge. Code review before reporting.
+- 2026-12-05 MF review changes 1-4 applied (unreviewed fixes): Mohanna-template M via RMS ratio (bias 0.00 +- 0.19 on 'ours'); 136 anchors replaced (235: 2.24 -> 1.69); c = 0.710; secondary flags 628 (ComCat parent) + 391 (own parent) -> unflagged fault 67,323; Mc all 0.65 (>=12 sta) / 0.55 (10-11); M90 0.55/0.63. All-tier M>=1 per 100 usable days, 2024-26 vs ref: Fortuna pre 0.14 vs 4.4 (p<1e-6); interseismic pre 1.4 vs 13.1 (p<1e-6); rupture pre 4.8 vs 8.2 (p 3e-4; M>=1.3 p 0.0016); east end pre p 0.002; above-interface pre n.s.; post groups higher (aftershock templates). rates_poisson_2024_26.csv. Overview figure regenerated.
+- 2026-12-05 MF blind visual check (134 shuffled record sections, image-only judge): MEDIUM 66/78 earthquake (85 %), 2 noise; LOW 15/26 (58 %), 5 noise; injections 15/15; shifted-CC triggers 0/15 earthquake (14 noise) -> MEDIUM mostly real, LOW ~half. Precision vs Mohanna by our M: <=0.5 2 %, 0.5-1 20 %, 1-1.5 67 %, 1.5-2 89 %, >=2 95 %. Repeater set 30,450 events (HIGH+MEDIUM unflagged, M >= day-regime M90) + 2,974 first-24-h. Plan: HIGH dt.cc (P Z / S horizontals, 30 nearest within 2 km) in the same pass; hypoDD big5 split by cluster; ETA 7-9 h to review-ready.
+- 2026-12-05 MF repeater/relocation code written (sci_fd_mf_repeaters.py, sci_fd_mf_rep_calib.py, sci_fd_mf_hypodd.py, common.free_procs/elastic_map). Calibration on fixed_90 pairs (13 MF stations): sub-sample peak recovers decimation loss (B 1-12 Hz median CC 0.955@100 sps / 0.933 plain 40 sps / 0.953 sub-sample); fixed_90 pair recovery at 0.90: 13 stations@100 sps 98 %, B 83 % (+717 new), A 88 % (+524 new); at 0.95 B 49 %, A 42 % -> decimated bands looser than fixed_90 -> 100-sps top-up re-vote needed. Code review part 3 sent to the Fable reviewer (overlaps the running GPU stages).
+- 2026-12-05 MF code review part 3 (repeaters + relocation): repeater GPU stages GO (GPU=CPU 4e-7; windows/SNR/|dz|/vote match fixed_90; sub-sample peak ok; hypoDD origin references consistent). hypoDD dtcc STOP until H1: dt.cc sign error (19.7 ms rms on synthetics -> 0.36 ms fixed). Also H2 edge lags, H3 MAXDATA 5M silent-skip (exit 0) -> chunk/neighbour limits + fail loudly, H4 OBSCC/OBSCT for 13 stations + 200-cluster limit, H5 picks for 0.7 % events; R1 mf_90s looser than mf_90 (fix nv>=3 & nel>=4), R2 exclude secondary events and <30 s pairs, R3 recall vs directly accepted fixed_90 pairs, R4 synth SNR after scaling, R5 wording (B@0.90 83 % recovery, +28 % new). Forwarded.
+- 2026-12-05 MF repeaters milestone (unreviewed): 30,450 events, 40.5 M candidate pairs -> GPU prescreen 1.32 M (fixed_90 direct edges 258/258 survive; random-sample recall A 220/220, B 59/59). Families primary: mf_90_B 301 fams / 2,172 ev (74 with >=5); mf_95_B 238/1,022; mf_90s_B 160/979; mf_90_A 552/6,525. 36 % of B families span >1 template. fixed_90 direct edges recovered B 87 %, A 92 %. Same-template null (>0.5 km) B 0.025 % vs 1.0 % at <0.25 km; noise null 0/20,000. Band B needs SNR>=5 at >=4 stations -> effectively M >~1.3 (23 % 2-of-2 votes). Station-loss re-vote: pre-2022 pairs retained 54 % (B), 68 % (A) with post-2022 stations -> post-2022 family detection ~half. Synthetic pair recovery B 13 sta: M1-1.25 13 %, 1.5-1.75 56 %, >2 86 %; A higher. hypoDD 43,689 events in 11 chunks running (H1 fixed, dt.cc synthetic 0.16 ms rms). 100-sps top-up 12,678 events (~2.6 h) then exact fixed_90 re-vote.
+- 2026-12-05 MF hypoDD dt.cc diagnostic (scripts/checks_2026-12-05_dtcc_diag.py): no sign error (same-template pairs median |dt.cc-dt.ct| 3.4 ms); RMS 67 ms from outlier tail (cycle skips/wrong peaks), mostly different-template pairs (48 % >60 ms) and JCC; weights were CC not CC^2. Re-run: CC>=0.8, CC^2 weights, short P/S windows, +-0.3 s lag + edge rejection, 1-12 Hz NC/BK, WRCC 3 SD; I replaced the agent's 'P vs S lag within 50 ms' rule (would reject real data: dtS-dtP ~0.1 s per km) with an outlier test vs predicted dt from first-run relocations (>max(60 ms, 3 robust SD)). Family events get 100-sps dt.cc after top-up.
+- 2026-12-05 MF hypoDD re-run (unreviewed): dt.cc RMS 68 -> 16-23 ms (CC>=0.8, CC^2, short windows, edge rejection, predicted-dt outlier cut removed 10.6 %), RMSCT 4-5 ms; 36,233/43,689 relocated; median shift 0.17 km h / 0.14 km z. Overlap test: band B median family-pair separation 118 m; 91/301 families overlap >=50 % at 3 MPa (136 at 1, 52 at 10 MPa); 260 labelled repeating (83 pass both overlap and M>=1). Asked agent to add per-family SVD/bootstrap errors with 100-sps dt.cc -> classes overlap demonstrated / consistent with overlap / separated beyond error.
+
+### 2026-12-05 — Ferndale MF repeaters: 100-sps fixed_90 re-vote + per-family relocation (UNREVIEWED; final code review started)
+- 100-sps top-up: 12,678 events, 28 base stations, 0 failures (/data/wsd03/maleen_data/ferndale_mf/rep100/; raw, never pushed).
+- Existing pipeline scripts/sci_repeaters_2008_2026.py unchanged (fixed_90), filtered by MF rules (no secondary, pairs >= 30 s, first 24 h out):
+  657 families, 6,081 events, 22,627 pairs, 208 families >= 5 events; fixed_95 663 fam / 2,989 ev. 67 extend existing fixed_90 families (touch 90), 590 new.
+  vs 40-sps: 90 % of band-B same-family pairs kept, 53 % of band-A. Families doubled (301 -> 657): cause under review (station set / vote / candidate set).
+- 100-sps dt.cc: 539,606 rows; predicted-dt outlier test removed 39,731 / 579,337.
+- Per-family hypoDD SVD (family + 20 neighbours; 653 runs; 4 families > 195 members skipped): median pair sep 103 m, median 2-sigma 69 m.
+  3 MPa pairs: 396 demonstrated / 4,234 consistent / 3,489 separated; families 27 / 401 / 149. Formal errors = lower bound -> most families only "co-located".
+- Figure figures/ferndale_mf_repeaters.png (100-sps families). Swarm bursts (Fortuna 2014, post-2022-12-20) form families with ~30 s intervals: wording/split under review.
+- Review (a988935) asked: family doubling, swarm vs repeater split, skipped large families, box-edge families x -15..-10, dt.cc merge, 2x error scaling, station-loss correction, plus Mc/rates/M>=2/b-values re-check.
+- 2026-12-05 Final repeater + relocation review (a988935): GO with changes. Re-vote reproduces 657 fam / 6,081 ev / 22,627 pairs; dt.cc merge correct (dt100-dt40 median 0.00 ms, rSD 1.2 ms, r 0.997).
+  301 -> 657 cause: PB boreholes vote at 1-12 Hz at 100 sps + few-station votes (2-of-2 18 % vs 0.1 % in fixed_90; median eligible 4 vs 12). Strict (>=3 votes, >=4 eligible): 486 fam / 3,836 ev.
+  Top-up magnitude-biased (5 % at M<=0.6 .. 90 % at M 1.5-2) -> f100 ~ M>=1 catalogue; families incomplete, not inflated.
+  Recurrence split: burst 238 fam / 3,323 ev (55 %), quasi-periodic 87 / 584, pair 206 / 412, irregular 126 / 1,762. Overlap families at 3 MPa: 1x errors 27/401/149, 2x 8/488/81, 3x 3/517/57 -> robust overlap only ~8 families; "consistent" = undetermined.
+  4 skipped families = 1,718 ev (28 %), incl. Fortuna 2014 (fam 124). Edge families (median x < -10): 73, offshore gap, flag. Station-loss retention f100 71 % across 2022.
+  Catalogue: M90 0.55/0.63; M>=2 1.1-1.5x ComCat in quiet years; post-M6.4 interseismic group not below pre-2022; b-values NOT robust (1.02 @Mc0.6 vs 1.17 @Mc1.0) -> do not show.
+  Required changes 1-7 sent to MF agent (relocate skipped families, recurrence/edge/eligibility columns, 1x/2x classes + ML->Mw radius sensitivity, figure update).
+- 2026-12-05 User asked for three final products: robust earthquake catalogue, repeater catalogue, final hypoDD catalogue -> data/sci/ferndale_mf/final/ (A: all unflagged + robust=HIGH; B: fault-wide hypoDD rerun with merged 100/40-sps dt.cc - run 2 used 40-sps only; C: strict fixed_90 at 100 sps).
+  User: burst families ARE repeaters, label in the same catalogue. Check (scripts/checks_2026-12-05_burst_outside.py): 120/238 burst families also repeat outside bursts (717/3,323 events isolated; 46 span > 1 yr).
+  Labels: per event in_burst + episode_id (<= 1 d linking); per family rep_type burst / burst+repeater / repeater (+ rep_subtype quasi-periodic/irregular/pair); recurrence on episodes for burst+repeater.
+- 2026-12-05 HIGH daily/monthly figures (figures/ferndale_mf_high_daily.png, _monthly.png; scripts/fig_fd_mf_high_daily.py/_monthly.py; high_monthly_counts.csv). Medians 2014-21 105 / 2022-26 158 per 30 usable days.
+  2025-26 drop check (scripts/checks_2026-12-05_high_drop.py, high_drop_check_yearly.csv): mostly detection/labelling. Usable (>=10 sta) days 2025 212/365, 2026 192/334; days >=12 sta 30 and 0.
+  ComCat-box M>=1.5 detected by us 95-100 % in 2025-26 (as in all years) but only 46-49 % labelled HIGH (96-100 % in 2015-20).
+  ComCat box rates 2025-26: M>=1.5 12-15 per 100 d (= 2015-20 11.5-15), M>=2 5.4-6.3 (2015-20 6.6-9.3) -> background about normal, at most ~25 % lower.
+  Our all-tier M>=1.3/1.6 rates 2025-26 about half of 2015-21 while ComCat steady -> station-loss completeness effect likely; <=9-station completeness not measured yet.
+- 2026-12-05 CORRECTION to the drop check above: low_station_day is part of 'flagged', so unflagged rates must be per usable (>= 10 sta) day; the "all-tier rates halved in 2025-26" was an artefact of dividing by all scanned days.
+  Per usable day, HIGH+MEDIUM M>=1.3: 2025 53, 2026 48 per 100 d vs 2015-21 50-72 (ComCat box M>=1.5 15.3 / 12.3 vs 11.5-15.3); unflagged HM recall of ComCat M>=1.5 on usable days 2025-26 100 %.
+  -> On usable days the 2025-26 catalogue is as complete as before; fault rates are back at the pre-2022 background. HIGH counts drop because HIGH needs >= 6 stations (only 46-49 % of ComCat events pass).
+  Low-station days (2025: 153, 2026: 142) are excluded entirely (flagged). Figure figures/ferndale_mf_highmed_monthly.png (fig_fd_mf_high_monthly.py HM); scripts/checks_2026-12-05_highmed.py.
+- 2026-12-05 EPISODES in the new MF catalogue (user: earlier increases 2014, 2016, 2022 still there?) scripts/checks_2026-12-05_episodes.py -> episodes_rate_tests.csv, figures/ferndale_mf_episodes.png (UNREVIEWED; HIGH+MEDIUM unflagged, per usable day).
+  Fortuna (x 24-34, |y|<6): onset late Jan 2014 confirmed; 2014-01-27..03-09 rate 29x Jan 1-26 (only 26 d before: catalogue starts 2014-01-01); M>=1 30x.
+  2015-16 patch (4 km around 40.50N 124.30W, 12-26 km, y<=-4): swarm 2015-12-19..2016-03-11 22.6x the 2014-09..2015-12 rate (M>=1 also 22.6x); sharp start 12-19, main burst Feb 2016 (~200/wk).
+    NEW: a smaller burst in July 2015 (~20/wk for 3 wk), ~5 months before the catalogued start, and steady low activity Aug-Dec 2015; ComCat has ~1 event.
+  2022 same patch: 2021 before the doublet 1.2x (M>=1 1.5x, p 0.01); after the doublet to the M6.4: 5.0x (M>=1 6.7x), still 3.3x (4.2x) without the doublet's first month; sustained ~20-40/wk all year.
+    Caveat: may be a long doublet aftershock tail (doublet ~12 km south) - not separated yet.
+  Whole fault: year before the M6.4 1.5x (M>=1 1.3x) vs 2016-04..2021-12 (includes doublet aftershocks in the box).
+- 2026-12-05 FINAL CATALOGUES built (UNREVIEWED; review a988935 started): data/sci/ferndale_mf/final/ (README.md, counts.json; scripts/sci_fd_mf_final.py).
+  A: 67,323 unflagged fault detections (HIGH 32,500 / MEDIUM 29,605 / LOW 5,218); robust = HIGH 32,500; 33,710 with hypoDD location. Null tests were on the 19 test days only (0 HIGH false vs 4,954 HIGH).
+  B: hypoDD run 3 (merged 100/40-sps dt.cc): 36,238 / 43,689 relocated; shift vs run 2 median 5 m, p90 24 m. Set-3 RMSCC 16-30 ms; final 1-2 ms only because WRCC 3 in sets 4-5 trims 31-44 % of cc data (same in run 2) -> asked reviewer.
+  C: strict fixed_90 at 100 sps: 486 families / 3,836 events; rep_type repeater 253 / 759, burst+repeater 147 / 2,854, burst 86 / 223; subtypes quasi-periodic 49, irregular 58, pair 146; 27 burst+repeater families quasi-periodic by episodes.
+    Overlap (3 MPa, M as Mw): 1x 23 / 303 / 115, 2x 6 / 369 / 66; 2x with Mw conversions: MM2018 69, Ross 2016 47 demonstrated; 45 unclassified; 54 edge; 67 extend existing fixed_90.
+- 2026-12-05 Final catalogues review (a988935): A and B releasable with README fixes; C after quasi-periodic fix + overlap as range.
+  hypoDD WRCC runaway: cutoff = 3 x MAD of all cc residuals each iteration -> cc kept 100 % (it12) -> 82-88 % (it13) -> 56-69 % at end, still falling in 29/33 clusters; RMSCC 4-6 ms at it13 -> 1 ms. Locations move median 19 m (p90 47) it13 -> end; repeater separations unbiased (127 vs 128 m).
+    Family SVD runs trim to 79 %; fixed 10 ms cutoff test (40 runs): SVD errors 1.78x larger, separations unchanged -> 2x error scenario = baseline. Fix: absolute cutoff ~3 x it13 robust spread (~15 ms); rerun <1 h.
+  Quasi-periodic invalid at n=3 (CV of 2 intervals always < 1): 27/49 pass automatically; only 16 repeater families have >=5 events. -> new rule >=5 events/episodes, CV ddof=1 < 1, span >= 1 yr; 3-4 events = 'recurring'.
+  Overlap at 1x: MM2018 111/274/56, R2016 81/294/66; demonstrated at 2x range 6 / 47 / 69 (M as Mw / R2016 / MM2018). 65 of 86 burst families are doublets.
+  Production null (all 4,717 days): 312 box-won at 9.5 x MAD (0.07/day), 0 HIGH, 154 MEDIUM (0.5 %), 139 LOW (2.6 %). Fixes + absolute-cutoff rerun sent to MF agent.
+- 2026-12-05 Final-catalogue fixes applied (UNREVIEWED; last check a988935 started). hypoDD run 4: absolute cc cutoff 3 x it13 spread (10-18 ms/chunk); largest clusters keep 67-76 %, 239/260 clusters converge; RMS all cc 17-29 ms (median |res| 6-7.5 ms; 0.3-1.5 % > 100 ms); 36,243 relocated; shift vs run 3 median 9 m, p90 36 m.
+  Family SVD: cutoff median 10 ms -> kept 58 % (tighter than old 74 %), 78 % converge; 2-sigma 88 -> 105 m (x1.09 per pair, vs reviewer's x1.78 at 10 ms test); 23 % of pairs move > 100 m -> asked reviewer about a floor / per-chunk cutoff.
+  Overlap demonstrated at 2x: 3 / 13 / 15 (M as Mw / R2016 / MM2018). Quasi-periodic (>=5 ev, CV ddof1 < 1, span >= 1 yr): 10 repeaters + 8 burst+repeater on episodes; only 1 more regular than random (Poisson p < 0.05). Repeater subtypes: 10 qp / 42 recurring / 55 irregular / 146 pair.
+  Production null: 312 box-won / 4,717 d (0.066/d), 0 HIGH, MEDIUM 0.5 %, LOW 2.7 %. window_contaminated 51 events. Agent accident: hard-linked dt.cc emptied for runs 3/4, regenerated (reviewer to verify).
+- 2026-12-05 Final catalogues re-check (a988935): A RELEASE, B RELEASE, C RELEASE with overlap columns provisional. dt.cc accident: no damage (log counts + md5 match; run 3/4 inputs identical except cutoff lines).
+  Family SVD errors follow the cutoff, not the data (ratio 1.03 at <= 8 ms .. 2.3 at 12-30 ms); 10 % cutoff change -> error x>1.5 in 55 % of families; separations robust (median 5 m, p90 41 m). 15 ms floor changes nothing on average.
+  Next (MF agent): provisional labels + read-only hypoDD inputs + procs 30, then empirical-error family pass (cutoff max(3 x family spread, chunk cutoff), x0.8/1/1.25; e = max(2-sigma SVD, spread of separations); classify at 2e), ~18 CPU-h.
+- 2026-12-06 Empirical-error overlap pass (MF agent a7d4feb, reviewer a988935): 821 family runs x 3 cutoffs (c0 x 0.8/1/1.25, c0 = max(3 x family spread, chunk cutoff)), 2,463 runs, 0 failed, ~85 CPU-h.
+  Review: the first version (e = max(2 sigma_SVD of x1 run, separation range)) gave 4 / 22 / 26 demonstrated, NOT conservative - sigma itself changes > 2x across cutoffs in 28 % of pairs and the x1 run had small sigma for the overlapping pairs. FIX: e = max(2 x max sigma over 3 cutoffs, separation range), classify at 2e.
+  RELEASED C overlap (3 MPa, 486 strict families): demonstrated 1 (M as Mw) / 9 (R2016) / 8 (MM2018); consistent ~433; separated 18 / 11 / 10; unclassified 34. All 657: 1 / 8 / 11; pairs 8 / 130 / 245. Median separation 146 m, median e 154 m.
+  x1-sigma (4/22/26) and SVD-only (3/13/15) kept as reference columns. A, B, events md5 unchanged. _run now takes an O_EXCL lock (two runners can't share a directory); 80 rerun dirs byte-identical.

@@ -1,0 +1,183 @@
+# Ferndale fault-wide template-matching catalogues, 2014-01-01 .. 2026-11-30
+
+Release of 2026-12-05, built by scripts/sci_fd_mf_final.py after the final catalogues review (plans/ferndale_fault_mf_code_review.md). Raw waveforms are not here.
+
+Coordinates: x = along the Ferndale fault (azimuth 72.3 deg), y = across, z = depth (km); fault frame of scripts/poster_ferndale_fault_slip.py. Times are UTC. mag_mf = template-relative magnitude on the NCSN Md/ML scale (M = M_template + 0.710 log10 amplitude ratio; Mohanna-derived templates anchored by RMS ratios to catalogue templates).
+
+## A. Earthquake catalogue
+
+- **ferndale_mf_catalog.csv**: every unflagged fault detection (67,323; HIGH 32,500, MEDIUM 29,605, LOW 5,218).
+  - Detection: 1,260 box templates and 248 guard templates; 9.5 x MAD of the daily network-mean CC; >= 4 stations with CC >= 0.3, >= 2 of them non-PB; the best template within +-3 s wins.
+  - Fault: won by a box template, not within +-5 s of a ComCat event outside the box, and not relocated > 3 km from its template.
+  - Unflagged means none of these:
+    - a teleseism window (global M >= 6.5, or M >= 5.5 within 1000 km);
+    - a regional window (M >= 3 within 300 km, outside the box);
+    - a day with < 10 of the 13 fixed stations;
+    - a secondary-phase re-detection 3-30 s after a larger event;
+    - the first 24 h after M >= 5.5 within 100 km.
+  - 33,714 detections have a final hypoDD location (B covers HIGH plus the repeater event set).
+- **ferndale_mf_catalog_robust.csv**: the HIGH tier (32,500).
+  - HIGH: peak >= 12 x MAD (ratio >= 1.333); >= 6 stations, incl. >= 3 non-PB, with CC >= 0.3; a relative location <= 3 km from the template; a day with >= 10 stations.
+  - **False detections (production null).** The shifted-CC null (each window's CC trace shifted by a random 30-300 s before stacking) ran on every scanned day (4,717 days):
+    - 312 box-won detections at 9.5 x MAD, i.e. 0.07 per day;
+    - 0 meet the HIGH criteria. This is an upper bound: the null runs have no relative location;
+    - on days with >= 10 stations: 154 MEDIUM (0.5% of the real MEDIUM) and 139 LOW (2.7% of the real LOW);
+    - the other 19 fall on < 10-station days, which are flagged.
+  - Note: in the earlier 19-day dense pilot (9 x MAD, HIGH without the location criterion), the shifted-CC null and time-reversed templates also gave 0 HIGH against 4,954 HIGH detections. Time-reversed templates ran only on the pilot days and on every 100th day.
+  - Completeness inside the template footprint (held-out event injections): M90 = 0.55 on days with >= 12 stations and 0.63 with 10-11 stations.
+  - **MEDIUM is a candidate tier.** In a blind visual check, 85% of MEDIUM and 58% of LOW detections were judged earthquakes. All 15 injections were judged earthquakes, and 0 of 15 shifted-CC triggers.
+- Columns:
+  - time; tier; x, y, z and lat, lon, depth (template location + relative location);
+  - hdd_lat, hdd_lon, hdd_depth: final hypoDD location; reloc: True if relocated;
+  - mag_mf; n_sta (stations with CC >= 0.3); n_windows; meancc;
+  - ratio = mean CC / (9 x MAD), so 9.5 x MAD = 1.056;
+  - cat_id, cat_mag: matched ComCat event (|dt| <= 2 s, <= 5 km);
+  - tpl_id; tepoch: template before / after the 2022 M6.4;
+  - footprint, d_tpl_near (km): distance to the nearest template;
+  - family_fixed90: 100-sps co-located family; family_strict: strict repeater family (-1 = none).
+  - post_mainshock_24h is dropped: those detections are excluded, so it was always False.
+- Caveats:
+  - Template matching finds events only near templates. Recovery (M > 1, held-out events) is 98 / 94 / 86 / 73 / 40 % at 0-0.25 / 0.25-0.5 / 0.5-1 / 1-2 / > 2 km from the nearest template.
+  - The fixed-station count falls after 2022-03 (KCO EHZ ends; gaps at KCT, KMPB, KHMB). 2025-26 have many flagged < 10-station days, so use rates per usable day.
+  - b-values are not given: they depend on Mc and are not robust.
+
+## B. Final hypoDD catalogue
+
+- **ferndale_hypodd_reloc.csv**: 36,243 relocated events of the HIGH tier plus the repeater event set (43,689 input).
+  - Run 4 of hypoDD 2.1b (tools/HypoDD_big5): 11 x-chunks of <= 4,000 core events with 1-km halos; start = template + relative locations; LSQR; 5 iteration sets.
+  - dt.ct: template picks shifted by the detection lags.
+  - dt.cc: short P/S windows; CC >= 0.80; lag +-0.3 s; edge peaks dropped; outlier test against the predicted dt; weight CC^2. 100 sps where the top-up data passed, 40 sps otherwise.
+  - Sets 1-3 are catalogue-led: cc weight 0.01, so the cc data are not yet fitted.
+  - Sets 4-5 are cc-led, with an **absolute** cc residual cutoff:
+    - cutoff = 3 x the robust spread (MAD / 0.6745) of the cc residuals at the iteration-13 solution, set per chunk;
+    - values: 00: 14, 01: 13, 02: 13, 03: 14, 04: 12, 05: 11, 06: 13, 07: 12, 08: 10, 09: 10, 10: 18 ms;
+    - the spreads are read from the 3-decimal log value, so they have 1-ms steps.
+  - Earlier runs used WRCC 3, which hypoDD recomputes from the MAD at every iteration. That cutoff shrank as the fit improved and never converged; it kept only 56-69 % of the cc data.
+- Statistics, largest cluster per chunk, chunks 00-10:
+  - cc data kept at the end: 68, 67, 73, 71, 71, 69, 71, 73, 76, 75, 68 %.
+    - Most of the cut happens at iteration 13, the first cc-led iteration, applied to the catalogue-led model (cc RMS 16-30 ms): 70-78 % kept.
+    - Afterwards the kept share falls by only 2-3 points over 7 iterations.
+    - Converged (kept share unchanged in the last iteration): 7 of 11 largest clusters, 239 of 260 clusters in all.
+  - RMSCC over the kept data: 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3 ms. RMSCT: 7, 6, 6, 6, 6, 6, 6, 5, 5, 5, 7 ms.
+  - Residuals of ALL cc data at the final model (one untrimmed pass from the final locations, origin-time shifts applied):
+    - median |res|: 7, 7, 6, 7, 6, 7, 7, 6, 6, 6, 7 ms;
+    - RMS of all data: 24, 26, 22, 24, 23, 23, 21, 20, 17, 18, 29 ms;
+    - share within the cutoff: 71, 70, 74, 73, 70, 66, 71, 72, 71, 71, 73 %;
+    - share > 100 ms: 0.7, 1.0, 0.6, 0.7, 0.6, 0.6, 0.5, 0.6, 0.3, 0.3, 1.5 %.
+  - **The kept-data RMSCC is not a location precision.** About 29 % of the cc data lie outside the cutoff at the final model.
+- Relocated 36,243 (run 3: 36,238). Shift vs run 3 (WRCC 3): median 9 m, 90th percentile 36 m.
+- Not relocated: 7,446.
+  - 155 have no picks.
+  - 7,291 had no links to a cluster in their core chunk, or were dropped from their cluster.
+  - Summed over the chunk runs, with halo events counted once per chunk, 11,087 events were isolated.
+- Columns: hid (hypoDD id); time; tid (template); tier; mag_mf; x_mf, y_mf, z_mf (MF location); lat, lon, depth (hypoDD); x_fault, y_fault; chunk.
+- LSQR errors are not given (not meaningful). Per-family SVD errors are used in C.
+
+## C. Repeater catalogue (co-located repeating earthquake families)
+
+- **ferndale_repeater_families.csv**: 486 families. **ferndale_repeaters.csv**: 3,836 events.
+  - Rule: fixed_90 at 100 sps, the exact rule of results/repeaters_2008_2026: 28 stations; 1-12 Hz; SNR >= 5; long window from P to after S; CC >= 0.90 on >= 2 stations and >= 50 % of eligible.
+  - STRICT variant: >= 3 votes and >= 4 eligible stations.
+  - Event set: HIGH and MEDIUM fault detections, mag_mf >= M90 of the day's station regime. Excluded:
+    - teleseism and regional windows, and < 10-station days;
+    - secondary re-detections, and the first 24 h after M >= 5.5 within 100 km;
+    - pairs < 30 s apart (not tested).
+  - Families = connected components of the accepted strict pairs.
+- **Episodes and types.**
+  - Episode: family members separated by <= 1 day.
+  - Per event: in_burst = True if another member lies within 1 day; episode_id.
+  - Per family, rep_type:
+    - **burst**: a single episode;
+    - **burst+repeater**: a burst episode plus repeats outside it (>= 1 isolated member or >= 2 burst episodes);
+    - **repeater**: no burst episode.
+  - "burst" includes 65 two-event doublets out of 86.
+- **Recurrence subtypes.**
+  - rep_subtype is set for repeaters, on events. episode_subtype is set for burst+repeater, on episodes (first event of each):
+    - **quasi-periodic**: >= 5 events (episodes), CV of the intervals (ddof = 1) < 1, span >= 1 yr;
+    - **recurring**: 3-4 events (episodes) spanning >= 1 yr;
+    - **irregular**: the rest with >= 3;
+    - **pair**: 2 events. For burst+repeater, 2 episodes = one interval, with no CV.
+  - poisson_p (episode_poisson_p): probability that a Poisson process with the same number of intervals is at least as regular (CV no larger). Small = more regular than random.
+  - Counts:
+    - families by type: {"repeater": 253, "burst+repeater": 147, "burst": 86};
+    - repeater subtypes: {"pair": 146, "irregular": 55, "recurring": 42, "quasi-periodic": 10};
+    - burst+repeater episode subtypes: {"irregular": 84, "pair": 35, "recurring": 20, "quasi-periodic": 8};
+    - more regular than random at p < 0.05: 1 of the quasi-periodic repeaters and 0 of the episode-quasi-periodic burst+repeater families;
+    - events: 1,926 isolated and 1,910 in burst episodes (2,494 episodes, of which 568 are bursts).
+  - Statistics columns:
+    - mean_recurrence_d, cv: on events;
+    - episode_mean_recurrence_d, episode_cv, episode_span_d: on episodes, burst+repeater only.
+  - **Only quasi-periodic repeaters, and burst+repeater families that are quasi-periodic on episodes, are suitable for slip-rate or recurrence-based estimates.** Recurring families are too short for a CV.
+- **Overlap (same patch).**
+  - Method: each family plus up to 20 neighbours is relocated on its own in hypoDD SVD mode, with the same absolute cc cutoff rule as B in sets 4-5.
+    - Per-run cutoff: median 10 ms, 10-90 % 6-22 ms.
+    - Families with > 195 members, or whose single run failed, use 6 rounds of random subsets of <= 90 members.
+    - cc data kept at the end of the runs: median 58 % (10th percentile 34 %), against 74 % with WRCC 6/4. The tighter fixed cutoff converges in 78 % of the runs, against 13 % before.
+  - Classes per pair (s = separation, e = combined 2-sigma SVD error x scale, r1 + r2 = summed circular rupture radii at 3 MPa):
+    - **demonstrated**: s + e <= r1 + r2;
+    - **consistent** (undetermined): neither of the other two;
+    - **separated**: s - e > r1 + r2.
+  - Family class = majority of its pairs; unclassified = no relocated accepted pair.
+  - **Baseline = 2x the formal SVD errors.** Formal errors depend on the trimming choice: x1.8 for a fixed 10 ms cutoff in the review test (40 runs); per pair x1.09 for the cutoff used here.
+  - Magnitude conversions (columns overlap_<conv>_3MPa_<1x|2x>):
+    - **M**: mag_mf taken as Mw;
+    - **R2016**: Mw = 0.754 ML + 0.88 (Ross et al. 2016, GJI 207, 1158-1164; San Jacinto fault zone, SCSN ML, 0 < ML < 4);
+    - **MM2018**: Mw = 2/3 ML + 1.14 (Malagnini & Munafo 2018, BSSA 108; central-northern Apennines, Italian ML).
+    - Both relations come from other regions and magnitude types. Their coefficients were not independently checked in the review. A northern-California Md/ML -> Mw relation would be the right choice.
+  - **Final classes: empirical pair errors (columns overlap_<conv>_3MPa_2x).**
+    - Family cutoff c0 = max(3 x the family spread, the cutoff of the family's chunk): median 13 ms (10-90 % 11-22 ms); the chunk cutoff is binding in 66 % of the runs. So no family is trimmed below the fault-wide data noise, and B and C use one rule.
+    - Every family run is repeated at c0 x 0.8, x 1 and x 1.25.
+    - **Conservative pair error** e = max(2 x the largest SVD sigma of the three cutoff runs, range of the separation over the three cutoffs). The separation s is the x 1 value (median over the runs holding both events). Pairs with only one cutoff use 2 sigma of that run.
+    - Why the largest sigma: sigma_SVD varies by more than 2x across the three cutoffs in 28 % of pairs, while the separations are stable. Median 2 sigma: 118 m at x 1, 147 m as the maximum over the cutoffs.
+    - Classes at 2e: demonstrated s + 2e <= r1 + r2; separated s - 2e > r1 + r2; consistent otherwise.
+    - 18,300 pairs: median separation 146 m, 2 sigma_SVD 118 m, cutoff range 16 m (90th percentile 168 m), e 154 m.
+    - The cutoff range exceeds 2 sigma_SVD in 10 % of pairs.
+    - M as Mw: demonstrated 1 (all 657: 1; pairs 8), consistent 433, separated 18, unclassified 34; 34 families differ from the SVD-only class at 2x.
+    - R2016: demonstrated 9 (all 657: 8; pairs 130), consistent 432, separated 11, unclassified 34; 34 families differ from the SVD-only class at 2x.
+    - MM2018: demonstrated 8 (all 657: 11; pairs 245), consistent 434, separated 10, unclassified 34; 33 families differ from the SVD-only class at 2x.
+    - **Not conservative** (columns overlap_<conv>_3MPa_2x_x1sigma): with the sigma of the x 1 run only, demonstrated is 4 / 22 / 26 (M as Mw / R2016 / MM2018; pairs 23 / 288 / 520). These counts rest on runs whose formal error happens to be small; kept for reference only.
+    - All 657 families, per conversion and stress drop (both error definitions): data/sci/ferndale_mf/hypodd/family_overlap_class_counts_emp_f100.csv.
+    - Same-patch overlap is still not claimed for any single family without looking at its pairs.
+  - **SVD-only classes, PROVISIONAL (columns *_svd_only, kept for reference).** The per-family SVD errors depend on the cutoff and are unstable:
+    - median per-pair error ratio (absolute cutoff / WRCC 6/4) is 1.03 for family cutoffs <= 8 ms and 2.3 for >= 12 ms;
+    - a 10 % change of the cutoff changes the error by more than x1.5 in 55 % of families (30-family test, review re-check);
+    - separations are robust to the same change: median shift 5 m, 90th percentile 41 m.
+    - So use the classes only as a range over all families, never for a single family.
+  - **Demonstrated at 2x (provisional): 3 (M as Mw) / 13 (R2016) / 15 (MM2018) families.** At 1x: 8 / 30 / 41.
+    - Separated at 2x: 41 / 29 / 27.
+    - Unclassified: 33.
+    - **Most families are undetermined** (consistent: 409 / 411 / 411).
+    - The full table per conversion, stress drop and error scale for all 657 families: data/sci/ferndale_mf/hypodd/family_overlap_class_counts_f100.csv.
+  - Change from the earlier WRCC 6/4 trimming: median 2-sigma error 88 -> 105 m (per pair x1.09). Median separation over all pairs 133 -> 155 m (235 newly relocated pairs; per pair the median ratio is 1.01).
+    - 23 % of pairs change separation by > 100 m.
+    - 14 % change class (M, 2x).
+- **"Repeating"** means waveform-repeating co-located events: CC >= 0.9 at <= 12 Hz, which requires closely spaced sources. Same-patch rupture overlap is claimed only where the overlap class says so.
+- Family file columns:
+  - family; rep_type; rep_subtype; episode_subtype;
+  - n; n_episodes, n_burst_episodes, n_isolated; first, last, span_d;
+  - mean_recurrence_d, cv, poisson_p; episode_mean_recurrence_d, episode_cv, episode_span_d, episode_poisson_p;
+  - burst_frac; mag_min, mag_median, mag_max;
+  - x_mf, y_mf, z_mf (median MF location); hdd_lat, hdd_lon, hdd_depth, n_relocated;
+  - edge: median x < -10 km or a member at x < -15 km (54 families). All stations lie SE, so offshore locations have a large azimuthal gap;
+  - extends_fixed90: existing results/repeaters_2008_2026 families it extends (67 families); parent_fixed90_family;
+  - pairs (strict pairs; strict links are never 2-of-2), n_eligible_median, n_eligible_min;
+  - n_all_f90_pairs and frac_all_f90_pairs_2of2: all accepted fixed_90 pairs among the members, incl. non-linking weak ones, and the share of those voted 2-of-2;
+  - n_window_overlap, n_window_contaminated;
+  - pairs_relocated_svd, median_sep_m, median_err2s_m (SVD-only pass);
+  - pairs_relocated_emp, median_sep_emp_m, median_e_emp_m; overlap_{M,MM2018,R2016}_3MPa_2x (empirical, conservative errors); overlap_{M,MM2018,R2016}_3MPa_2x_x1sigma (x 1 sigma only, not conservative); overlap_{M,MM2018,R2016}_3MPa_{1x,2x}_svd_only (provisional, reference).
+- Event file columns:
+  - family; time; tid; tier; mag_mf; x, y, z (MF location); hdd_lat, hdd_lon, hdd_depth; cat_id;
+  - old_fixed_90 (existing family, -1 = none); family_fixed90_all;
+  - in_burst; episode_id; window_overlap; window_contaminated; rep_type; rep_subtype; episode_subtype.
+- **ferndale_colocated_all_fixed90.csv**: the full fixed_90 family set (657 families, 6,081 events), with the same type / subtype / episode labels, overlap classes, edge and eligibility, for reference.
+- Caveats:
+  - **Station loss**: re-voting the pre-2022 pairs with the stations available after 2023 retains 71 %, so family counts and rates across 2022 are not directly comparable.
+  - **Top-up magnitude bias**: 100-sps data were fetched for candidate events, mostly M >= 1, so the catalogue is effectively M >= 1. 9 % of family members have an untested high-CC partner outside the top-up, so families may be incomplete.
+  - **Eligibility**: MF events clear SNR >= 5 at only a few stations (median 4 eligible).
+    - Of the 22,627 accepted pairs of the 657-family set, 18 % are 2-of-2 votes and 38 % have only 2 votes; the strict variant keeps 52 %.
+    - Within the strict families, 1.5 % of all accepted member pairs are 2-of-2.
+  - **window_overlap** (1,062 events): another detection or ComCat event lies within origin -15 .. +30 s. The neighbour is usually small, and contamination usually lowers CC rather than creating false accepts.
+    - **window_contaminated** (51 events, 5% of the window_overlap events, 1.3% of all): a detection at least as large lies 2-25 s after the origin, inside the CC window. Distrust these.
+    - 23 families contain one; 476 families keep >= 2 members without them.
+    - 70 families consist only of window_overlap events: 0, 56, 104, 226, 545, 647, 874, 933, 1041, 1832, 2078, 2377, 2385, 2447, 2720, 2808, 2979, 2997, 3340, 3496, 3684, 4212, 4733, 4917, 5269, 5607, 6421, 6451, 6561, 6832, 7249, 7559, 8069, 8569, 8983, 9544, 9818, 10903, 11784, 12249, 14980, 14994, 15007, 15118, 15169, 15223, 15341, 15351, 15501, 15625, 15729, 15826, 15937, 15951, 16140, 16190, 16329, 16388, 16419, 16641, 16669, 16777, 17200, 19410, 22117, 22118, 22574, 23853, 24860, 26257.
+

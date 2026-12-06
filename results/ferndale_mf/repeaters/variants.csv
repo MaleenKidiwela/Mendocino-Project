@@ -1,0 +1,25 @@
+variant,band,rule,set,pairs,families,events,families_ge5,multi_template_frac,events_M_ge_1p5,stations
+mf_90_A_primary,A,mf_90,primary,38648,552,6525,187,0.3786231884057971,1553,all eligible
+mf_90_A_with_pm24,A,mf_90,with_pm24,41122,598,7111,198,0.38294314381270905,1773,all eligible
+mf_90_A_no_overlap,A,mf_90,no_overlap,27404,447,4747,134,0.37360178970917224,801,all eligible
+mf_95_A_primary,A,mf_95,primary,7538,614,3778,153,0.34201954397394135,1131,all eligible
+mf_95_A_with_pm24,A,mf_95,with_pm24,8151,677,4099,174,0.33677991137370755,1276,all eligible
+mf_95_A_no_overlap,A,mf_95,no_overlap,4972,431,2601,111,0.3642691415313225,539,all eligible
+mf_90s_A_primary,A,mf_90s,primary,20002,433,4123,125,0.3741339491916859,1373,all eligible
+mf_90s_A_with_pm24,A,mf_90s,with_pm24,21183,485,4525,145,0.37731958762886597,1570,all eligible
+mf_90s_A_no_overlap,A,mf_90s,no_overlap,13188,330,2803,82,0.36666666666666664,661,all eligible
+mf_90_fixedsub_A_primary,A,mf_90_fixedsub,primary,11950,482,3506,143,0.3983402489626556,1246,"PB.B046,PB.B932,PB.B935"
+mf_90_fixedsub_A_with_pm24,A,mf_90_fixedsub,with_pm24,12989,536,3905,165,0.40298507462686567,1439,"PB.B046,PB.B932,PB.B935"
+mf_90_fixedsub_A_no_overlap,A,mf_90_fixedsub,no_overlap,7671,364,2364,88,0.3873626373626374,596,"PB.B046,PB.B932,PB.B935"
+mf_90_B_primary,B,mf_90,primary,8046,301,2172,74,0.36212624584717606,952,all eligible
+mf_90_B_with_pm24,B,mf_90,with_pm24,8575,356,2432,86,0.3539325842696629,1118,all eligible
+mf_90_B_no_overlap,B,mf_90,no_overlap,4523,180,1251,36,0.34444444444444444,390,all eligible
+mf_95_B_primary,B,mf_95,primary,1446,238,1022,44,0.31932773109243695,541,all eligible
+mf_95_B_with_pm24,B,mf_95,with_pm24,1582,270,1128,49,0.29259259259259257,618,all eligible
+mf_95_B_no_overlap,B,mf_95,no_overlap,698,120,494,16,0.3333333333333333,191,all eligible
+mf_90s_B_primary,B,mf_90s,primary,2728,160,979,41,0.4,621,all eligible
+mf_90s_B_with_pm24,B,mf_90s,with_pm24,2877,190,1085,46,0.37894736842105264,709,all eligible
+mf_90s_B_no_overlap,B,mf_90s,no_overlap,1151,74,431,17,0.43243243243243246,194,all eligible
+mf_90_fixedsub_B_primary,B,mf_90_fixedsub,primary,0,0,0,0,,0,
+mf_90_fixedsub_B_with_pm24,B,mf_90_fixedsub,with_pm24,0,0,0,0,,0,
+mf_90_fixedsub_B_no_overlap,B,mf_90_fixedsub,no_overlap,0,0,0,0,,0,

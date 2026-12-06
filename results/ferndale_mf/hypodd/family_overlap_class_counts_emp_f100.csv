@@ -1,0 +1,19 @@
+magnitude_as_Mw,stress_drop,error,demonstrated,consistent,separated,unclassified
+M,1MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",6,582,13,56
+M,1MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",14,562,25,56
+M,3MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",1,583,17,56
+M,3MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",4,562,35,56
+M,10MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",0,581,20,56
+M,10MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",0,558,43,56
+MM2018,1MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",27,568,6,56
+MM2018,1MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",63,525,13,56
+MM2018,3MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",11,584,6,56
+MM2018,3MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",32,555,14,56
+MM2018,10MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",5,584,12,56
+MM2018,10MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",11,565,25,56
+R2016,1MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",19,576,6,56
+R2016,1MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",43,544,14,56
+R2016,3MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",8,583,10,56
+R2016,3MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",24,556,21,56
+R2016,10MPa,"2 x max(2 max(sigma_SVD over the 3 cutoffs), cutoff spread)",2,586,13,56
+R2016,10MPa,"2 x max(2 sigma_SVD at x1, cutoff spread) [not conservative]",9,565,27,56

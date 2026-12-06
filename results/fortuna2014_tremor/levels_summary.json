@@ -1,0 +1,22 @@
+{
+ "pnsn_tremor_hours": 1595,
+ "weekly_near_minus_far_robust_sd": 0.042972205098794104,
+ "weekly_B045_robust_sd": 0.05005620155454524,
+ "steady_A0_threshold_near_minus_far_nm_s": 10.835234884895668,
+ "steady_A0_threshold_B045_nm_s": 4.682853863267511,
+ "max_near_minus_far_shift": 0.20886621458422083,
+ "period_medians": {
+  "near_minus_far": {
+   "after": 0.0449,
+   "before": 0.0307,
+   "preswarm": 0.0375,
+   "swarm": 0.0342
+  },
+  "B045": {
+   "after": 0.0084,
+   "before": -0.0274,
+   "preswarm": -0.0425,
+   "swarm": 0.0006
+  }
+ }
+}

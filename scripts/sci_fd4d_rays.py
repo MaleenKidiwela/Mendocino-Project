@@ -26,6 +26,8 @@ ap.add_argument('--out', default=f'{ROOT}/data/sci/ferndale_4d')
 ap.add_argument('--all56', action='store_true', help='rays from EVERY event to the 56 waveform stations (cross-correlation Vp/Vs), no pick table')
 ap.add_argument('--stations', nargs='*', help='explicit station list instead of the pick table: NET.STA (coordinates from data/stations/sta_*_wide.txt, '
                 'code = STA) or CODE=lat,lon,elev_m; rays from EVERY event to these stations (as --all56)')
+ap.add_argument('--reloc', default=f'{ROOT}/data/sci/ferndale_hypodd/run_main/reloc.csv', help='hypoDD reloc.csv of the events (e.g. run_combined_d400)')
+ap.add_argument('--teik-only', action='store_true', help='only T_eik and its gradient (no ray tracing, no rays_cells; T_ray = NaN): for the cc physical cut')
 ap.add_argument('--d', type=float, default=0.5, help='eikonal grid spacing km (1.0 used for speed, user 2026-12-01)')
 A = ap.parse_args()
 D = A.d
@@ -59,6 +61,11 @@ def solve(args):
     ev = _G['jobs'][(code, ph.upper())]
     for eid in ev:
         h = np.clip(np.array(_G['hypo'][eid]), lo + D, hi - D)
+        if A.teik_only:
+            e = max(0.25, D / 2)
+            gr = [(ftt(np.clip(h + d, lo, hi))[0] - ftt(np.clip(h - d, lo, hi))[0]) / (2 * e) for d in np.eye(3) * e]
+            summ.append((eid, float(ftt(h)[0]), np.nan, *gr, 0))
+            continue
         r = np.asarray(s.trace_ray(h), float)
         if len(r) < 2:
             continue
@@ -82,7 +89,7 @@ def main():
     xy, AZF = fault_xy_factory()
     tr = Transformer.from_crs('EPSG:4326', TM, always_xy=True); itr = Transformer.from_crs(TM, 'EPSG:4326', always_xy=True)
     _G['tm2fault'] = lambda x, y: xy(*itr.transform(x, y)[::-1])
-    R = pd.read_csv(f'{ROOT}/data/sci/ferndale_hypodd/run_main/reloc.csv')
+    R = pd.read_csv(A.reloc)
     R['ot'] = pd.to_datetime(dict(year=R.yr, month=R.mo, day=R.dy, hour=R.hr, minute=R.mi)) + pd.to_timedelta(R.sc, unit='s')
     R['X'], R['Y'] = tr.transform(R.lon.values, R.lat.values)
     P = pd.read_csv(f'{ROOT}/data/sci/ferndale_hypodd/run/pick_table.csv', usecols=['event_id', 'phase', 'pick_time', 'w', 'dist_km', 'code',
@@ -149,7 +156,7 @@ def main():
                 Cs.append(c)
             Ss.append(s)
             print('done', s.code.iloc[0] if len(s) else '?', s.phase.iloc[0] if len(s) else '', len(s), flush=True)
-    Cc = pd.concat(Cs, ignore_index=True); Sc = pd.concat(Ss, ignore_index=True)
+    Cc = pd.concat(Cs, ignore_index=True) if Cs else pd.DataFrame(); Sc = pd.concat(Ss, ignore_index=True)
     if A.all56 or A.stations:
         Cc.to_parquet(f'{A.out}/rays_cells.parquet'); Sc.to_parquet(f'{A.out}/rays_summary.parquet'); print('saved all-event rays'); return
     O = P[['event_id', 'code', 'phase', 't_obs', 'w', 'uncertainty_s', 'dist_km']].rename(columns={'event_id': 'eid'})

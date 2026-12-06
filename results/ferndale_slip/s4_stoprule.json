@@ -1,0 +1,17 @@
+{
+ "go": true,
+ "n_null_years": 7,
+ "null_pot_near_95": 16256.378845745476,
+ "threshold_empirical_95": 16256.378845745476,
+ "threshold_parametric_95": 12862.87956633701,
+ "synthetic_median_pot_near": 42919.52096114331,
+ "synthetic_detect_frac": 1.0,
+ "synthetic_noise_free_pot_near": 33720.74099979759,
+ "true_pot_near_rate": 141826.36928082426,
+ "synthetic_Mw_noise_free": 5.418505316419473,
+ "shelly_Mw_native": 6.167068968622957,
+ "shelly_Mw_on_mesh": 5.919433548741325,
+ "shelly_frac_on_mesh": 0.4243922978051017,
+ "note": "stop rule (plan must-fix 6): Shelly-like synthetic vs the same-season null; the synthetic uses only the part of Shelly's model that maps onto our mesh (on-mesh Mw ~5.9 vs native ~6.2): CONSERVATIVE. NO-GO -> report bounds for short episodes, the multi-year history (S5) continues",
+ "fake": false
+}

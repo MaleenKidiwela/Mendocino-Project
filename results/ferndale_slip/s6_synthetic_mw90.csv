@@ -1,0 +1,57 @@
+test,variant,noise,Mw90,false_positive
+s1 2-month windows over the swarm,S0,parametric,5.890000000000001,0.01
+s1 2-month windows over the swarm,S0,real quiet windows,5.7912,0.0
+s1 2-month windows over the swarm,T2,parametric,5.886111111111111,0.03
+s1 2-month windows over the swarm,T2,real quiet windows,5.7908333333333335,0.0
+s1 2-month windows over the swarm,T2_0.46,parametric,5.879310344827586,0.04
+s1 2-month windows over the swarm,T2_0.46,real quiet windows,5.7908333333333335,0.0
+s1 2-month windows over the swarm,T2_0.76,parametric,5.909090909090909,0.02
+s1 2-month windows over the swarm,T2_0.76,real quiet windows,5.7904347826086955,0.0
+s1 3 months from the catalogue onset 03-02,S0,parametric,5.676470588235294,0.02
+s1 3 months from the catalogue onset 03-02,S0,real quiet windows,5.64,0.0
+s1 3 months from the catalogue onset 03-02,T2,parametric,5.664,0.02
+s1 3 months from the catalogue onset 03-02,T2,real quiet windows,5.6657142857142855,0.0
+s1 3 months from the catalogue onset 03-02,T2_0.46,parametric,5.677272727272728,0.01
+s1 3 months from the catalogue onset 03-02,T2_0.46,real quiet windows,5.6657142857142855,0.0
+s1 3 months from the catalogue onset 03-02,T2_0.76,parametric,5.677777777777778,0.01
+s1 3 months from the catalogue onset 03-02,T2_0.76,real quiet windows,5.6657142857142855,0.029411764705882353
+s1 3 months from the onset 01-27,S0,parametric,5.64375,0.0
+s1 3 months from the onset 01-27,S0,real quiet windows,5.584666666666666,0.0
+s1 3 months from the onset 01-27,T2,parametric,5.652380952380953,0.01
+s1 3 months from the onset 01-27,T2,real quiet windows,5.585624999999999,0.0
+s1 3 months from the onset 01-27,T2_0.46,parametric,5.64,0.01
+s1 3 months from the onset 01-27,T2_0.46,real quiet windows,5.585624999999999,0.0
+s1 3 months from the onset 01-27,T2_0.76,parametric,5.660869565217391,0.01
+s1 3 months from the onset 01-27,T2_0.76,real quiet windows,5.585624999999999,0.0
+s1 6-month windows over the swarm,S0,parametric,5.790909090909091,0.04
+s1 6-month windows over the swarm,S0,real quiet windows,5.69875,0.0
+s1 6-month windows over the swarm,T2,parametric,5.823076923076923,0.02
+s1 6-month windows over the swarm,T2,real quiet windows,5.69875,0.0
+s1 6-month windows over the swarm,T2_0.46,parametric,5.8,0.03
+s1 6-month windows over the swarm,T2_0.46,real quiet windows,5.69875,0.0
+s1 6-month windows over the swarm,T2_0.76,parametric,5.786666666666666,0.02
+s1 6-month windows over the swarm,T2_0.76,real quiet windows,5.69875,0.0
+s1 post-M6.8 3 months from 03-10,S0,parametric,5.7,0.0
+s1 post-M6.8 3 months from 03-10,S0,real quiet windows,5.673333333333334,0.0
+s1 post-M6.8 3 months from 03-10,T2,parametric,5.709090909090909,0.01
+s1 post-M6.8 3 months from 03-10,T2,real quiet windows,5.673333333333334,0.0
+s1 post-M6.8 3 months from 03-10,T2_0.46,parametric,5.693333333333333,0.02
+s1 post-M6.8 3 months from 03-10,T2_0.46,real quiet windows,5.673333333333334,0.0
+s1 post-M6.8 3 months from 03-10,T2_0.76,parametric,5.723076923076923,0.01
+s1 post-M6.8 3 months from 03-10,T2_0.76,real quiet windows,5.673333333333334,0.0
+s1 pre-M6.8 2014-01-27..03-10,S0,parametric,5.679310344827586,0.03
+s1 pre-M6.8 2014-01-27..03-10,S0,real quiet windows,5.627777777777777,0.0
+s1 precursory 2013-11-23..2014-01-27,S0,parametric,5.654545454545454,0.04
+s1 precursory 2013-11-23..2014-01-27,S0,real quiet windows,5.595555555555555,0.020833333333333332
+s2 2-month windows over the swarm,S0,parametric,5.865,0.06
+s2 2-month windows over the swarm,S0,real quiet windows,5.812,0.0
+s2 2-month windows over the swarm,T2,parametric,5.855555555555556,0.04
+s2 2-month windows over the swarm,T2,real quiet windows,5.812,0.0
+s2 3 months from the onset 12-19,S0,parametric,5.693939393939394,0.04
+s2 3 months from the onset 12-19,S0,real quiet windows,5.695,0.0
+s2 3 months from the onset 12-19,T2,parametric,5.709090909090909,0.0
+s2 3 months from the onset 12-19,T2,real quiet windows,5.695,0.0
+s2 6-month windows over the swarm,S0,parametric,5.859090909090909,0.04
+s2 6-month windows over the swarm,S0,real quiet windows,5.79,0.0
+s2 6-month windows over the swarm,T2,parametric,5.847058823529412,0.02
+s2 6-month windows over the swarm,T2,real quiet windows,5.79,0.0

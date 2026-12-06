@@ -1,0 +1,40 @@
+{
+ "all_variants_groups": {
+  "run": "a_LRx10",
+  "span": "2016",
+  "what": "shallow (5-15 km)",
+  "z": 1.78
+ },
+ "all_variants_patches": {
+  "run": "a_LRx100",
+  "span": "2014",
+  "what": "R shallow",
+  "z": 2.12
+ },
+ "main_c_groups": {
+  "run": "c_LRx3",
+  "span": "2022",
+  "what": "shallow (5-15 km)",
+  "z": -1.57
+ },
+ "main_c_patches": {
+  "run": "c_LRx100",
+  "span": "2014",
+  "what": "R shallow",
+  "z": 2.07
+ },
+ "d_groups": {
+  "run": "d_LRx100",
+  "span": "2014",
+  "what": "shallow (5-15 km)",
+  "z": 1.53
+ },
+ "d_patches": {
+  "run": "d_LRx100",
+  "span": "2014",
+  "what": "R shallow",
+  "z": 2.07
+ },
+ "variant_max_dz": 1.3038040208507677,
+ "variant_max_dz_total": 1.3038040208507677
+}

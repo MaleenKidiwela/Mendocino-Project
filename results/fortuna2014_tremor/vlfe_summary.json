@@ -1,0 +1,96 @@
+{
+ "before": {
+  "unmasked_days": 120.86597222222223,
+  "n_unmasked": 49,
+  "per_day": 0.4054077346923532,
+  "n_near_templates_LL": 27,
+  "frac_positive": 0.6530612244897959,
+  "median_Mw_lp": 3.5584504920940274,
+  "n_Mw_lp_ge_4": 2,
+  "n_with_2to8_event": 0,
+  "recovery": {
+   "3.0": 0.02,
+   "3.5": 0.67,
+   "4.0": 0.98,
+   "4.5": 1.0
+  }
+ },
+ "preswarm": {
+  "unmasked_days": 28.6125,
+  "n_unmasked": 6,
+  "per_day": 0.20969855832241152,
+  "n_near_templates_LL": 1,
+  "frac_positive": 0.6666666666666666,
+  "median_Mw_lp": 3.443510800647572,
+  "n_Mw_lp_ge_4": 0,
+  "n_with_2to8_event": 0,
+  "recovery": {
+   "3.0": 0.0,
+   "3.5": 0.75,
+   "4.0": 1.0,
+   "4.5": 1.0
+  }
+ },
+ "swarm": {
+  "unmasked_days": 116.95208333333333,
+  "n_unmasked": 40,
+  "per_day": 0.3420204143434811,
+  "n_near_templates_LL": 21,
+  "frac_positive": 0.575,
+  "median_Mw_lp": 3.4847552096829335,
+  "n_Mw_lp_ge_4": 1,
+  "n_with_2to8_event": 1,
+  "recovery": {
+   "3.0": 0.0,
+   "3.5": 0.6,
+   "4.0": 0.98,
+   "4.5": 1.0
+  }
+ },
+ "after": {
+  "unmasked_days": 171.19097222222223,
+  "n_unmasked": 65,
+  "per_day": 0.3796929192949719,
+  "n_near_templates_LL": 31,
+  "frac_positive": 0.49230769230769234,
+  "median_Mw_lp": 3.542492609852492,
+  "n_Mw_lp_ge_4": 3,
+  "n_with_2to8_event": 2,
+  "recovery": {
+   "3.0": 0.02,
+   "3.5": 0.56,
+   "4.0": 0.96,
+   "4.5": 0.99
+  }
+ },
+ "null_station_shift_per_day": 0.014652014652014652,
+ "regional_M35_control_by_distance": {
+  "0-45 km": {
+   "n": 4,
+   "detected": 4
+  },
+  "45-55 km": {
+   "n": 9,
+   "detected": 1
+  },
+  "55-300 km": {
+   "n": 46,
+   "detected": 19
+  }
+ },
+ "M57_2015_note": "2015-01-28 Mw 5.72 at x -22, y -16 km (16 km off the fault line, 22 km west of the template grid): best |mean CC| 0.24 vs 8xMAD 0.36 that day (template mismatch: position, mechanism, no surface waves in the full-space templates); KMR and KCT LH horizontals 30-100x their verticals (tilt or clipping); KMPB LH missing that day",
+ "coherence_detector": "dropped: 6,547 events, dominated by storm noise; not used",
+ "m5_global_sw_mask_note": "the M>=5 global surface-wave mask was added after looking at the first-pass detections",
+ "regional_M35_control": {
+  "n": 59,
+  "frac_detected": 0.4067796610169492,
+  "by_mag": {
+   "3.5": 0.0,
+   "4.0": 0.33,
+   "4.5": 0.81,
+   "5.0": 0.0,
+   "5.5": 0.5,
+   "7.0": 1.0
+  }
+ }
+}

@@ -1,0 +1,3 @@
+event,z_all,z_noP161,same_sign,beyond_all_quiet_years,stable_mapped_faults,observed,statement,leakage_note
+2-12 months,-0.371867055263264,-1.6094252459891638,True,False,False,False,"not observed: u = -0.8 +- 2.1 mm/yr (z -0.4; without P161 -4.7 +- 2.9, z -1.6); bound |u| <= 9.5 mm/yr (95 %, x 10-40 km)",synthetic afterslip leakage into u up to -0.62 mm/yr (Shelly shifted x +-5 km)
+2024,-1.2609802273981876,-0.7292638085409282,True,False,False,False,"not observed: u = -2.3 +- 1.8 mm/yr (z -1.3; without P161 -1.8 +- 2.5, z -0.7); bound |u| <= 6.3 mm/yr (95 %, x 10-40 km)",synthetic afterslip leakage into u up to -0.62 mm/yr (Shelly shifted x +-5 km)

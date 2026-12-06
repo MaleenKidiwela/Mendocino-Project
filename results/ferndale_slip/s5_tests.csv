@@ -1,0 +1,18 @@
+test,name,windows,surface,value,z,n_null,null_abs_z_95,p_random_date,p_note,description,same_season_event_value,same_season_n,p_same_season,reference
+P2,2014 Fortuna swarm,5 6,c_near,-1.1839296230254734,-1.3660027208620988,3,0.524322887282688,0.25,descriptive (rank among few windows),forward slip-rate increase on the south interface,,,,W0
+P2,2015-16 swarm,7,c_near,-1.1365549390152887,-1.0350492992596805,7,0.9858392229027203,0.125,descriptive (rank among few windows),forward slip-rate increase on the south interface,,,,W0
+P2,Roy & Jackson 2016-12-08,8,c_near,0.26494088337483884,0.24849992809089105,7,0.9858392229027203,0.875,descriptive (rank among few windows),forward slip-rate increase on the south interface,,,,W0
+P2,2014 Fortuna swarm,5 6,NminusS,-0.3554720847618209,-0.4132911835906014,3,0.9167962842483457,0.5,descriptive (rank among few windows),"south episode: c increases, b does not (expect negative)",,,,W0
+P2,2015-16 swarm,7,NminusS,0.8165252767747676,0.6653677693492227,7,2.378199522933092,0.5,descriptive (rank among few windows),"south episode: c increases, b does not (expect negative)",,,,W0
+P2,Roy & Jackson 2016-12-08,8,NminusS,-0.3313531946151131,-0.28478625678800334,7,2.378199522933092,0.75,descriptive (rank among few windows),"south episode: c increases, b does not (expect negative)",,,,W0
+P4,0-2 months after M6.4,16,c_near,9.15867362325822,4.675406397547346,7,0.9858392229027203,0.125,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,9.093776160952974,7.0,0.125,W0
+P4,0-2 months after M6.4,16,b_near,3.4600033340417213,2.521094905028712,7,2.276690116531577,0.25,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,6.435090867392409,7.0,0.125,W0
+P4,0-2 months after M6.4,16,NminusS,-5.698670289216498,-2.9614531392429955,7,2.378199522933092,0.25,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,-2.658685293560564,7.0,0.375,W0
+P4,2-12 months,17,c_near,1.6175743399358686,1.0393989329127575,7,0.9858392229027203,0.125,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,,,,W0
+P4,2-12 months,17,b_near,2.3992172969938403,1.6677376948568803,7,2.276690116531577,0.25,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,,,,W0
+P4,2-12 months,17,NminusS,0.7816429570579722,0.33720636983016383,7,2.378199522933092,0.75,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,,,,W0
+P4,2024,18,c_near,0.9861339509410165,0.7287957233384512,7,0.9858392229027203,0.5,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,,,,W0
+P4,2024,18,b_near,0.09714041775609789,0.07163640383651693,7,2.276690116531577,1.0,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,,,,W0
+P4,2024,18,NminusS,-0.8889935331849184,-0.4191449283026636,7,2.378199522933092,0.75,descriptive (rank among few windows),decoupling (+) / relocking (-) after the M6.4,,,,W0
+P4,relocking 2024 vs 2-12 months,18-17,c_near,-0.6314403889948521,-0.32619406339095175,3,,0.5,descriptive,change of the slip-rate change; random-date null = adjacent Epoch I differences (mm/yr),,,,W0
+P4,relocking 2024 vs 2-12 months,18-17,b_near,-2.3020768792377426,-1.236566794046732,3,,0.25,descriptive,change of the slip-rate change; random-date null = adjacent Epoch I differences (mm/yr),,,,W0

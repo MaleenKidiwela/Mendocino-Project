@@ -1,0 +1,12 @@
+{
+ "pooled_shift_per_day": 1.3157894736842106,
+ "K_final": 9.5,
+ "shift_aftershock": 24,
+ "shift_other": 1,
+ "rev_aftershock": 442,
+ "rev_other": 17,
+ "real_aftershock": 9427,
+ "real_other": 125,
+ "n_aftershock_days": 6,
+ "n_other_days": 13
+}
